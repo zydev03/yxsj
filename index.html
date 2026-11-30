@@ -1,0 +1,3158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0f6e73">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="影像刷题">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>医学影像学 · 刷题与模考</title>
+<style>
+:root{
+  --bg:#f4f7f9; --card:#fff; --ink:#1c2b33; --sub:#61727c;
+  --teal:#0f6e73; --teal-l:#e3f1f1; --line:#e2eaee;
+  --ok:#2e7d5b; --ok-bg:#e7f4ee; --bad:#b23a48; --bad-bg:#fbeaec;
+  --gold:#b8860b; --shadow:0 10px 30px rgba(16,58,72,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1080px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;
+  font-weight:700;font-size:15px;background:linear-gradient(135deg,#0f6e73,#148f96)}
+.title{font-weight:700;font-size:15.5px}
+.title small{display:block;font-weight:400;font-size:11.5px;color:var(--sub)}
+.spacer{flex:1}
+.tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;
+  font-size:13px;color:var(--sub);cursor:pointer}
+.tab.active{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+main{max-width:1080px;margin:0 auto;padding:16px 18px 80px}
+.grid{display:grid;grid-template-columns:250px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.panel{padding:14px}
+.panel h3{margin:0 0 8px;font-size:12.5px;letter-spacing:.5px;color:var(--sub);font-weight:600}
+.chapters{display:flex;flex-direction:column;gap:4px;max-height:300px;overflow:auto}
+.ch{display:flex;justify-content:space-between;padding:7px 9px;border-radius:9px;cursor:pointer;font-size:13px;border:1px solid transparent}
+.ch:hover{background:#f6fafb}
+.ch.active{background:var(--teal-l);border-color:#cfe6e6;color:var(--teal);font-weight:600}
+.ch .n{font-size:11px;color:var(--sub)}
+.modes{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.mode{flex:1 1 46%;text-align:center;padding:7px 4px;border-radius:9px;border:1px solid var(--line);
+  font-size:12px;cursor:pointer;background:#fff;color:var(--sub)}
+.mode.active{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.stat{display:flex;gap:8px;margin-top:12px}
+.stat div{flex:1;background:#f8fbfc;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.stat b{display:block;font-size:17px;color:var(--teal)}
+.stat span{font-size:10.5px;color:var(--sub)}
+.qhead{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--teal-l);color:var(--teal);font-weight:600}
+.tag.tf{background:#fff4e0;color:#a5651a}
+.tag.ext{background:#eef3ff;color:#3b5bdb}
+.qidx{margin-left:auto;font-size:12px;color:var(--sub)}
+.qbody{padding:18px 20px}
+.stem{font-size:16px;font-weight:600;line-height:1.7;margin:0 0 14px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:11px;
+  padding:11px 13px;margin-bottom:9px;cursor:pointer;background:#fff}
+.opt:hover{border-color:#b9d8d9;background:#fbfdfd}
+.opt .k{flex:none;width:23px;height:23px;border-radius:7px;background:#f1f5f6;color:var(--sub);
+  display:grid;place-items:center;font-size:12px;font-weight:700}
+.opt.sel{border-color:var(--teal);background:var(--teal-l)}
+.opt.sel .k{background:var(--teal);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.foot{display:flex;align-items:center;gap:9px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{border:none;border-radius:10px;padding:9px 17px;font-size:13.5px;font-weight:600;cursor:pointer;
+  background:var(--teal);color:#fff}
+.btn.ghost{background:#fff;color:var(--sub);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.exp{margin:0 16px 16px;border-radius:11px;background:#f8fbfc;border:1px solid var(--line);
+  padding:12px 14px;font-size:13.5px;display:none}
+.exp.show{display:block}
+.exp .res{font-weight:700;margin-bottom:5px}
+.exp .res.ok{color:var(--ok)}
+.exp .res.bad{color:var(--bad)}
+.exp b{color:var(--teal)}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;
+  font:inherit;font-size:14px;resize:vertical;background:#fff;color:var(--ink)}
+textarea:focus{outline:none;border-color:var(--teal);background:#fbfefe}
+.blank{padding:50px 18px;text-align:center;color:var(--sub)}
+.kbd{font-size:11px;color:var(--sub);margin-left:auto}
+/* 考试 */
+.exam-setup{max-width:640px;margin:20px auto;padding:24px}
+.exam-setup h2{margin:0 0 6px;font-size:19px}
+.optrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.pick{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 16px;font-size:13.5px;cursor:pointer;color:var(--sub)}
+.pick.active{border-color:var(--teal);background:var(--teal-l);color:var(--teal);font-weight:700}
+.exam-top{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--teal);font-size:15px}
+.timer.warn{color:var(--bad)}
+.sheet{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px;border-top:1px solid var(--line);max-height:150px;overflow:auto}
+.sq{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;
+  display:grid;place-items:center;font-size:11.5px;cursor:pointer;color:var(--sub)}
+.sq.done{background:var(--teal-l);border-color:#bcdcdc;color:var(--teal);font-weight:700}
+.sq.cur{outline:2px solid var(--teal);outline-offset:1px}
+.result{max-width:760px;margin:16px auto;padding:22px}
+.score{font-size:44px;font-weight:800;color:var(--teal);line-height:1.1}
+.wrongitem{border-top:1px dashed var(--line);padding:12px 0;font-size:13.5px}
+.wrongitem .q{font-weight:600;margin-bottom:4px}
+.wrongitem .a{color:var(--ok)}
+.wrongitem .b{color:var(--bad)}
+.wrongitem .e{color:var(--sub);margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="logo">影</div>
+    <div class="title">医学影像学 · 刷题与模考
+      <small>第3版 · 王芳军 詹松华　康复治疗学</small></div>
+    <div class="spacer"></div>
+    <div class="tab active" id="tabPractice">练习</div>
+    <div class="tab" id="tabExam">模考</div>
+  </div>
+</header>
+
+<main>
+  <div id="fb" style="padding:16px;margin:12px;border:1px dashed #cfe0e3;border-radius:12px;background:#fff;color:#61727c;font-size:13.5px">
+    正在加载题库…如果这里一直空白/不动，请：①刷新页面 ②换用 Chrome / Safari 打开 ③改用「影像刷题-打开即用.html」单文件版。
+  </div>
+  <div id="viewPractice">
+    <div class="grid">
+      <aside class="card panel">
+        <h3>章节</h3>
+        <div class="chapters" id="chapters"></div>
+        <h3 style="margin-top:12px">模式</h3>
+        <div class="modes" id="modes">
+          <div class="mode active" data-mode="order">顺序</div>
+          <div class="mode" data-mode="random">随机</div>
+          <div class="mode" data-mode="wrong">错题本</div>
+          <div class="mode" data-mode="fav">收藏</div>
+        </div>
+        <div class="stat">
+          <div><b id="sDone">0</b><span>已做</span></div>
+          <div><b id="sRight">0%</b><span>正确率</span></div>
+          <div><b id="sWrong">0</b><span>错题</span></div>
+        </div>
+        <div style="margin-top:12px">
+          <button class="btn ghost" id="btnReset" style="width:100%;font-size:12.5px">重置练习进度</button>
+        </div>
+      </aside>
+      <section class="card" id="stage"><div class="blank">载入题库…</div></section>
+    </div>
+  </div>
+
+  <div id="viewExam" style="display:none"></div>
+</main>
+
+<script>
+window.BANK = {
+ "chapters": [
+  {
+   "id": "ch1",
+   "name": "影像技术基础"
+  },
+  {
+   "id": "ch2",
+   "name": "呼吸系统"
+  },
+  {
+   "id": "ch3",
+   "name": "消化系统"
+  },
+  {
+   "id": "ch4",
+   "name": "骨与关节"
+  },
+  {
+   "id": "ch5",
+   "name": "中枢神经"
+  },
+  {
+   "id": "ch6",
+   "name": "循环系统"
+  },
+  {
+   "id": "ch7",
+   "name": "名词解释（背诵）"
+  },
+  {
+   "id": "ch8",
+   "name": "简答/问答（背诵）"
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "chapter": "ch1",
+   "type": "single",
+   "stem": "伦琴发现X线的时间是",
+   "options": [
+    "1794",
+    "1895",
+    "1995",
+    "1890",
+    "1790"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "1895年伦琴发现X线，故为1895年。"
+  },
+  {
+   "id": "q7",
+   "chapter": "ch1",
+   "type": "single",
+   "stem": "人体各组织对于X线吸收衰减,由大到小顺序是",
+   "options": [
+    "骨、脂肪、肌肉、水、气体",
+    "气体、脂肪、水、肌肉、骨",
+    "骨、肌肉、水、脂肪、气体",
+    "气体、水、脂肪、肌肉、骨",
+    "骨、肌肉、脂肪、水、气体"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "X线衰减与组织密度、原子序数、厚度有关：骨>肌肉>水>脂肪>气体（水比脂肪密度高）。"
+  },
+  {
+   "id": "q8",
+   "chapter": "ch1",
+   "type": "single",
+   "stem": "下列哪项不是摄片检查的优点",
+   "options": [
+    "有客观记录的依据",
+    "成像清晰",
+    "能显示微小病变",
+    "动态显示图像",
+    "利于对比观察"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "摄片是静态图像，不能动态观察；动态观察是透视的优点。"
+  },
+  {
+   "id": "q30",
+   "chapter": "ch1",
+   "type": "single",
+   "stem": "X线成像的基础是",
+   "options": [
+    "穿透性",
+    "荧光效应",
+    "摄影效应",
+    "放射性",
+    "生物效应"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "穿透性是X线成像的基础；荧光效应对应透视，感光效应对应摄片，生物效应对应防护与放疗。"
+  },
+  {
+   "id": "q31",
+   "chapter": "ch1",
+   "type": "single",
+   "stem": "当造影检查出现过敏反应时应该首先",
+   "options": [
+    "抗休克治疗",
+    "抗过敏治疗",
+    "终止检查",
+    "记录病报告",
+    "完成检查"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "造影剂过敏首先立即终止检查，再按反应程度抗过敏、抗休克处理。"
+  },
+  {
+   "id": "q38",
+   "chapter": "ch1",
+   "type": "single",
+   "stem": "下列哪项不属于特殊X线检查",
+   "options": [
+    "透视",
+    "体层摄影",
+    "高千伏摄影",
+    "软X线摄影",
+    "DSA"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "透视属常规X线检查；体层摄影、高千伏摄影、软X线摄影、DSA均属特殊检查。"
+  },
+  {
+   "id": "q75",
+   "chapter": "ch1",
+   "type": "single",
+   "stem": "男,76岁,突发右侧肢体活动障碍,即来医院就诊,医生给病人行CT平扫,未发现异常,以下认识错误的是",
+   "options": [
+    "排除了脑出血",
+    "是由于本次平扫据发病时间较短",
+    "脑梗死一般在发病24小时后CT显影",
+    "需短期复查",
+    "排除了脑梗死"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "CT平扫未见异常不能排除脑梗死（超急性期可阴性），但可排除脑出血，故“排除了脑梗死”错误。"
+  },
+  {
+   "id": "q78",
+   "chapter": "ch1",
+   "type": "single",
+   "stem": "胸部X线检查最常用的体位是",
+   "options": [
+    "水平卧位",
+    "站立右侧位",
+    "站立后前位",
+    "站立前后位",
+    "站立左侧位"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "胸部X线最常用体位是站立后前位（PA）。"
+  },
+  {
+   "id": "q91",
+   "chapter": "ch1",
+   "type": "single",
+   "stem": "与X线穿透力密切相关的条件是",
+   "options": [
+    "管电流",
+    "管电压",
+    "曝光时间",
+    "投照物体密度",
+    "投照物体厚度"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "X线穿透力（质）由管电压kV决定，电压越高穿透力越强；mA、时间影响量。"
+  },
+  {
+   "id": "q102",
+   "chapter": "ch1",
+   "type": "single",
+   "stem": "下列哪项造影检查不属于直接引入造影方式",
+   "options": [
+    "静脉肾盂造影",
+    "钡灌肠",
+    "食道造影",
+    "子宫输卵管造影",
+    "瘘管造影"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "静脉肾盂造影经静脉注入、由肾脏排泄显影，属间接引入；其余为直接引入。"
+  },
+  {
+   "id": "q2",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "下列哪项属于肺间质",
+   "options": [
+    "肺动脉",
+    "肺静脉",
+    "终末呼吸细支气管",
+    "肺泡(实质)",
+    "肺泡间隔"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "肺间质包括肺泡间隔、血管与支气管周围间隙、小叶间隔等；肺泡腔属肺实质。"
+  },
+  {
+   "id": "q4",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "非小细胞肺癌类型中恶性程度最高的是",
+   "options": [
+    "小细胞肺癌(恶性程度最高)",
+    "大细胞未分化癌",
+    "复合癌",
+    "鳞癌",
+    "腺癌"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "非小细胞肺癌中，大细胞未分化癌恶性程度最高。"
+  },
+  {
+   "id": "q5",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "下列哪项疾病会导致纵隔向患侧偏移",
+   "options": [
+    "液气胸",
+    "一侧胸腔积液",
+    "一侧肺部巨大肿瘤",
+    "一侧肺不张",
+    "风湿性心脏病"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "肺不张体积缩小，牵拉纵隔向患侧移位；大量积液、巨大肿瘤使纵隔向健侧移位。"
+  },
+  {
+   "id": "q6",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "慢性支气管炎诊断的主要根据是",
+   "options": [
+    "X线胸片",
+    "胸部CT",
+    "临床病史",
+    "呼吸系统造影检查",
+    "胸部MRI"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "慢性支气管炎依靠临床病史（每年咳嗽咳痰≥3个月、连续≥2年）诊断，影像只能佐证。"
+  },
+  {
+   "id": "q10",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "肺癌组织学类型中恶性程度最高的是",
+   "options": [
+    "鳞癌",
+    "腺癌",
+    "大细胞未分化癌",
+    "腺鳞癌",
+    "小细胞癌"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "小细胞癌恶性程度最高。排序E>C>B>A>D；鳞癌男性多见、腺癌女性多见。"
+  },
+  {
+   "id": "q12",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "中央型肺癌常见的组织学类型是",
+   "options": [
+    "小细胞肺癌",
+    "大细胞未分化癌",
+    "鳞癌",
+    "腺癌",
+    "腺鳞癌"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "中央型肺癌以鳞癌最常见；周围型肺癌以腺癌多见。"
+  },
+  {
+   "id": "q13",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "下列哪项不属于肺实变常见的疾病",
+   "options": [
+    "大叶性肺炎",
+    "肺出血",
+    "肺水肿",
+    "肺癌",
+    "支气管炎"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "肺实变常见于大叶性肺炎、肺出血、肺水肿；肺癌主要表现为肿块或结节，不是实变的常见病因。"
+  },
+  {
+   "id": "q15",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "支气管肺炎易发生于",
+   "options": [
+    "双肺上叶",
+    "双肺下叶",
+    "右肺中叶",
+    "左肺舌叶",
+    "双上肺尖"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "支气管肺炎（小叶性肺炎）好发双肺下叶，沿支气管分布呈斑片影。"
+  },
+  {
+   "id": "q17",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "下列哪个选项不是右肺上叶不张的X线表现",
+   "options": [
+    "气管右移",
+    "右上肋间隙狭窄",
+    "右侧肺门影增大",
+    "右侧水平叶间胸膜下移",
+    "右肺上叶呈折扇型密度增高"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "右上叶不张时水平裂应上移而非下移；其余气管右移、肋间隙变窄、肺门影增大、折扇样密度增高均正确。"
+  },
+  {
+   "id": "q21",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "下列有关周围型肺Ca影像学表现错误的是",
+   "options": [
+    "病变早期与炎症难以鉴别",
+    "反S征",
+    "短小毛刺",
+    "癌性空洞,少有液平面",
+    "合并炎症时周边显示模糊"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "反S征是中央型肺癌合并右上叶不张的表现，不属于周围型肺癌征象。"
+  },
+  {
+   "id": "q25",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "肺转移瘤最常见的影像表现是",
+   "options": [
+    "多发棉球样结节",
+    "粟粒状影",
+    "小斑片状影",
+    "蜂窝状影",
+    "索条状影"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "肺转移瘤典型表现为两肺多发、大小不等的棉球样结节。"
+  },
+  {
+   "id": "q33",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "下列哪项疾病不会导致纵隔变形",
+   "options": [
+    "纵隔胸膜腔积液",
+    "纵隔内肿瘤",
+    "心脏大血管改变",
+    "胸膜肥厚粘连",
+    "纵隔型肺Ca"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "胸膜肥厚粘连引起纵隔移位（向患侧），不是变形；纵隔变形多见于心脏大血管病变。"
+  },
+  {
+   "id": "q34",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "下列哪个选项不属于肺间质",
+   "options": [
+    "肺泡与胸膜间隙",
+    "肺泡与肺泡间隔",
+    "支气管间隙",
+    "肺泡",
+    "终末呼吸细支气管"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "终末呼吸细支气管属肺实质（腺泡），不属于肺间质。"
+  },
+  {
+   "id": "q35",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "支气管阻塞的管内原因不包括",
+   "options": [
+    "支气管内肿瘤",
+    "升高隔肌压迫",
+    "支气管异物",
+    "分泌物阻塞",
+    "支气管壁炎性水肿"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "管内原因指腔内肿瘤、异物、分泌物、炎性水肿；膈肌升高属管外压迫。"
+  },
+  {
+   "id": "q37",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "下列哪项疾病好发于中纵隔",
+   "options": [
+    "胸腺瘤",
+    "胸膜间皮瘤",
+    "畸胎瘤",
+    "恶性淋巴瘤",
+    "神经源性肿瘤"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "中纵隔含气管、肺门、淋巴结等，恶性淋巴瘤好发于此。"
+  },
+  {
+   "id": "q39",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "肺纹理主要是由哪些解剖结构构成的",
+   "options": [
+    "支气管动、静脉",
+    "淋巴管",
+    "肺动、静脉",
+    "支气管",
+    "肺部结缔组织"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "肺纹理由肺动脉、肺静脉构成，自肺门向外呈树枝状分布。"
+  },
+  {
+   "id": "q45",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "在后前位胸片上哪一叶肺不张最容易漏诊",
+   "options": [
+    "右肺上叶",
+    "左肺上叶",
+    "右肺中叶",
+    "右肺下叶",
+    "左肺下叶"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "左肺下叶不张因心影遮挡、周围结构重叠，后前位胸片最容易漏诊。"
+  },
+  {
+   "id": "q49",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "大叶性肺炎的典型影像表现常见于病变的",
+   "options": [
+    "充血期",
+    "实变期",
+    "消散期",
+    "消散初期",
+    "病变全程"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "大叶性肺炎典型影像出现在实变期：大片均匀致密影伴空气支气管征。"
+  },
+  {
+   "id": "q50",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "II型肺结核是指",
+   "options": [
+    "原发性肺结核",
+    "继发性肺结核",
+    "慢性纤维空洞型肺结核",
+    "结核性胸膜炎",
+    "血行播散型肺结核"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "Ⅱ型肺结核即血行播散型（急性粟粒型、亚急性及慢性）。"
+  },
+  {
+   "id": "q52",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "原发综合征的典型表现为",
+   "options": [
+    "位于上叶的片状阴影",
+    "由病变区深向肺门的条状模糊影",
+    "肺门气管支气管淋巴结肿大",
+    "两肺散在斑点状密度增高影",
+    "原发灶、肺门淋巴结及结核性淋巴管炎组成的哑铃状影"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "原发综合征由原发灶、结核性淋巴管炎、肺门淋巴结增大组成，呈哑铃状，儿童多见。"
+  },
+  {
+   "id": "q53",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "周围型肺癌是指肿瘤发生在",
+   "options": [
+    "两肺野内",
+    "段以上支气管",
+    "段及段以上支气管(中央型)",
+    "段以下支气管",
+    "叶及叶以下支气管"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "周围型肺癌发生于段以下支气管；段及段以上为中央型。"
+  },
+  {
+   "id": "q55",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "“卫星灶”是哪种疾病常见的",
+   "options": [
+    "肺错构瘤",
+    "肺炎性假瘤",
+    "肺转移瘤",
+    "肺脓肿",
+    "肺结核球"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "卫星灶指主病灶周围散在的小结节，是肺结核球的常见表现。"
+  },
+  {
+   "id": "q58",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "男性,60岁,主诉:咳嗽、痰中带血丝,伴发热5日,体检:右肺呼吸音低,未闻干湿罗音。胸片示:右肺门影增大,右上肺大片状致密影,水平裂呈横“S”样改变。根据胸片的描述应诊断为",
+   "options": [
+    "肺炎",
+    "肺结核",
+    "肺囊肿",
+    "胸部寄生虫",
+    "中央型肺癌"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "右肺门增大+右上肺大片致密影+水平裂呈横S（倒S征）→中央型肺癌。"
+  },
+  {
+   "id": "q59",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "男,57岁,左胸部不适、呼吸困难半月余,查体:左胸廓饱满,左呼吸音消失,胸片示:左肺野呈一致性密度增高影,气管、纵隔向右侧移位。应考虑为",
+   "options": [
+    "中央型肺癌",
+    "左侧肺不张",
+    "肺气肿",
+    "左侧肺底积液",
+    "左侧胸腔积液"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "左肺野一致性致密、纵隔向健侧移位、呼吸音消失→大量胸腔积液。"
+  },
+  {
+   "id": "q61",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "女性,35岁,主诉:间断性咯血4—5年,经常肺内感染。体检、实验室检查,未发现异常,胸部平片及支气管造影显示左下肺纹理增多、紊乱,支气管呈“柱状”改变,应考虑为",
+   "options": [
+    "两下肺炎",
+    "慢性支气管炎",
+    "肺结核",
+    "矽肺",
+    "支气管扩张"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "反复咯血、反复肺内感染、支气管呈柱状→支气管扩张。"
+  },
+  {
+   "id": "q63",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "女性,42岁,主诉:半年前行盲肠癌手术,近1月来咳嗽,胸闷,时有咯血丝,体检正常,胸片示:右下肺野见两个大小不等的棉球样阴影,应考虑为",
+   "options": [
+    "结核瘤",
+    "炎性假瘤",
+    "多发性肺囊肿",
+    "转移瘤",
+    "以上都不是"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "结肠癌术后两肺多发棉球样结节→肺转移瘤。"
+  },
+  {
+   "id": "q64",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "大量气胸X线胸片可见",
+   "options": [
+    "患侧膈下降",
+    "肋间隙增宽",
+    "纵隔健侧移位",
+    "肺完全压缩",
+    "以上均是"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "大量气胸可见患侧膈下降、肋间隙增宽、纵隔向健侧移位、肺完全压缩。"
+  },
+  {
+   "id": "q65",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "下列哪项属于肺实质",
+   "options": [
+    "肺动脉",
+    "肺静脉",
+    "终末呼吸细支气管",
+    "肺纹理",
+    "淋巴管"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "肺实质包括肺泡、肺泡管、终末呼吸细支气管；血管、淋巴管属肺间质。"
+  },
+  {
+   "id": "q70",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "小儿2岁胸部后前位片示纵隔宽而短,上纵隔向两侧增宽,呈帆形影,考虑为",
+   "options": [
+    "肺门淋巴结肿大",
+    "神经源性肿瘤",
+    "胸腺肿瘤",
+    "上肺不张",
+    "正常胸腺影"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "婴幼儿胸腺呈帆形属正常表现，2岁小儿可见。"
+  },
+  {
+   "id": "q80",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "大叶性肺炎的病理改变分期顺序正确的是",
+   "options": [
+    "红色肝样变期、灰色肝样变期、充血期、消散期",
+    "充血期、消散期、红色肝样变期、灰色肝样变期",
+    "充血期、灰色肝样变期、红色肝样变期、消散期",
+    "充血期、红色肝样变期、灰色肝样变期、消散期",
+    "消散期、红色肝样变期、灰色肝样变期、充血期"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "大叶性肺炎分期：充血期→红色肝样变期→灰色肝样变期→消散期。"
+  },
+  {
+   "id": "q81",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "大叶性肺炎病人典型X线表现为",
+   "options": [
+    "肺野透亮度增高",
+    "肺纹理增多、紊乱",
+    "肺部弥漫性结节状密度增高影",
+    "肺叶片状密度增高影,内部密度不均匀",
+    "肺内索条状密度增高影"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "大叶性肺炎实变期呈肺叶片状密度增高、内部密度不均（空气支气管征）。"
+  },
+  {
+   "id": "q93",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "女性,75岁,主诉:咳嗽,气促,伴声音嘶哑一个月,体检:一般情况尚可,甲状腺肿大,右肺呼吸音略低,胸片示:胸腔入口区见一软组织密度增高影,气管受压移位,应考虑为",
+   "options": [
+    "纵隔脓肿",
+    "右上叶肺不张",
+    "胸内甲状腺",
+    "上纵隔胸膜积液",
+    "右位主动脉"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "甲状腺肿大+胸腔入口软组织影+气管受压移位→胸内甲状腺肿。"
+  },
+  {
+   "id": "q94",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "女性,21岁,工作时突然胸痛、胸闷、呼吸困难,体检:左肺呼吸音消失,叩诊清音。胸片示:左侧肺野透光度强,无纹理结构,肺门处见软组织密度影。根据描述应考虑为",
+   "options": [
+    "包裹性液气胸",
+    "气胸",
+    "膈疝",
+    "肺底积液",
+    "胸腔积液"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "突发胸痛、呼吸困难、患侧呼吸音消失、肺野无纹理→气胸。"
+  },
+  {
+   "id": "q95",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "患者胸片显示两侧肺野透亮度增加,肺纹理稀疏变细,胸廓呈桶状,最可能的诊断是",
+   "options": [
+    "慢性弥漫性阻塞性肺气肿",
+    "小叶性肺气肿",
+    "间质性肺气肿",
+    "阻塞性肺气肿.",
+    "肺大泡"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "双肺透亮度增高、纹理稀疏、桶状胸→弥漫性阻塞性肺气肿。"
+  },
+  {
+   "id": "q97",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "法洛氏四联征没有下列哪种特征性改变",
+   "options": [
+    "右心室肥厚",
+    "室间隔缺损",
+    "肺动脉瓣狭窄",
+    "主动脉骑跨",
+    "左室流出道梗阻"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "法洛四联症为肺动脉狭窄、室间隔缺损、主动脉骑跨、右心室肥厚，无左室流出道梗阻。"
+  },
+  {
+   "id": "q98",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "不会出现肺动脉高压的心脏病是",
+   "options": [
+    "房间隔缺损",
+    "室间隔缺损",
+    "肺动脉口狭窄",
+    "二尖瓣狭窄",
+    "三尖瓣反流"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "三尖瓣反流主要引起右房、右室增大，不引起肺动脉高压；其余四种均可致肺高压。"
+  },
+  {
+   "id": "q100",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "下列呼吸系统疾病出现空腔表现的是",
+   "options": [
+    "II型肺结核",
+    "III型肺结核",
+    "大叶性肺炎",
+    "周围型肺癌",
+    "支气管扩张"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "支气管扩张可形成囊状空腔；其余为实变、结节或肿块。"
+  },
+  {
+   "id": "q3",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "肝脏左叶及右叶的分界标志是",
+   "options": [
+    "肝裂",
+    "第一肝门",
+    "门静脉",
+    "肝中静脉(第二肝门)",
+    "胆管"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "肝左、右叶以肝中静脉（第二肝门）为界。"
+  },
+  {
+   "id": "q9",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "胃肠道穿孔的主要X线征象是",
+   "options": [
+    "胃泡增大",
+    "膈下游离气体",
+    "肠管充气扩张",
+    "气液平面出现",
+    "胃泡缩小"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "胃肠道穿孔典型征象为膈下游离气体，立位腹平片最敏感。"
+  },
+  {
+   "id": "q19",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "腹部外伤导致最容易受挫裂伤的脏器是",
+   "options": [
+    "肝脏",
+    "脾脏",
+    "肾脏",
+    "胰腺",
+    "肠道"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "脾脏质地脆、被膜薄，是腹部外伤最易破裂的实质脏器。"
+  },
+  {
+   "id": "q26",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "诊断肠梗阻的X线依据是",
+   "options": [
+    "蠕动消失",
+    "膈下游离气体",
+    "胃腔扩张",
+    "肠腔气体消失",
+    "肠管扩张并气液平面形成"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "肠梗阻X线依据为肠管扩张并气液平面形成。"
+  },
+  {
+   "id": "q28",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "下列哪项不是结肠癌造影表现",
+   "options": [
+    "肠腔内充盈缺损,轮廓不规则",
+    "肠管狭窄,粘膜破坏",
+    "肠腔扩张,憩室形成",
+    "形状不规则龛影",
+    "肠壁僵硬,结肠袋消失"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "肠腔扩张、憩室形成不是结肠癌表现；结肠癌表现为充盈缺损、黏膜破坏、管壁僵硬、苹果核征。"
+  },
+  {
+   "id": "q32",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "脾脏在CT增强扫描过程中显示正常的是",
+   "options": [
+    "动脉期明显均匀强化",
+    "静脉期明显不均匀强化",
+    "动脉期不强化",
+    "静脉期不强",
+    "动脉期明显不均匀强化"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "脾脏CT增强动脉期呈花斑样不均匀强化属正常现象。"
+  },
+  {
+   "id": "q36",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "肝脏脓肿CT检查典型强化表现为",
+   "options": [
+    "静脉期明显强化",
+    "动脉期明显强化",
+    "不强化",
+    "环形强化",
+    "均匀强化"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "肝脓肿典型为环形强化：壁强化、中心坏死不强化。"
+  },
+  {
+   "id": "q40",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "结肠壁正常厚度约",
+   "options": [
+    "1-3mm",
+    "3-5mm",
+    "5-7mm",
+    "1cm",
+    "3cm"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "结肠壁正常厚度约1～3 mm。"
+  },
+  {
+   "id": "q43",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "疑似消化道穿孔,观察膈下游离气体应摄",
+   "options": [
+    "左侧卧位水平投照",
+    "右侧卧位水平投照",
+    "仰卧位水品投照",
+    "俯卧位水平投照",
+    "站立前后位投照"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "观察膈下游离气体需摄站立（立位）前后位片。"
+  },
+  {
+   "id": "q48",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "胰岛细胞瘤好发于",
+   "options": [
+    "胰腺头部",
+    "胰腺颈部",
+    "胰腺体尾部",
+    "胰腺钩突部",
+    "十二指肠乳头部"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "胰岛细胞瘤好发胰体尾部；胰腺癌好发胰头。"
+  },
+  {
+   "id": "q51",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "肝脏多期扫描中造影剂到达肝动脉时间约是",
+   "options": [
+    "10秒左右",
+    "18秒左右",
+    "50秒左右",
+    "60秒左右",
+    "120秒左右(15~20)"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "肝动脉期约在注药后18～20秒开始。"
+  },
+  {
+   "id": "q54",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "肝细胞肝癌典型CT增强表现为",
+   "options": [
+    "早出晚归",
+    "早出早归",
+    "晚出晚归",
+    "晚出早归",
+    "不强化"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "肝细胞癌由肝动脉供血，呈“快进快出”，即早出早归。"
+  },
+  {
+   "id": "q67",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "某患者腹痛、腹胀、呕吐,未见排气现象,既往有腹部手术史,应首先检查方法是",
+   "options": [
+    "钡餐检查",
+    "B 超",
+    "立位腹部摄片",
+    "钡灌肠",
+    "CT"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "腹痛、腹胀、呕吐、停止排气，有腹部手术史→肠梗阻，首选立位腹部平片。"
+  },
+  {
+   "id": "q76",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "当腹腔内空腔脏器发生积气、积液及扩张时我们需要观察的除了",
+   "options": [
+    "扩张肠管位置",
+    "扩张肠管排列方式",
+    "扩张肠管数量",
+    "扩张肠管粘膜皱襞形态",
+    "扩张肠管活动度"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "观察肠管扩张重点看位置、排列方式、黏膜皱襞形态、活动度；数量不是观察要点。"
+  },
+  {
+   "id": "q83",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "十二指肠球部溃疡的X线直接征象不包括",
+   "options": [
+    "十二指肠球部变形",
+    "球部激惹征",
+    "球部龛影",
+    "幽门痉挛",
+    "十二指肠憩室形成"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "十二指肠球部溃疡直接征象为龛影、球部变形、激惹征、幽门痉挛；憩室是独立疾病。"
+  },
+  {
+   "id": "q84",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "下列哪个征象不属于良性消化道溃疡",
+   "options": [
+    "粘膜线",
+    "狭颈征",
+    "项圈征",
+    "半月综合征",
+    "粘膜纠集"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "半月综合征是恶性溃疡（胃癌）征象；黏膜线、狭颈征、项圈征、黏膜纠集属良性。"
+  },
+  {
+   "id": "q88",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "消化道溃疡的好发部位是",
+   "options": [
+    "十二指肠球部",
+    "幽门部",
+    "胃窦部小弯侧",
+    "胃窦部大弯侧",
+    "胃底部"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "消化道溃疡最好发于十二指肠球部。"
+  },
+  {
+   "id": "q89",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "胃肠钡餐造影时,“革囊胃”是指",
+   "options": [
+    "黏液腺癌",
+    "胃癌沿胃壁浸润生长、胃壁增厚变硬",
+    "胃恶性溃疡广泛瘢痕形成",
+    "巨大溃疡",
+    "胃窦癌伴胃扩张"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "革囊胃是浸润型胃癌，癌沿胃壁浸润致胃壁增厚变硬、胃腔缩小。"
+  },
+  {
+   "id": "q90",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "胰腺癌首选的影像诊断方法是",
+   "options": [
+    "CT",
+    "MRI",
+    "PET-CT",
+    "ERCP",
+    "B超"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "胰腺癌首选增强CT（双期扫描）。"
+  },
+  {
+   "id": "q103",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "根据有无血液供应障碍,我们将肠梗阻分为",
+   "options": [
+    "单纯性及绞窄性",
+    "完全性及不完全性",
+    "低位及高位",
+    "麻痹性及痉挛性",
+    "机械性及动力性"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "按有无血供障碍分为单纯性与绞窄性。"
+  },
+  {
+   "id": "q105",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "正常胃底部造影检查显示粘膜为什么形状",
+   "options": [
+    "与食管长轴平行线状",
+    "环形",
+    "蕈伞状",
+    "羽毛状",
+    "结节状"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "胃底黏膜皱襞粗大、走行不规则，呈蕈伞状。"
+  },
+  {
+   "id": "q106",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "十二指肠乳头部开口于",
+   "options": [
+    "十二指肠球部",
+    "十二指肠降段",
+    "十二指肠水平段",
+    "十二指肠升段",
+    "胰腺头部"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "十二指肠乳头开口于十二指肠降段内侧。"
+  },
+  {
+   "id": "q107",
+   "chapter": "ch3",
+   "type": "single",
+   "stem": "肝脏囊肿典型CT增强表现为",
+   "options": [
+    "早出晚归",
+    "早出早归",
+    "晚出晚归",
+    "晚出早归",
+    "不强化"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "肝囊肿无血供，增强扫描不强化。"
+  },
+  {
+   "id": "q14",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "下列哪项不是骨肿瘤的基本X线征象",
+   "options": [
+    "骨质增生硬化",
+    "软骨破坏",
+    "骨质破坏",
+    "瘤骨和瘤软骨钙化",
+    "肿瘤的反应骨"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "骨肿瘤基本X线征象包括骨质破坏、软骨破坏、瘤骨与瘤软骨钙化、骨膜反应等；肿瘤反应骨不属于。"
+  },
+  {
+   "id": "q16",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "骨折的直接X线征象是",
+   "options": [
+    "骨皮质连续性中断",
+    "局部软组织肿胀",
+    "骨骼变形",
+    "骨质疏松",
+    "骨质破坏"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "骨折直接征象是骨皮质连续性中断（骨折线）。"
+  },
+  {
+   "id": "q18",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "四肢长管状骨摄片时至少应包括",
+   "options": [
+    "长骨的两端",
+    "邻近两个关节",
+    "长骨的上端或下端",
+    "长骨的软组织",
+    "邻近一个关节"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "四肢长管状骨摄片至少应包括邻近一个关节。"
+  },
+  {
+   "id": "q22",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "骨肉瘤X线诊断主要依据",
+   "options": [
+    "骨质破坏",
+    "骨膜反应",
+    "软组织肿块",
+    "肿瘤骨",
+    "肿瘤侵入关节"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "骨肉瘤X线诊断主要依据肿瘤骨形成。"
+  },
+  {
+   "id": "q23",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "成人脊柱结核好发于",
+   "options": [
+    "颈椎",
+    "骶椎",
+    "腰椎",
+    "胸椎",
+    "以上都是"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "成人脊柱结核好发腰椎；儿童以胸椎多见。"
+  },
+  {
+   "id": "q24",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "在病理状态下,才能见到的x线影像是",
+   "options": [
+    "营养血管沟",
+    "骨松质",
+    "骨皮质",
+    "骨膜",
+    "以上都是"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "骨膜正常不显影，只有在病理状态（骨膜反应）下才可见。"
+  },
+  {
+   "id": "q27",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "退行性骨关节疾病的核心机制是",
+   "options": [
+    "骨萎缩",
+    "骨缺血性坏死",
+    "骨质增生硬化",
+    "关节面软骨变性",
+    "骨质破坏"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "退行性骨关节病核心机制是关节面软骨变性、磨损。"
+  },
+  {
+   "id": "q41",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "急性化脓性骨髓炎的x线片常见表现为",
+   "options": [
+    "骨膜增生",
+    "骨质破坏",
+    "死骨形成",
+    "骨膜新生骨",
+    "以上均是"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "急性化脓性骨髓炎早期以骨质破坏为主，随后出现骨膜反应、死骨。"
+  },
+  {
+   "id": "q44",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "单位体积内骨量增多属于",
+   "options": [
+    "骨内与软骨钙化",
+    "骨膜增生",
+    "骨内矿物质沉积",
+    "骨质增生硬化",
+    "死骨"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "单位体积内骨量增多称骨质增生硬化。"
+  },
+  {
+   "id": "q46",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "骨折后24小时内摄片时X线征象为",
+   "options": [
+    "骨折邻近骨密度减低",
+    "骨折线模糊",
+    "骨痂",
+    "平行型骨膜反应",
+    "骨折线清晰、锐利"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "骨折后24小时内骨折线多清晰锐利；此后随骨痂形成逐渐模糊。"
+  },
+  {
+   "id": "q47",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "关节软骨及骨性关节面被病理组织侵犯,称为",
+   "options": [
+    "关节肿胀",
+    "关节退行性变",
+    "关节脱位",
+    "关节强直",
+    "关节破坏"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "关节软骨及骨性关节面被病理组织侵犯称关节破坏。"
+  },
+  {
+   "id": "q57",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "下列哪项不是脊柱结核的X线表现",
+   "options": [
+    "相邻椎体破坏",
+    "椎间隙变窄、消失、椎体融合",
+    "边缘性、虫蚀样骨质破坏",
+    "腰大肌肿胀,可有钙化",
+    "骨赘、骨桥形成"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "脊柱结核表现为椎体破坏、椎间隙变窄/消失、冷脓肿钙化；骨赘、骨桥属退行性变。"
+  },
+  {
+   "id": "q69",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "男,25岁,股骨颈骨折金属物内固定后复查,如了解骨折对位、对线情况,最佳方法是",
+   "options": [
+    "X线透视",
+    "X线平片",
+    "CT",
+    "CT三维重建",
+    "MRI"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "金属内固定后了解对位对线首选X线平片。"
+  },
+  {
+   "id": "q71",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "男,50岁,右髋关节疼痛1年,伴活动障碍,该下肢有短缩。病人有糖尿病多年,X线检查右股骨头变扁,密度不均,有类囊样密度减低影,关节间隙正常。最可能的诊断为",
+   "options": [
+    "股骨头缺血性坏死",
+    "股骨头结核",
+    "股骨头囊肿",
+    "右髋化脓性关节炎",
+    "右髋退行性变"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "股骨头变扁、密度不均、囊样透亮、关节间隙正常→股骨头缺血性坏死。"
+  },
+  {
+   "id": "q79",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "股骨颈骨折最常见合并症",
+   "options": [
+    "骨萎缩",
+    "骨缺血性坏死",
+    "骨感染",
+    "骨梗死",
+    "骨不连 支持带动脉 小凹动脉 闭孔动脉 腹股内侧动脉"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "股骨颈骨折最常见并发症是股骨头缺血坏死。"
+  },
+  {
+   "id": "q104",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "转移性骨肿瘤常见的部位在:",
+   "options": [
+    "肢体远端短骨",
+    "四肢长骨",
+    "脊柱",
+    "颅骨",
+    "骨盆"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "转移性骨肿瘤好发脊柱等中轴骨。"
+  },
+  {
+   "id": "q108",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "“骨巨细胞瘤”典型影像为",
+   "options": [
+    "好发于长骨干骺端",
+    "新骨生成和骨膜反应",
+    "“皂泡样”改变",
+    "病变与邻近正常组织分界不清",
+    "溶骨性或成骨性改变"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "骨巨细胞瘤呈“皂泡样”改变，位于干骺端、偏心膨胀。"
+  },
+  {
+   "id": "q109",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "“骨软骨瘤”典型影像为",
+   "options": [
+    "肿瘤骨",
+    "长骨中段外生性生长",
+    "“皂泡样”改变",
+    "病变与邻近正常组织分界不清",
+    "干骺端,背离关节生长"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "骨软骨瘤位于干骺端、背离关节生长，皮质与髓腔和母骨相通。"
+  },
+  {
+   "id": "q110",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "“强直性脊柱炎”首先发现的位置在",
+   "options": [
+    "颈椎",
+    "胸椎",
+    "腰椎",
+    "双髋关节",
+    "双侧骶髂关节"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "强直性脊柱炎最早累及双侧骶髂关节，向上发展。"
+  },
+  {
+   "id": "q11",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "脑梗塞最常见的闭塞动脉是",
+   "options": [
+    "颈内动脉",
+    "椎动脉",
+    "大脑前动脉",
+    "大脑中动脉",
+    "大脑后动脉"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "脑梗死最常见的闭塞动脉是大脑中动脉。"
+  },
+  {
+   "id": "q20",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "超急性期脑梗检查首选常用的检查方式是",
+   "options": [
+    "CT",
+    "MRI",
+    "DSA",
+    "摄片",
+    "透视"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "超急性期脑梗首选MRI（DWI），CT可无阳性表现。"
+  },
+  {
+   "id": "q29",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "急性期脑出血在MR上的表现为",
+   "options": [
+    "T1WI像高信号",
+    "T1WI像低信号",
+    "T2WI像高信号",
+    "T2WI像低信号",
+    "T1WI像及T2WI像均为等信号"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "急性期脑出血（脱氧血红蛋白）在T2WI呈低信号。"
+  },
+  {
+   "id": "q42",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "下列选项中不属于高血压性脑出血常见位置的是",
+   "options": [
+    "壳核",
+    "丘脑",
+    "基底节区",
+    "大脑灰质",
+    "大脑白质"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "高血压脑出血好发基底节、内囊、丘脑、桥脑，大脑皮质灰质少见。"
+  },
+  {
+   "id": "q60",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "脑萎缩时CT表现中不包括",
+   "options": [
+    "脑室扩大",
+    "蛛网膜下腔扩大",
+    "脑池增宽",
+    "颅缝增宽",
+    "脑沟扩大"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "脑萎缩表现为脑沟、脑池、脑室扩大，不引起颅缝增宽（后者提示颅压高）。"
+  },
+  {
+   "id": "q62",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "脑梗塞后水肿高峰期为",
+   "options": [
+    "4-6小时",
+    "3-15天",
+    "7-24小时",
+    "1-3天",
+    "2周以后"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "脑梗后脑水肿高峰在3～15天。"
+  },
+  {
+   "id": "q72",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "诊断颅内动脉瘤的金标准检查是",
+   "options": [
+    "头颅平片",
+    "头颅CT",
+    "脑血管造影",
+    "经颅多普勒超声",
+    "头颅MRI"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "颅内动脉瘤诊断金标准是脑血管造影（DSA）。"
+  },
+  {
+   "id": "q74",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "高血压性脑出血最常见的部位是",
+   "options": [
+    "外囊",
+    "内囊",
+    "丘脑",
+    "桥脑",
+    "以上均是"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "高血压脑出血常见部位包括外囊、内囊、丘脑、桥脑。"
+  },
+  {
+   "id": "q77",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "女,42岁,无明显外伤史,突发剧烈头痛,到医院就诊,医生应给病人首选做何检查",
+   "options": [
+    "MRI",
+    "CT平扫",
+    "DSA",
+    "CT增强扫描",
+    "彩超检查"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "突发剧烈头痛疑蛛网膜下腔出血，首选CT平扫。"
+  },
+  {
+   "id": "q82",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "硬膜外血肿的出血主要来源为",
+   "options": [
+    "颈内动脉",
+    "大脑中动脉",
+    "大脑前动脉",
+    "板障静脉",
+    "脑膜中动脉"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "硬膜外血肿出血多来自脑膜中动脉破裂。"
+  },
+  {
+   "id": "q92",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "脑肿瘤性病变所致效应中不包括",
+   "options": [
+    "中线结构向健侧偏移",
+    "脑室、池移位",
+    "脑室、池扩大",
+    "脑沟狭窄、闭塞",
+    "脑干缩小"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "占位效应表现为中线结构移位、脑室脑池受压变形、脑干受压；按原题答案，脑沟狭窄、闭塞不属于其列。"
+  },
+  {
+   "id": "q96",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "下列选项中不属于蛛网膜下腔出血时典型临床表现是",
+   "options": [
+    "剧烈头痛",
+    "血性脑脊液",
+    "脑膜刺激征",
+    "呕吐",
+    "口角歪斜"
+   ],
+   "answer": [
+    4
+   ],
+   "explain": "蛛网膜下腔出血典型为突发剧烈头痛、脑膜刺激征、血性脑脊液；口角歪斜属局灶体征。"
+  },
+  {
+   "id": "q99",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "脑出血超急性期时T1WI高信号原因是",
+   "options": [
+    "出血为含氧血红蛋白",
+    "出血为去氧血红蛋白",
+    "出血为细胞内正铁血红蛋白",
+    "出血为细胞外正铁血红蛋白",
+    "出血灶含铁血黄素沉积"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "超急性期脑出血为含氧血红蛋白，T1WI可呈高信号。"
+  },
+  {
+   "id": "q101",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "硬膜下血肿与硬膜外血肿典型临床症状的区别是",
+   "options": [
+    "是否受外伤",
+    "有无中间清醒期",
+    "有无颅骨骨折",
+    "有无头皮下血肿",
+    "血肿形状"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "硬膜外血肿常有“中间清醒期”；硬膜下血肿多无明显中间清醒期。"
+  },
+  {
+   "id": "q56",
+   "chapter": "ch6",
+   "type": "single",
+   "stem": "在正位胸部X线片上,青少年人右心缘上部是由哪部分组成的",
+   "options": [
+    "上腔静脉",
+    "升主动脉",
+    "奇静脉",
+    "无名动脉",
+    "右心房"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "正位胸片右心缘上部由上腔静脉构成，下部由右心房构成。"
+  },
+  {
+   "id": "q68",
+   "chapter": "ch6",
+   "type": "single",
+   "stem": "风湿性心脏病单纯性二尖瓣狭窄,X线定性诊断的依据是",
+   "options": [
+    "二尖瓣型心脏",
+    "左心房高度增大",
+    "左房左室均增大",
+    "左房增大,左室不大",
+    "左,右心室均增大"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "风湿性心脏病单纯二尖瓣狭窄，X线定性依据为左心房高度增大。"
+  },
+  {
+   "id": "q73",
+   "chapter": "ch6",
+   "type": "single",
+   "stem": "下列哪种检查方法是诊断心包积液的首选方法",
+   "options": [
+    "超声",
+    "心电图",
+    "胸部X线",
+    "CT",
+    "MRI"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "诊断心包积液首选超声（安全、经济、可引导穿刺）。"
+  },
+  {
+   "id": "q85",
+   "chapter": "ch6",
+   "type": "single",
+   "stem": "游离性胸腔积液首先发现于",
+   "options": [
+    "右侧肋膈角",
+    "左侧肋膈角",
+    "前肋膈角",
+    "后肋膈角",
+    "心膈角"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "游离性胸腔积液最先积聚于后肋膈角（立位）。"
+  },
+  {
+   "id": "q86",
+   "chapter": "ch6",
+   "type": "single",
+   "stem": "冠心病诊断的“金标准”是",
+   "options": [
+    "X线",
+    "冠脉CTA",
+    "超声心动图",
+    "冠脉造影",
+    "磁共振成像"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "冠心病诊断金标准是冠状动脉造影。"
+  },
+  {
+   "id": "q87",
+   "chapter": "ch6",
+   "type": "single",
+   "stem": "体循环起于",
+   "options": [
+    "右心室",
+    "右心房",
+    "左心室",
+    "左心房",
+    "主动脉"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "体循环起于左心室，肺循环起于右心室。"
+  },
+  {
+   "id": "n1",
+   "chapter": "ch7",
+   "type": "card",
+   "stem": "CT值",
+   "answer": [
+    "组织密度的量概念。CT检查中特定的密度单位。"
+   ],
+   "explain": "关键词：密度单位、单位体积、吸收系数平均值（水0 HU，骨皮质约+1000 HU）。"
+  },
+  {
+   "id": "n2",
+   "chapter": "ch7",
+   "type": "card",
+   "stem": "窗宽",
+   "answer": [
+    "CT图像上显示的可供选择,所需了解的CT值范围。在此范围内,组织和病变均以不同的模拟灰度显示"
+   ],
+   "explain": "窗宽决定对比度：越窄对比越强、覆盖范围越小。"
+  },
+  {
+   "id": "n3",
+   "chapter": "ch7",
+   "type": "card",
+   "stem": "窗位",
+   "answer": [
+    "窗宽的中心位置。同样的窗宽,由于窗位不同、其包括的CT值范围也会改变。通常欲观察某一组织结构及其发生的病变,应以该组织的CT值为窗位。"
+   ],
+   "explain": "窗位决定观察中心：看肝用肝CT值、看肺用肺CT值。"
+  },
+  {
+   "id": "n4",
+   "chapter": "ch7",
+   "type": "card",
+   "stem": "肺实质",
+   "answer": [
+    "肺内具有气体交换功能的所有含气腔隙及结构。包括肺泡、肺泡壁、肺泡管和未稍呼吸细支气管。"
+   ],
+   "explain": "与肺间质相对：腺泡=含气腔隙；间质=支撑结构。"
+  },
+  {
+   "id": "n5",
+   "chapter": "ch7",
+   "type": "card",
+   "stem": "肺间质",
+   "answer": [
+    "肺内由纤维结缔组织构成的肺实质的支撑结构和间隙。包括肺泡外壁和肺泡之间、肺泡与胸膜之间、肺泡与血管、支气管之间的间隙。"
+   ],
+   "explain": "间质病变呈网格、小结节、蜂窝；腺泡病变呈斑片实变。"
+  },
+  {
+   "id": "n6",
+   "chapter": "ch7",
+   "type": "card",
+   "stem": "龛影",
+   "answer": [
+    "食道、胃或肠道壁因病变溃烂,形成的凹陷被钡剂充填。在切线位时显示出的向食道、胃或肠道轮廓外突出的缺影。"
+   ],
+   "explain": "关键词：溃烂凹陷、钡剂充填、切线位、向轮廓外突出。"
+  },
+  {
+   "id": "n7",
+   "chapter": "ch7",
+   "type": "card",
+   "stem": "憩室",
+   "answer": [
+    "指食道、胃肠壁因局部发育薄弱或外在牵拉形成的管壁。局部向外囊袋状膨隆。影像表现与龛影相似,但有正常粘膜通入。"
+   ],
+   "explain": "鉴别：憩室有正常黏膜通入，龛影是溃烂凹陷。"
+  },
+  {
+   "id": "n8",
+   "chapter": "ch7",
+   "type": "card",
+   "stem": "充盈缺损",
+   "answer": [
+    "肿块向腔内突出,局部钡剂不能充盈,形成向内的缺损。"
+   ],
+   "explain": "关键词：肿块突入腔内、钡剂不能充盈、腔内缺损。"
+  },
+  {
+   "id": "n9",
+   "chapter": "ch7",
+   "type": "card",
+   "stem": "骨质疏松",
+   "answer": [
+    "单位体积骨量减少,有机质和钙盐都减少,但骨的化学成分比例正常;X 线:骨密度减低、骨小梁变细稀疏。"
+   ],
+   "explain": "骨量减少但成分比例正常；X线示骨密度减低、骨小梁稀疏。"
+  },
+  {
+   "id": "n10",
+   "chapter": "ch7",
+   "type": "card",
+   "stem": "骨质软化",
+   "answer": [
+    "骨有机成分正常,但矿化不足、钙盐减少;X 线:骨密度减低,骨小梁边缘模糊,可见骨骼变形、假骨折线。"
+   ],
+   "explain": "有机成分正常、矿化不足；可见骨骼变形、假骨折线。"
+  },
+  {
+   "id": "k1",
+   "chapter": "ch8",
+   "type": "card",
+   "stem": "X线成像的三个基本条件",
+   "answer": [
+    "① X线具有一定的穿透力；② 被穿透的组织结构存在密度和厚度的差异；③ X线是不可见的，必须经过显像过程。"
+   ],
+   "explain": "记：线源 + 物体密度厚度差异 + 显像装置，三者缺一不可。"
+  },
+  {
+   "id": "k2",
+   "chapter": "ch8",
+   "type": "card",
+   "stem": "X线图像的特点",
+   "answer": [
+    "① 由黑到白不同灰度的影像组成，以密度反映解剖及病理状态；② 影像密度由组织元素密度和人体厚度决定；③ 某些部位组织结构相互重叠；④ 锥形投射可造成放大、产生伴影。"
+   ],
+   "explain": "四句话：灰度成像、密度决定、组织重叠、放大伴影。"
+  },
+  {
+   "id": "k3",
+   "chapter": "ch8",
+   "type": "card",
+   "stem": "纵隔分区（九分法）",
+   "answer": [
+    "以胸骨角平面（第4胸椎下缘）和肺门下缘平面（第8胸椎下缘）两条水平线分为上、中、下三区；每区再以前、后纵线分为前、中、后三区，共九区。前纵隔位于胸骨与气管、升主动脉、心脏前沿连线之间，是胸腺瘤、畸胎类肿瘤好发处；中纵隔为气管、主动脉弓、肺门和心脏所在区域；后纵隔为食管前缘以后、脊柱前方。"
+   ],
+   "explain": "上下两线分三区（上/中/下），前后两线再三区（前/中/后），3×3=9。"
+  },
+  {
+   "id": "k4",
+   "chapter": "ch8",
+   "type": "card",
+   "stem": "良、恶性龛影的鉴别",
+   "answer": [
+    "良性：龛影突出于胃轮廓之外，圆形或椭圆形、边缘光滑整齐；周围黏膜纠集并直达龛影边缘，柔软；附近胃壁柔软、蠕动存在。恶性：龛影位于胃轮廓之内，形态不规则、边缘不整齐；黏膜破坏中断、呈结节状或杵状、僵硬；附近胃壁僵硬、蠕动消失；可见半月综合征。"
+   ],
+   "explain": "口诀：良性“外、光、聚、软”；恶性“内、不整、断、硬”。"
+  },
+  {
+   "id": "x1",
+   "chapter": "ch1",
+   "type": "single",
+   "stem": "X线成像的物理学基础是X线的哪种特性？",
+   "options": [
+    "穿透性",
+    "荧光效应",
+    "感光效应",
+    "生物效应"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "穿透性是成像基础；荧光效应对应透视，感光效应对应摄片。",
+   "ext": true
+  },
+  {
+   "id": "x2",
+   "chapter": "ch1",
+   "type": "single",
+   "stem": "CT检查中，窗宽变窄时会出现？",
+   "options": [
+    "对比度增强、显示范围减小",
+    "对比度减弱、显示范围增大",
+    "图像整体变亮",
+    "图像整体变暗"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "窗宽决定显示的CT值范围：窗宽越窄，对比越强，但覆盖的组织范围越小。",
+   "ext": true
+  },
+  {
+   "id": "x3",
+   "chapter": "ch1",
+   "type": "single",
+   "stem": "患者体内有非钛合金金属植入物，应禁用的检查是？",
+   "options": [
+    "X线平片",
+    "CT平扫",
+    "超声",
+    "MRI"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "强磁场可使金属移位、产热，非钛合金植入物为MRI禁忌。",
+   "ext": true
+  },
+  {
+   "id": "x4",
+   "chapter": "ch1",
+   "type": "single",
+   "stem": "急腹症怀疑消化道穿孔，首选的影像检查是？",
+   "options": [
+    "立位腹部平片",
+    "腹部MRI",
+    "钡餐造影",
+    "腹部超声"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "立位腹平片可显示膈下游离气体；钡餐为禁忌。",
+   "ext": true
+  },
+  {
+   "id": "x5",
+   "chapter": "ch1",
+   "type": "single",
+   "stem": "怀疑胆囊结石，首选的检查方法是？",
+   "options": [
+    "超声",
+    "CT增强",
+    "MRI",
+    "平片"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "肝胆胰脾疾病首选超声：无辐射、便捷、可重复。",
+   "ext": true
+  },
+  {
+   "id": "x6",
+   "chapter": "ch1",
+   "type": "single",
+   "stem": "关于X线影像密度，正确的是？",
+   "options": [
+    "组织密度越高、厚度越大，影像越白",
+    "组织密度越高，影像越黑",
+    "厚度越大，影像越黑",
+    "与密度和厚度无关"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "密度高、厚度大→X线吸收多→影像偏白。",
+   "ext": true
+  },
+  {
+   "id": "x7",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "慢性支气管炎肺功能诊断标准是？",
+   "options": [
+    "FEV1/FVC≤70%",
+    "FEV1/FVC≥80%",
+    "残气量减少",
+    "肺总量减少"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "FEV1/FVC≤70%提示阻塞性通气障碍。",
+   "ext": true
+  },
+  {
+   "id": "x8",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "大叶性肺炎实变期最具特征性的征象是？",
+   "options": [
+    "空气支气管征",
+    "轨道征",
+    "倒S征",
+    "帆征"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "实变肺组织内可见含气支气管影，即空气支气管征。",
+   "ext": true
+  },
+  {
+   "id": "x9",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "小叶性肺炎（支气管肺炎）好发于？",
+   "options": [
+    "双肺下叶",
+    "双肺上叶",
+    "右肺中叶",
+    "胸膜下"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "沿支气管分布，好发双下肺。",
+   "ext": true
+  },
+  {
+   "id": "x10",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "中央型肺癌是指发生于？",
+   "options": [
+    "段及段以上支气管",
+    "段以下支气管",
+    "肺泡",
+    "胸膜"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "段及段以上为中央型，段以下为周围型。",
+   "ext": true
+  },
+  {
+   "id": "x11",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "“倒S征”提示？",
+   "options": [
+    "中央型肺癌合并右上叶肺不张",
+    "周围型肺癌",
+    "大叶性肺炎",
+    "肺结核球"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "肺门肿块+水平裂上移，边缘呈S形。",
+   "ext": true
+  },
+  {
+   "id": "x12",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "右上叶肺不张时，水平叶间裂的改变是？",
+   "options": [
+    "上移",
+    "下移",
+    "不变",
+    "消失"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "肺体积缩小牵拉叶间裂上移。",
+   "ext": true
+  },
+  {
+   "id": "x13",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "气胸的典型X线表现是？",
+   "options": [
+    "无肺纹理透亮带伴肺压缩边缘",
+    "肺内斑片影",
+    "肺门肿块",
+    "膈下游离气体"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "胸膜腔积气形成无纹理透亮区，内侧为压缩肺边缘。",
+   "ext": true
+  },
+  {
+   "id": "x14",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "大量胸腔积液时纵隔移位方向是？",
+   "options": [
+    "向健侧移位",
+    "向患侧移位",
+    "无移位",
+    "向上移位"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "积液推挤纵隔向健侧；肺不张则向患侧。",
+   "ext": true
+  },
+  {
+   "id": "x15",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "原发综合征的典型表现是？",
+   "options": [
+    "哑铃征",
+    "倒S征",
+    "轨道征",
+    "半月征"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "原发灶、淋巴管炎、肺门淋巴结增大构成哑铃状。",
+   "ext": true
+  },
+  {
+   "id": "x16",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "支气管扩张的典型征象是？",
+   "options": [
+    "轨道征、印戒征",
+    "倒S征",
+    "新月征",
+    "帆征"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "柱状扩张呈轨道征，囊状扩张呈印戒征。",
+   "ext": true
+  },
+  {
+   "id": "x17",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "肺脓肿的典型影像表现是？",
+   "options": [
+    "厚壁空洞伴气液平面",
+    "薄壁空洞无液平",
+    "弥漫结节",
+    "肺门肿块"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "厚壁空洞、内壁较光整，常伴气液平面。",
+   "ext": true
+  },
+  {
+   "id": "x18",
+   "chapter": "ch2",
+   "type": "single",
+   "stem": "肺转移瘤最常见的表现是？",
+   "options": [
+    "两肺多发棉球样结节",
+    "单发厚壁空洞",
+    "肺叶实变",
+    "胸膜钙化"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "血行转移呈多发大小不等结节。",
+   "ext": true
+  },
+  {
+   "id": "x19",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "胃肠道穿孔最典型的X线征象是？",
+   "options": [
+    "膈下游离气体",
+    "肠管扩张",
+    "气液平面",
+    "胃泡增大"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "立位腹平片见膈下新月形游离气体。",
+   "ext": true
+  },
+  {
+   "id": "x20",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "诊断肠梗阻首选的检查是？",
+   "options": [
+    "立位腹部平片",
+    "腹部超声",
+    "钡灌肠",
+    "MRI"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "可见阶梯状气液平面；肠道气体影响超声。",
+   "ext": true
+  },
+  {
+   "id": "x21",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "结肠癌“苹果核征”多见于？",
+   "options": [
+    "浸润型",
+    "肿块型",
+    "溃疡型",
+    "息肉型"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "环形狭窄、两端膨大，提示浸润型结肠癌。",
+   "ext": true
+  },
+  {
+   "id": "x22",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "“皮革胃”属于胃癌的哪一型？",
+   "options": [
+    "浸润型",
+    "溃疡型",
+    "肿块型",
+    "息肉型"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "癌沿胃壁弥漫浸润，胃壁僵硬、胃腔缩小。",
+   "ext": true
+  },
+  {
+   "id": "x23",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "肝细胞癌的强化特点是？",
+   "options": [
+    "快进快出",
+    "早出晚归",
+    "环形强化",
+    "不强化"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "肝动脉供血，动脉期强化、门脉期廓清。",
+   "ext": true
+  },
+  {
+   "id": "x24",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "肝海绵状血管瘤的强化特点是？",
+   "options": [
+    "边缘结节状强化，逐渐向中心填充",
+    "快进快出",
+    "环形强化",
+    "不强化"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "“早出晚归”，向心性填充。",
+   "ext": true
+  },
+  {
+   "id": "x25",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "与正常胰腺相比，胰腺癌的强化特点是？",
+   "options": [
+    "低于正常胰腺",
+    "高于正常胰腺",
+    "等于正常胰腺",
+    "不强化"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "胰腺癌为乏血供肿瘤；胰岛细胞瘤富血供。",
+   "ext": true
+  },
+  {
+   "id": "x26",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "关于十二指肠憩室，正确的是？",
+   "options": [
+    "有正常黏膜通入，属独立疾病",
+    "是恶性肿瘤的一种",
+    "由溃疡形成",
+    "无黏膜通入"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "憩室为管壁薄弱处囊袋状膨出，与龛影鉴别在于有正常黏膜通入。",
+   "ext": true
+  },
+  {
+   "id": "x27",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "骨折后何时骨折线显示最清晰？",
+   "options": [
+    "24～72小时",
+    "立即",
+    "1周后",
+    "1个月后"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "24小时内因血肿可模糊，24～72小时最清晰，之后骨痂形成又变模糊。",
+   "ext": true
+  },
+  {
+   "id": "x28",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "下列哪项不是骨肿瘤的基本X线征象？",
+   "options": [
+    "骨质增生硬化",
+    "骨质破坏",
+    "瘤骨形成",
+    "骨膜反应"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "骨质增生硬化见于退行性骨关节病和慢性炎症。",
+   "ext": true
+  },
+  {
+   "id": "x29",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "骨肉瘤最好发于？",
+   "options": [
+    "青少年长骨干骺端",
+    "老年人脊柱",
+    "儿童颅骨",
+    "成人骨盆"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "好发股骨远端、胫骨近端和肱骨近端干骺端。",
+   "ext": true
+  },
+  {
+   "id": "x30",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "骨软骨瘤的生长方向是？",
+   "options": [
+    "背向关节生长",
+    "朝向关节生长",
+    "沿骨干生长",
+    "向髓腔内生长"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "自干骺端背向关节突出，皮质髓腔与母骨相通。",
+   "ext": true
+  },
+  {
+   "id": "x31",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "脊柱结核最典型的表现是？",
+   "options": [
+    "椎体边缘破坏伴椎间隙变窄",
+    "椎体广泛硬化",
+    "椎弓根破坏",
+    "椎间盘突出"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "累及相邻椎体上下缘，椎间隙变窄/消失，冷脓肿钙化。",
+   "ext": true
+  },
+  {
+   "id": "x32",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "股骨头缺血坏死的典型征象是？",
+   "options": [
+    "新月征",
+    "倒S征",
+    "轨道征",
+    "帆征"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "软骨下透亮带（新月征），继而塌陷。",
+   "ext": true
+  },
+  {
+   "id": "x33",
+   "chapter": "ch4",
+   "type": "single",
+   "stem": "骨转移瘤最好发的部位是？",
+   "options": [
+    "脊柱等中轴骨",
+    "四肢长骨远端",
+    "手足短骨",
+    "颅骨缝"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "红骨髓丰富的中轴骨最常受累。",
+   "ext": true
+  },
+  {
+   "id": "x34",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "超急性期脑梗死最敏感的检查是？",
+   "options": [
+    "MRI（DWI）",
+    "CT平扫",
+    "X线平片",
+    "超声"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "CT可阴性，DWI可早期显示细胞毒性水肿。",
+   "ext": true
+  },
+  {
+   "id": "x35",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "急诊怀疑脑卒中时，首选CT平扫的目的是？",
+   "options": [
+    "排除脑出血",
+    "显示梗死范围",
+    "评价血管狭窄",
+    "观察脑萎缩"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "快速排除出血，决定是否溶栓。",
+   "ext": true
+  },
+  {
+   "id": "x36",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "脑梗死亚急性期（1～2周）CT上可出现？",
+   "options": [
+    "模糊效应",
+    "明显高密度",
+    "钙化",
+    "环形强化"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "病灶密度接近正常脑组织，易漏诊。",
+   "ext": true
+  },
+  {
+   "id": "x37",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "高血压性脑出血最好发的部位是？",
+   "options": [
+    "基底节/内囊",
+    "大脑皮质",
+    "小脑皮质",
+    "蛛网膜下腔"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "多位于基底节、内囊等白质区。",
+   "ext": true
+  },
+  {
+   "id": "x38",
+   "chapter": "ch5",
+   "type": "single",
+   "stem": "硬膜外血肿的典型形态是？",
+   "options": [
+    "梭形，不跨颅缝",
+    "新月形，可跨颅缝",
+    "不规则形",
+    "环形"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "双凸透镜形，受颅缝限制；硬膜下为新月形。",
+   "ext": true
+  },
+  {
+   "id": "x39",
+   "chapter": "ch6",
+   "type": "single",
+   "stem": "二尖瓣狭窄首先引起哪个心腔增大？",
+   "options": [
+    "左心房",
+    "左心室",
+    "右心房",
+    "右心室"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "左房排血受阻，首先左房增大。",
+   "ext": true
+  },
+  {
+   "id": "x40",
+   "chapter": "ch6",
+   "type": "single",
+   "stem": "诊断心包积液首选的检查是？",
+   "options": [
+    "超声",
+    "心电图",
+    "胸部X线",
+    "CT"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "超声安全、经济，并可引导穿刺；X线呈烧瓶心。",
+   "ext": true
+  }
+ ]
+};
+
+</script>
+<script>
+(function(){
+  const BANK = window.BANK || {chapters:[],questions:[]};
+  const TYPE = {single:"单选", tf:"判断", card:"背诵"};
+  const L = "ABCDEFG";
+  const $ = s => document.querySelector(s);
+  const stage = $("#stage");
+
+  /* ---------- 状态 ---------- */
+  const KEY = "yx_bank_v3";
+  const S = { mode:"order", chapter:"all", idx:0, answers:{}, done:{}, fav:{}, wrong:{}, typed:{} };
+  try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
+  const save = () => localStorage.setItem(KEY, JSON.stringify({
+    answers:S.answers, done:S.done, fav:S.fav, wrong:S.wrong, typed:S.typed }));
+
+  const chapterName = id => (BANK.chapters.find(c => c.id === id) || {}).name || "未分类";
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+  const shuffle = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+  function pool(){
+    let qs = BANK.questions.slice();
+    if (S.chapter !== "all") qs = qs.filter(q => q.chapter === S.chapter);
+    if (S.mode === "wrong") qs = qs.filter(q => S.wrong[q.id]);
+    if (S.mode === "fav") qs = qs.filter(q => S.fav[q.id]);
+    if (S.mode === "random") qs = shuffle(qs);
+    return qs;
+  }
+
+  /* ---------- 练习 ---------- */
+  function renderChapters(){
+    const total = BANK.questions.length;
+    let h = '<div class="ch'+(S.chapter==="all"?" active":"")+'" data-ch="all"><span>全部</span><span class="n">'+total+'</span></div>';
+    BANK.chapters.forEach(c => {
+      const n = BANK.questions.filter(q => q.chapter === c.id).length;
+      if (!n) return;
+      h += '<div class="ch'+(S.chapter===c.id?" active":"")+'" data-ch="'+c.id+'"><span>'+c.name+'</span><span class="n">'+n+'</span></div>';
+    });
+    $("#chapters").innerHTML = h;
+    $("#chapters").querySelectorAll(".ch").forEach(el => {
+      el.onclick = () => { S.chapter = el.dataset.ch; S.idx = 0; renderChapters(); renderPractice(); };
+    });
+  }
+  function renderStats(){
+    const doneIds = Object.keys(S.done).filter(k => S.done[k] !== undefined);
+    const right = doneIds.filter(k => S.done[k] === true).length;
+    $("#sDone").textContent = doneIds.length;
+    $("#sRight").textContent = doneIds.length ? Math.round(right/doneIds.length*100)+"%" : "0%";
+    $("#sWrong").textContent = Object.keys(S.wrong).length;
+  }
+
+  function renderPractice(){
+    const qs = pool(); renderStats();
+    if (!qs.length) { stage.innerHTML = '<div class="blank">这个范围还没有题目</div>'; return; }
+    if (S.idx >= qs.length) S.idx = 0;
+    if (S.idx < 0) S.idx = qs.length - 1;
+    const q = qs[S.idx];
+    stage.innerHTML = q.type === "card" ? cardHtml(q, qs) : singleHtml(q, qs);
+    if (q.type === "card") bindCard(q); else bindSingle(q);
+  }
+
+  function headHtml(q, qs){
+    const tag = q.type === "card" ? '<span class="tag tf">背诵</span>'
+      : (q.ext ? '<span class="tag ext">扩展</span>' : '<span class="tag">单选</span>');
+    return '<div class="qhead">'+tag+'<span style="font-size:12px;color:var(--sub)">'+chapterName(q.chapter)+
+      '</span><span class="qidx">'+(S.idx+1)+' / '+qs.length+'</span></div>';
+  }
+
+  function singleHtml(q, qs){
+    const sel = (S.answers[q.id] || []).slice();
+    const answered = Object.prototype.hasOwnProperty.call(S.done, q.id);
+    let h = headHtml(q, qs) + '<div class="qbody"><p class="stem">'+esc(q.stem)+'</p>';
+    q.options.forEach((o, i) => {
+      let cls = "opt";
+      if (answered) {
+        if (q.answer.includes(i)) cls += " right";
+        else if (sel.includes(i)) cls += " wrong";
+      } else if (sel.includes(i)) cls += " sel";
+      h += '<div class="'+cls+'" data-i="'+i+'"><span class="k">'+L[i]+'</span><span>'+esc(o)+'</span></div>';
+    });
+    h += '</div>';
+    h += '<div class="exp'+(answered?" show":"")+'">'+explainHtml(q, answered)+'</div>';
+    h += '<div class="foot"><button class="btn ghost" id="prev">上一题</button>'+
+         '<button class="btn ghost" id="fav">'+(S.fav[q.id]?"★ 已收藏":"☆ 收藏")+'</button>'+
+         '<span class="kbd">A–E 选择 · Enter 下一题</span>'+
+         '<button class="btn" id="next">'+(answered?"下一题":"提交")+'</button></div>';
+    return h;
+  }
+
+  function explainHtml(q, answered){
+    if (!answered) return "";
+    const sel = S.answers[q.id] || [];
+    const right = JSON.stringify([...q.answer].sort()) === JSON.stringify([...sel].sort());
+    const ans = q.answer.map(i => L[i]).join("、");
+    return '<div class="res '+(right?"ok":"bad")+'">'+(right?"✓ 回答正确":"✗ 回答错误")+
+      '　正确答案：'+ans+'</div><div>'+(q.explain ? esc(q.explain) : "（原题库未提供解析）")+'</div>';
+  }
+
+  function bindSingle(q){
+    stage.querySelectorAll(".opt").forEach(el => {
+      el.onclick = () => {
+        if (Object.prototype.hasOwnProperty.call(S.done, q.id)) return;
+        S.answers[q.id] = [+el.dataset.i];
+        submitPractice(q);
+      };
+    });
+    $("#prev").onclick = () => { S.idx--; renderPractice(); };
+    $("#next").onclick = () => {
+      if (Object.prototype.hasOwnProperty.call(S.done, q.id)) { S.idx++; renderPractice(); }
+      else if ((S.answers[q.id]||[]).length) submitPractice(q);
+    };
+    $("#fav").onclick = () => { S.fav[q.id] = !S.fav[q.id]; save(); renderPractice(); };
+  }
+  function submitPractice(q){
+    const sel = S.answers[q.id] || [];
+    if (!sel.length) return;
+    const right = JSON.stringify([...q.answer].sort()) === JSON.stringify([...sel].sort());
+    S.done[q.id] = right;
+    if (right) delete S.wrong[q.id]; else S.wrong[q.id] = true;
+    save(); renderPractice();
+  }
+
+  function cardHtml(q, qs){
+    const shown = !!S.shown && !!S.shown[q.id];
+    const marked = Object.prototype.hasOwnProperty.call(S.done, q.id) && S.done[q.id] !== undefined;
+    const typed = S.typed[q.id] || "";
+    let h = headHtml(q, qs) + '<div class="qbody"><p class="stem">'+esc(q.stem)+'</p>'+
+      '<div style="font-size:12.5px;color:var(--sub);margin-bottom:8px">先自己写/默背，再对照参考答案（可打字，内容自动保存）</div>'+
+      '<textarea id="ta" placeholder="在这里输入你的答案…">'+esc(typed)+'</textarea></div>';
+    h += '<div class="exp'+(shown?" show":"")+'" id="cardExp">'+
+         '<div class="res ok">参考答案</div><div>'+(q.answer||[]).map(a=>esc(a)).join("<br>")+'</div>'+
+         (q.explain ? '<div style="margin-top:8px;color:var(--sub)">💡 '+esc(q.explain)+'</div>' : '')+'</div>';
+    h += '<div class="foot"><button class="btn ghost" id="prev">上一题</button>'+
+         '<button class="btn ghost" id="fav">'+(S.fav[q.id]?"★ 已收藏":"☆ 收藏")+'</button>'+
+         (shown ? '<button class="btn ghost" id="no">没记住</button><button class="btn" id="yes">记住了</button>'
+                : '<button class="btn" id="show">查看参考答案</button>')+'</div>';
+    return h;
+  }
+  function bindCard(q){
+    const ta = $("#ta");
+    if (ta) ta.oninput = () => { S.typed[q.id] = ta.value; save(); };
+    const b = id => document.getElementById(id);
+    if (b("show")) b("show").onclick = () => { S.shown = S.shown || {}; S.shown[q.id] = true; renderPractice(); };
+    if (b("yes")) b("yes").onclick = () => { S.done[q.id] = true; delete S.wrong[q.id]; save(); S.idx++; renderPractice(); };
+    if (b("no")) b("no").onclick = () => { S.done[q.id] = false; S.wrong[q.id] = true; save(); S.idx++; renderPractice(); };
+    if (b("prev")) b("prev").onclick = () => { S.idx--; renderPractice(); };
+    if (b("fav")) b("fav").onclick = () => { S.fav[q.id] = !S.fav[q.id]; save(); renderPractice(); };
+  }
+
+  /* ---------- 模考 ---------- */
+  const EX = { on:false, list:[], ans:{}, idx:0, left:0, timer:null, n:30, min:30 };
+  function showExam(setup){
+    $("#viewPractice").style.display = "none";
+    $("#viewExam").style.display = "block";
+    $("#tabPractice").classList.remove("active"); $("#tabExam").classList.add("active");
+    if (setup) examSetup();
+  }
+  function showPractice(){
+    $("#viewExam").style.display = "none"; $("#viewPractice").style.display = "block";
+    $("#tabExam").classList.remove("active"); $("#tabPractice").classList.add("active");
+    if (EX.timer) { clearInterval(EX.timer); EX.timer = null; }
+    EX.on = false; renderPractice();
+  }
+  function examSetup(){
+    const v = $("#viewExam");
+    v.innerHTML = '<div class="card exam-setup"><h2>模拟考试</h2>'+
+      '<div style="color:var(--sub);font-size:13px;margin-bottom:14px">从全部题库随机抽题，交卷后统一评分并给出解析。</div>'+
+      '<div style="font-weight:700;font-size:13.5px">题量</div><div class="optrow" id="pickN">'+
+      [20,30,50,BANK.questions.length].map((n,i)=>'<div class="pick'+(i===1?" active":"")+'" data-n="'+n+'">'+(n===BANK.questions.length?"全部 "+n:n+" 题")+'</div>').join("")+'</div>'+
+      '<div style="font-weight:700;font-size:13.5px">时间</div><div class="optrow" id="pickM">'+
+      [20,30,45,60].map((m,i)=>'<div class="pick'+(i===1?" active":"")+'" data-m="'+m+'">'+m+' 分钟</div>').join("")+'</div>'+
+      '<button class="btn" id="start" style="width:100%">开始考试</button>'+
+      '<div style="font-size:12px;color:var(--sub);margin-top:10px">提示：考试中不显示对错，可随时切换题目；时间到自动交卷。</div></div>';
+    let n = 30, m = 30;
+    $("#pickN").onclick = e => { const t = e.target.closest(".pick"); if(!t) return;
+      $("#pickN").querySelectorAll(".pick").forEach(x=>x.classList.remove("active")); t.classList.add("active"); n = +t.dataset.n; };
+    $("#pickM").onclick = e => { const t = e.target.closest(".pick"); if(!t) return;
+      $("#pickM").querySelectorAll(".pick").forEach(x=>x.classList.remove("active")); t.classList.add("active"); m = +t.dataset.m; };
+    $("#start").onclick = () => startExam(n, m);
+  }
+  function startExam(n, m){
+    const singles = BANK.questions.filter(q => q.type === "single");
+    EX.list = shuffle(singles).slice(0, Math.min(n, singles.length));
+    EX.ans = {}; EX.idx = 0; EX.on = true; EX.left = m*60;
+    const v = $("#viewExam");
+    v.innerHTML = '<div class="card"><div class="exam-top"><b>模拟考试</b>'+
+      '<span style="font-size:12px;color:var(--sub)">'+EX.list.length+' 题</span>'+
+      '<span class="timer" id="timer">--:--</span><span class="spacer"></span>'+
+      '<button class="btn" id="submit">交卷</button></div>'+
+      '<div id="examStage"></div><div class="sheet" id="sheet"></div></div>';
+    $("#submit").onclick = () => { if (confirm("确定交卷？")) submitExam(); };
+    EX.timer = setInterval(tick, 1000); tick(); renderExam();
+  }
+  function tick(){
+    EX.left--;
+    const t = $("#timer"); if (!t) return;
+    const mm = String(Math.max(0, Math.floor(EX.left/60))).padStart(2,"0");
+    const ss = String(Math.max(0, EX.left%60)).padStart(2,"0");
+    t.textContent = mm+":"+ss;
+    t.classList.toggle("warn", EX.left <= 60);
+    if (EX.left <= 0) { clearInterval(EX.timer); EX.timer = null; submitExam(true); }
+  }
+  function renderExam(){
+    const q = EX.list[EX.idx];
+    const sel = EX.ans[q.id] || [];
+    let h = '<div class="qhead"><span class="tag">单选</span><span style="font-size:12px;color:var(--sub)">'+
+      chapterName(q.chapter)+'</span><span class="qidx">'+(EX.idx+1)+' / '+EX.list.length+'</span></div>';
+    h += '<div class="qbody"><p class="stem">'+esc(q.stem)+'</p>';
+    q.options.forEach((o,i)=>{
+      h += '<div class="opt'+(sel.includes(i)?" sel":"")+'" data-i="'+i+'"><span class="k">'+L[i]+'</span><span>'+esc(o)+'</span></div>';
+    });
+    h += '</div><div class="foot"><button class="btn ghost" id="eprev">上一题</button>'+
+      '<button class="btn ghost" id="enext">下一题</button></div>';
+    $("#examStage").innerHTML = h;
+    $("#examStage").querySelectorAll(".opt").forEach(el=>{
+      el.onclick = () => { EX.ans[q.id] = [+el.dataset.i]; renderExam(); };
+    });
+    $("#eprev").onclick = () => { if (EX.idx>0){ EX.idx--; renderExam(); } };
+    $("#enext").onclick = () => { if (EX.idx<EX.list.length-1){ EX.idx++; renderExam(); } };
+    let s = "";
+    EX.list.forEach((qq,i)=>{
+      s += '<div class="sq'+(EX.ans[qq.id]?" done":"")+(i===EX.idx?" cur":"")+'" data-i="'+i+'">'+(i+1)+'</div>';
+    });
+    $("#sheet").innerHTML = s;
+    $("#sheet").querySelectorAll(".sq").forEach(el=>{ el.onclick = () => { EX.idx = +el.dataset.i; renderExam(); }; });
+  }
+  function submitExam(auto){
+    if (EX.timer) { clearInterval(EX.timer); EX.timer = null; }
+    EX.on = false;
+    let right = 0;
+    EX.list.forEach(q => {
+      const sel = EX.ans[q.id] || [];
+      const ok = JSON.stringify([...q.answer].sort()) === JSON.stringify([...sel].sort());
+      if (ok) right++;
+    });
+    const total = EX.list.length;
+    const score = Math.round(right/total*100);
+    const wrongs = EX.list.filter(q => JSON.stringify([...q.answer].sort()) !== JSON.stringify([...(EX.ans[q.id]||[])].sort()));
+    let h = '<div class="card result"><div style="color:var(--sub);font-size:13px">'+(auto?"时间到，已自动交卷":"交卷完成")+'</div>'+
+      '<div class="score">'+score+'<span style="font-size:16px;color:var(--sub);font-weight:400"> 分</span></div>'+
+      '<div style="color:var(--sub);font-size:13.5px;margin-bottom:10px">答对 '+right+' / '+total+' 题</div>'+
+      '<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn" id="again">再考一次</button>'+
+      '<button class="btn ghost" id="back">返回练习</button></div>';
+    if (wrongs.length){
+      h += '<div style="font-weight:700;margin:10px 0 4px">错题回顾（'+wrongs.length+'）</div>';
+      wrongs.forEach(q=>{
+        const mine = (EX.ans[q.id]||[]).map(i=>L[i]).join("、") || "未作答";
+        h += '<div class="wrongitem"><div class="q">'+esc(q.stem)+'</div>'+
+          '<div class="b">你的答案：'+mine+'</div>'+
+          '<div class="a">正确答案：'+q.answer.map(i=>L[i]).join("、")+'（'+esc(q.options[q.answer[0]])+'）</div>'+
+          '<div class="e">'+(q.explain?esc(q.explain):"")+'</div></div>';
+      });
+    } else {
+      h += '<div style="color:var(--ok);font-weight:700">全部答对，厉害！</div>';
+    }
+    h += '</div>';
+    $("#viewExam").innerHTML = h;
+    $("#again").onclick = () => examSetup();
+    $("#back").onclick = () => showPractice();
+  }
+
+  /* ---------- 事件 ---------- */
+  document.querySelectorAll("#modes .mode").forEach(el=>{
+    el.onclick = () => {
+      document.querySelectorAll("#modes .mode").forEach(x=>x.classList.remove("active"));
+      el.classList.add("active"); S.mode = el.dataset.mode; S.idx = 0; renderPractice();
+    };
+  });
+  $("#tabPractice").onclick = () => showPractice();
+  $("#tabExam").onclick = () => showExam(true);
+  $("#btnReset").onclick = () => {
+    if (!confirm("清空练习记录、错题、收藏和默写内容？")) return;
+    S.answers={}; S.done={}; S.fav={}; S.wrong={}; S.typed={}; S.shown={}; save(); renderPractice();
+  };
+  document.addEventListener("keydown", e=>{
+    if (EX.on || $("#viewExam").style.display === "block") return;
+    const qs = pool(); if (!qs.length) return;
+    const q = qs[S.idx];
+    if (e.key === "Enter") { const n = $("#next"), s = $("#show"); if (n) n.click(); else if (s) s.click(); return; }
+    const i = L.indexOf(e.key.toUpperCase());
+    if (i >= 0 && q.type === "single" && !Object.prototype.hasOwnProperty.call(S.done, q.id) && i < q.options.length) {
+      S.answers[q.id] = [i]; submitPractice(q);
+    }
+    if (e.key === "ArrowLeft") { S.idx--; renderPractice(); }
+    if (e.key === "ArrowRight") { S.idx++; renderPractice(); }
+  });
+
+  const fb = document.getElementById("fb");
+  if (fb) fb.style.display = "none";
+  renderChapters(); renderPractice();
+})();
+</script>
+</body>
+</html>
