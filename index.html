@@ -2,2862 +2,4132 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#0f6e73">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="影像刷题">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>医学影像学 · 刷题与模考</title>
+<meta name="theme-color" content="#5b7cfa">
+<title>康复刷题</title>
 <style>
-:root{
-  --bg:#f4f7f9; --card:#fff; --ink:#1c2b33; --sub:#61727c;
-  --teal:#0f6e73; --teal-l:#e3f1f1; --line:#e2eaee;
-  --ok:#2e7d5b; --ok-bg:#e7f4ee; --bad:#b23a48; --bad-bg:#fbeaec;
-  --gold:#b8860b; --shadow:0 10px 30px rgba(16,58,72,.08);
-}
+:root{--bg:#f3f6fc;--card:#fff;--ink:#1f2a37;--sub:#6b7a90;--pri:#5b7cfa;--pri-l:#eef2ff;--mint-l:#e6faf5;--line:#e8eef7;--ok:#18a058;--ok-bg:#eafaf1;--bad:#e5484d;--bad-bg:#fdeeee;--gold:#b7791f;--shadow:0 8px 28px rgba(52,84,150,.08)}
+body.dark{--bg:#101724;--card:#18212f;--ink:#e7edf6;--sub:#94a3b8;--pri:#7c93ff;--pri-l:#1e2a45;--mint-l:#12312b;--line:#26324a;--ok:#3ddc97;--ok-bg:#123226;--bad:#ff7b81;--bad-bg:#3a1c21;--gold:#f0c36d;--shadow:0 8px 28px rgba(0,0,0,.35)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;
-  font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);
-  backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
-.hwrap{max-width:1080px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
-.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;
-  font-weight:700;font-size:15px;background:linear-gradient(135deg,#0f6e73,#148f96)}
-.title{font-weight:700;font-size:15.5px}
-.title small{display:block;font-weight:400;font-size:11.5px;color:var(--sub)}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;transition:background .2s}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hw{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.back{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:16px;color:var(--sub);display:grid;place-items:center}
+.hname{font-weight:800;font-size:16px}.hname small{display:block;font-weight:400;font-size:11px;color:var(--sub)}
 .spacer{flex:1}
-.tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;
-  font-size:13px;color:var(--sub);cursor:pointer}
-.tab.active{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
-main{max-width:1080px;margin:0 auto;padding:16px 18px 80px}
-.grid{display:grid;grid-template-columns:250px 1fr;gap:16px;align-items:start}
-@media(max-width:820px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-.panel{padding:14px}
-.panel h3{margin:0 0 8px;font-size:12.5px;letter-spacing:.5px;color:var(--sub);font-weight:600}
-.chapters{display:flex;flex-direction:column;gap:4px;max-height:300px;overflow:auto}
-.ch{display:flex;justify-content:space-between;padding:7px 9px;border-radius:9px;cursor:pointer;font-size:13px;border:1px solid transparent}
-.ch:hover{background:#f6fafb}
-.ch.active{background:var(--teal-l);border-color:#cfe6e6;color:var(--teal);font-weight:600}
-.ch .n{font-size:11px;color:var(--sub)}
-.modes{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.mode{flex:1 1 46%;text-align:center;padding:7px 4px;border-radius:9px;border:1px solid var(--line);
-  font-size:12px;cursor:pointer;background:#fff;color:var(--sub)}
-.mode.active{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
-.stat{display:flex;gap:8px;margin-top:12px}
-.stat div{flex:1;background:#f8fbfc;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
-.stat b{display:block;font-size:17px;color:var(--teal)}
-.stat span{font-size:10.5px;color:var(--sub)}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:11px;padding:7px 12px;font-size:12.5px;color:var(--sub);cursor:pointer;font-weight:600}
+main{max-width:920px;margin:0 auto;padding:16px 16px 90px}
+.hero{border-radius:20px;padding:22px;color:#fff;background:linear-gradient(135deg,#6d8cff 0%,#5b7cfa 45%,#46c7b0 100%);box-shadow:0 14px 34px rgba(91,124,250,.28)}
+.hero h1{margin:0 0 4px;font-size:21px}.hero p{margin:0;font-size:12.5px;opacity:.92}
+.subs{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.subs{grid-template-columns:1fr}}
+.subcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;box-shadow:var(--shadow)}
+.subcard:hover{border-color:#cfdaff}
+.subcard h3{margin:0;font-size:16px}
+.bar{height:6px;border-radius:99px;background:var(--line);margin:10px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5b7cfa,#4cc9b0)}
+.srow{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub)}
+.pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--pri-l);color:var(--pri);font-weight:700}
+.pill.mint{background:var(--mint-l);color:#0e9384}.pill.gold{background:#fff4e0;color:var(--gold)}.pill.red{background:var(--bad-bg);color:var(--bad)}.pill.violet{background:#f0ebff;color:#6b46c1}
+body.dark .pill.gold{background:#33280f}body.dark .pill.violet{background:#2a2247;color:#b7a4ff}
+.secs{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.sec{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;box-shadow:var(--shadow)}
+.sec:hover{border-color:#cfdaff}
+.sec .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;flex:none}
+.sec .tt{font-weight:800;font-size:14.5px}
+.sec .ss{font-size:11.5px;color:var(--sub)}
+.sec .arr{color:#b8c3d6;font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 .qhead{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.tag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--teal-l);color:var(--teal);font-weight:600}
-.tag.tf{background:#fff4e0;color:#a5651a}
-.tag.ext{background:#eef3ff;color:#3b5bdb}
-.qidx{margin-left:auto;font-size:12px;color:var(--sub)}
-.qbody{padding:18px 20px}
-.stem{font-size:16px;font-weight:600;line-height:1.7;margin:0 0 14px}
-.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:11px;
-  padding:11px 13px;margin-bottom:9px;cursor:pointer;background:#fff}
-.opt:hover{border-color:#b9d8d9;background:#fbfdfd}
-.opt .k{flex:none;width:23px;height:23px;border-radius:7px;background:#f1f5f6;color:var(--sub);
-  display:grid;place-items:center;font-size:12px;font-weight:700}
-.opt.sel{border-color:var(--teal);background:var(--teal-l)}
-.opt.sel .k{background:var(--teal);color:#fff}
-.opt.right{border-color:var(--ok);background:var(--ok-bg)}
-.opt.right .k{background:var(--ok);color:#fff}
-.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
-.opt.wrong .k{background:var(--bad);color:#fff}
-.foot{display:flex;align-items:center;gap:9px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
-.btn{border:none;border-radius:10px;padding:9px 17px;font-size:13.5px;font-weight:600;cursor:pointer;
-  background:var(--teal);color:#fff}
-.btn.ghost{background:#fff;color:var(--sub);border:1px solid var(--line)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.exp{margin:0 16px 16px;border-radius:11px;background:#f8fbfc;border:1px solid var(--line);
-  padding:12px 14px;font-size:13.5px;display:none}
-.exp.show{display:block}
-.exp .res{font-weight:700;margin-bottom:5px}
-.exp .res.ok{color:var(--ok)}
-.exp .res.bad{color:var(--bad)}
-.exp b{color:var(--teal)}
-textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;
-  font:inherit;font-size:14px;resize:vertical;background:#fff;color:var(--ink)}
-textarea:focus{outline:none;border-color:var(--teal);background:#fbfefe}
-.blank{padding:50px 18px;text-align:center;color:var(--sub)}
-.kbd{font-size:11px;color:var(--sub);margin-left:auto}
-/* 考试 */
-.exam-setup{max-width:640px;margin:20px auto;padding:24px}
-.exam-setup h2{margin:0 0 6px;font-size:19px}
-.optrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
-.pick{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 16px;font-size:13.5px;cursor:pointer;color:var(--sub)}
-.pick.active{border-color:var(--teal);background:var(--teal-l);color:var(--teal);font-weight:700}
-.exam-top{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--teal);font-size:15px}
-.timer.warn{color:var(--bad)}
-.sheet{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px;border-top:1px solid var(--line);max-height:150px;overflow:auto}
-.sq{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;
-  display:grid;place-items:center;font-size:11.5px;cursor:pointer;color:var(--sub)}
-.sq.done{background:var(--teal-l);border-color:#bcdcdc;color:var(--teal);font-weight:700}
-.sq.cur{outline:2px solid var(--teal);outline-offset:1px}
-.result{max-width:760px;margin:16px auto;padding:22px}
-.score{font-size:44px;font-weight:800;color:var(--teal);line-height:1.1}
-.wrongitem{border-top:1px dashed var(--line);padding:12px 0;font-size:13.5px}
-.wrongitem .q{font-weight:600;margin-bottom:4px}
-.wrongitem .a{color:var(--ok)}
-.wrongitem .b{color:var(--bad)}
-.wrongitem .e{color:var(--sub);margin-top:4px}
+.qnum{font-size:12px;color:var(--sub);margin-left:auto}
+.qbody{padding:18px 18px 4px}
+.stem{font-size:16.5px;font-weight:700;line-height:1.7;margin:0 0 14px}
+.term{font-size:22px;font-weight:800;line-height:1.45;margin:0 0 10px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:9px;cursor:pointer;background:var(--card)}
+.opt:hover{border-color:#c3d1ff}
+.opt .k{flex:none;width:23px;height:23px;border-radius:8px;background:var(--bg);color:var(--sub);display:grid;place-items:center;font-size:12px;font-weight:800}
+.opt.sel{border-color:var(--pri);background:var(--pri-l)}.opt.sel .k{background:var(--pri);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}.opt.wrong .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.foot{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:10px 17px;font-size:13.5px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#5b7cfa,#4a6cf0);color:#fff;box-shadow:0 6px 14px rgba(91,124,250,.25)}
+.btn.g{background:var(--card);color:var(--sub);border:1px solid var(--line);box-shadow:none}
+.btn.sm{padding:6px 12px;font-size:12.5px}
+.exp{padding:12px 16px 14px;border-top:1px dashed var(--line);font-size:13.5px;display:none;background:var(--bg)}
+.exp.on{display:block}
+.al{font-weight:800}.al.ok{color:var(--ok)}.al.bad{color:var(--bad)}
+.muted{color:var(--sub);font-size:13px}
+textarea{width:100%;min-height:80px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;background:var(--card);color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:var(--pri)}
+.tipbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+.tkey{display:inline-block;font-weight:800;border-radius:9px;padding:3px 9px;color:#fff;font-size:13px}
+.tarrow{color:var(--sub);font-weight:800}
+.maprow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.maprow:last-child{border-bottom:0}
+.maprow .tkey{flex:none;margin-top:1px}
+.maprow .hl{font-weight:800}
+.items{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.item{border:1px dashed #cfdcff;border-radius:11px;padding:10px 12px;background:var(--bg);cursor:pointer}
+.item .n{font-size:11.5px;color:var(--pri);font-weight:700}
+.item .t{font-size:14px;margin-top:2px}
+.grade{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.grade button{flex:1;min-width:86px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:9px;font-size:13px;font-weight:700;cursor:pointer;color:var(--sub)}
+.grade button.g1{border-color:#9fdcbc;color:var(--ok)}.grade button.g2{border-color:#f0d38a;color:var(--gold)}.grade button.g3{border-color:#e9aab0;color:var(--bad)}
+.center{text-align:center}.pad{padding:18px}.empty{padding:50px 16px;text-align:center;color:var(--sub)}
+.big{font-size:42px;font-weight:800;color:var(--pri);line-height:1.1}
+.sheet{display:flex;flex-wrap:wrap;gap:5px;padding:10px 14px;border-top:1px solid var(--line)}
+.sq{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:11px;display:grid;place-items:center;cursor:pointer;color:var(--sub)}
+.sq.d{background:var(--pri-l);border-color:#c3d1ff;color:var(--pri);font-weight:700}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--pri)}
+.wrong{border-top:1px dashed var(--line);padding:10px 0;font-size:13.5px}
+.resume{display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;cursor:pointer;box-shadow:var(--shadow)}
+.switch{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub)}
+.switch input{accent-color:var(--pri)}
+@media(max-width:560px){.stem{font-size:15.5px}.term{font-size:19px}.qbody{padding:14px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="hwrap">
-    <div class="logo">影</div>
-    <div class="title">医学影像学 · 刷题与模考
-      <small>第3版 · 王芳军 詹松华　康复治疗学</small></div>
-    <div class="spacer"></div>
-    <div class="tab active" id="tabPractice">练习</div>
-    <div class="tab" id="tabExam">模考</div>
-  </div>
-</header>
-
-<main>
-  <div id="fb" style="padding:16px;margin:12px;border:1px dashed #cfe0e3;border-radius:12px;background:#fff;color:#61727c;font-size:13.5px">
-    正在加载题库…如果这里一直空白/不动，请：①刷新页面 ②换用 Chrome / Safari 打开 ③改用「影像刷题-打开即用.html」单文件版。
-  </div>
-  <div id="viewPractice">
-    <div class="grid">
-      <aside class="card panel">
-        <h3>章节</h3>
-        <div class="chapters" id="chapters"></div>
-        <h3 style="margin-top:12px">模式</h3>
-        <div class="modes" id="modes">
-          <div class="mode active" data-mode="order">顺序</div>
-          <div class="mode" data-mode="random">随机</div>
-          <div class="mode" data-mode="wrong">错题本</div>
-          <div class="mode" data-mode="fav">收藏</div>
-        </div>
-        <div class="stat">
-          <div><b id="sDone">0</b><span>已做</span></div>
-          <div><b id="sRight">0%</b><span>正确率</span></div>
-          <div><b id="sWrong">0</b><span>错题</span></div>
-        </div>
-        <div style="margin-top:12px">
-          <button class="btn ghost" id="btnReset" style="width:100%;font-size:12.5px">重置练习进度</button>
-        </div>
-      </aside>
-      <section class="card" id="stage"><div class="blank">载入题库…</div></section>
-    </div>
-  </div>
-
-  <div id="viewExam" style="display:none"></div>
-</main>
-
+<div id="app"></div>
 <script>
 window.BANK = {
- "chapters": [
-  {
-   "id": "ch1",
-   "name": "影像技术基础"
-  },
-  {
-   "id": "ch2",
-   "name": "呼吸系统"
-  },
-  {
-   "id": "ch3",
-   "name": "消化系统"
-  },
-  {
-   "id": "ch4",
-   "name": "骨与关节"
-  },
-  {
-   "id": "ch5",
-   "name": "中枢神经"
-  },
-  {
-   "id": "ch6",
-   "name": "循环系统"
-  },
-  {
-   "id": "ch7",
-   "name": "名词解释（背诵）"
-  },
-  {
-   "id": "ch8",
-   "name": "简答/问答（背诵）"
-  }
- ],
- "questions": [
-  {
-   "id": "q1",
-   "chapter": "ch1",
-   "type": "single",
-   "stem": "伦琴发现X线的时间是",
-   "options": [
-    "1794",
-    "1895",
-    "1995",
-    "1890",
-    "1790"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "1895年伦琴发现X线，故为1895年。"
-  },
-  {
-   "id": "q7",
-   "chapter": "ch1",
-   "type": "single",
-   "stem": "人体各组织对于X线吸收衰减,由大到小顺序是",
-   "options": [
-    "骨、脂肪、肌肉、水、气体",
-    "气体、脂肪、水、肌肉、骨",
-    "骨、肌肉、水、脂肪、气体",
-    "气体、水、脂肪、肌肉、骨",
-    "骨、肌肉、脂肪、水、气体"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "X线衰减与组织密度、原子序数、厚度有关：骨>肌肉>水>脂肪>气体（水比脂肪密度高）。"
-  },
-  {
-   "id": "q8",
-   "chapter": "ch1",
-   "type": "single",
-   "stem": "下列哪项不是摄片检查的优点",
-   "options": [
-    "有客观记录的依据",
-    "成像清晰",
-    "能显示微小病变",
-    "动态显示图像",
-    "利于对比观察"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "摄片是静态图像，不能动态观察；动态观察是透视的优点。"
-  },
-  {
-   "id": "q30",
-   "chapter": "ch1",
-   "type": "single",
-   "stem": "X线成像的基础是",
-   "options": [
-    "穿透性",
-    "荧光效应",
-    "摄影效应",
-    "放射性",
-    "生物效应"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "穿透性是X线成像的基础；荧光效应对应透视，感光效应对应摄片，生物效应对应防护与放疗。"
-  },
-  {
-   "id": "q31",
-   "chapter": "ch1",
-   "type": "single",
-   "stem": "当造影检查出现过敏反应时应该首先",
-   "options": [
-    "抗休克治疗",
-    "抗过敏治疗",
-    "终止检查",
-    "记录病报告",
-    "完成检查"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "造影剂过敏首先立即终止检查，再按反应程度抗过敏、抗休克处理。"
-  },
-  {
-   "id": "q38",
-   "chapter": "ch1",
-   "type": "single",
-   "stem": "下列哪项不属于特殊X线检查",
-   "options": [
-    "透视",
-    "体层摄影",
-    "高千伏摄影",
-    "软X线摄影",
-    "DSA"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "透视属常规X线检查；体层摄影、高千伏摄影、软X线摄影、DSA均属特殊检查。"
-  },
-  {
-   "id": "q75",
-   "chapter": "ch1",
-   "type": "single",
-   "stem": "男,76岁,突发右侧肢体活动障碍,即来医院就诊,医生给病人行CT平扫,未发现异常,以下认识错误的是",
-   "options": [
-    "排除了脑出血",
-    "是由于本次平扫据发病时间较短",
-    "脑梗死一般在发病24小时后CT显影",
-    "需短期复查",
-    "排除了脑梗死"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "CT平扫未见异常不能排除脑梗死（超急性期可阴性），但可排除脑出血，故“排除了脑梗死”错误。"
-  },
-  {
-   "id": "q78",
-   "chapter": "ch1",
-   "type": "single",
-   "stem": "胸部X线检查最常用的体位是",
-   "options": [
-    "水平卧位",
-    "站立右侧位",
-    "站立后前位",
-    "站立前后位",
-    "站立左侧位"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "胸部X线最常用体位是站立后前位（PA）。"
-  },
-  {
-   "id": "q91",
-   "chapter": "ch1",
-   "type": "single",
-   "stem": "与X线穿透力密切相关的条件是",
-   "options": [
-    "管电流",
-    "管电压",
-    "曝光时间",
-    "投照物体密度",
-    "投照物体厚度"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "X线穿透力（质）由管电压kV决定，电压越高穿透力越强；mA、时间影响量。"
-  },
-  {
-   "id": "q102",
-   "chapter": "ch1",
-   "type": "single",
-   "stem": "下列哪项造影检查不属于直接引入造影方式",
-   "options": [
-    "静脉肾盂造影",
-    "钡灌肠",
-    "食道造影",
-    "子宫输卵管造影",
-    "瘘管造影"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "静脉肾盂造影经静脉注入、由肾脏排泄显影，属间接引入；其余为直接引入。"
-  },
-  {
-   "id": "q2",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "下列哪项属于肺间质",
-   "options": [
-    "肺动脉",
-    "肺静脉",
-    "终末呼吸细支气管",
-    "肺泡(实质)",
-    "肺泡间隔"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "肺间质包括肺泡间隔、血管与支气管周围间隙、小叶间隔等；肺泡腔属肺实质。"
-  },
-  {
-   "id": "q4",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "非小细胞肺癌类型中恶性程度最高的是",
-   "options": [
-    "小细胞肺癌(恶性程度最高)",
-    "大细胞未分化癌",
-    "复合癌",
-    "鳞癌",
-    "腺癌"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "非小细胞肺癌中，大细胞未分化癌恶性程度最高。"
-  },
-  {
-   "id": "q5",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "下列哪项疾病会导致纵隔向患侧偏移",
-   "options": [
-    "液气胸",
-    "一侧胸腔积液",
-    "一侧肺部巨大肿瘤",
-    "一侧肺不张",
-    "风湿性心脏病"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "肺不张体积缩小，牵拉纵隔向患侧移位；大量积液、巨大肿瘤使纵隔向健侧移位。"
-  },
-  {
-   "id": "q6",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "慢性支气管炎诊断的主要根据是",
-   "options": [
-    "X线胸片",
-    "胸部CT",
-    "临床病史",
-    "呼吸系统造影检查",
-    "胸部MRI"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "慢性支气管炎依靠临床病史（每年咳嗽咳痰≥3个月、连续≥2年）诊断，影像只能佐证。"
-  },
-  {
-   "id": "q10",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "肺癌组织学类型中恶性程度最高的是",
-   "options": [
-    "鳞癌",
-    "腺癌",
-    "大细胞未分化癌",
-    "腺鳞癌",
-    "小细胞癌"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "小细胞癌恶性程度最高。排序E>C>B>A>D；鳞癌男性多见、腺癌女性多见。"
-  },
-  {
-   "id": "q12",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "中央型肺癌常见的组织学类型是",
-   "options": [
-    "小细胞肺癌",
-    "大细胞未分化癌",
-    "鳞癌",
-    "腺癌",
-    "腺鳞癌"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "中央型肺癌以鳞癌最常见；周围型肺癌以腺癌多见。"
-  },
-  {
-   "id": "q13",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "下列哪项不属于肺实变常见的疾病",
-   "options": [
-    "大叶性肺炎",
-    "肺出血",
-    "肺水肿",
-    "肺癌",
-    "支气管炎"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "肺实变常见于大叶性肺炎、肺出血、肺水肿；肺癌主要表现为肿块或结节，不是实变的常见病因。"
-  },
-  {
-   "id": "q15",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "支气管肺炎易发生于",
-   "options": [
-    "双肺上叶",
-    "双肺下叶",
-    "右肺中叶",
-    "左肺舌叶",
-    "双上肺尖"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "支气管肺炎（小叶性肺炎）好发双肺下叶，沿支气管分布呈斑片影。"
-  },
-  {
-   "id": "q17",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "下列哪个选项不是右肺上叶不张的X线表现",
-   "options": [
-    "气管右移",
-    "右上肋间隙狭窄",
-    "右侧肺门影增大",
-    "右侧水平叶间胸膜下移",
-    "右肺上叶呈折扇型密度增高"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "右上叶不张时水平裂应上移而非下移；其余气管右移、肋间隙变窄、肺门影增大、折扇样密度增高均正确。"
-  },
-  {
-   "id": "q21",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "下列有关周围型肺Ca影像学表现错误的是",
-   "options": [
-    "病变早期与炎症难以鉴别",
-    "反S征",
-    "短小毛刺",
-    "癌性空洞,少有液平面",
-    "合并炎症时周边显示模糊"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "反S征是中央型肺癌合并右上叶不张的表现，不属于周围型肺癌征象。"
-  },
-  {
-   "id": "q25",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "肺转移瘤最常见的影像表现是",
-   "options": [
-    "多发棉球样结节",
-    "粟粒状影",
-    "小斑片状影",
-    "蜂窝状影",
-    "索条状影"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "肺转移瘤典型表现为两肺多发、大小不等的棉球样结节。"
-  },
-  {
-   "id": "q33",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "下列哪项疾病不会导致纵隔变形",
-   "options": [
-    "纵隔胸膜腔积液",
-    "纵隔内肿瘤",
-    "心脏大血管改变",
-    "胸膜肥厚粘连",
-    "纵隔型肺Ca"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "胸膜肥厚粘连引起纵隔移位（向患侧），不是变形；纵隔变形多见于心脏大血管病变。"
-  },
-  {
-   "id": "q34",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "下列哪个选项不属于肺间质",
-   "options": [
-    "肺泡与胸膜间隙",
-    "肺泡与肺泡间隔",
-    "支气管间隙",
-    "肺泡",
-    "终末呼吸细支气管"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "终末呼吸细支气管属肺实质（腺泡），不属于肺间质。"
-  },
-  {
-   "id": "q35",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "支气管阻塞的管内原因不包括",
-   "options": [
-    "支气管内肿瘤",
-    "升高隔肌压迫",
-    "支气管异物",
-    "分泌物阻塞",
-    "支气管壁炎性水肿"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "管内原因指腔内肿瘤、异物、分泌物、炎性水肿；膈肌升高属管外压迫。"
-  },
-  {
-   "id": "q37",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "下列哪项疾病好发于中纵隔",
-   "options": [
-    "胸腺瘤",
-    "胸膜间皮瘤",
-    "畸胎瘤",
-    "恶性淋巴瘤",
-    "神经源性肿瘤"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "中纵隔含气管、肺门、淋巴结等，恶性淋巴瘤好发于此。"
-  },
-  {
-   "id": "q39",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "肺纹理主要是由哪些解剖结构构成的",
-   "options": [
-    "支气管动、静脉",
-    "淋巴管",
-    "肺动、静脉",
-    "支气管",
-    "肺部结缔组织"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "肺纹理由肺动脉、肺静脉构成，自肺门向外呈树枝状分布。"
-  },
-  {
-   "id": "q45",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "在后前位胸片上哪一叶肺不张最容易漏诊",
-   "options": [
-    "右肺上叶",
-    "左肺上叶",
-    "右肺中叶",
-    "右肺下叶",
-    "左肺下叶"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "左肺下叶不张因心影遮挡、周围结构重叠，后前位胸片最容易漏诊。"
-  },
-  {
-   "id": "q49",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "大叶性肺炎的典型影像表现常见于病变的",
-   "options": [
-    "充血期",
-    "实变期",
-    "消散期",
-    "消散初期",
-    "病变全程"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "大叶性肺炎典型影像出现在实变期：大片均匀致密影伴空气支气管征。"
-  },
-  {
-   "id": "q50",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "II型肺结核是指",
-   "options": [
-    "原发性肺结核",
-    "继发性肺结核",
-    "慢性纤维空洞型肺结核",
-    "结核性胸膜炎",
-    "血行播散型肺结核"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "Ⅱ型肺结核即血行播散型（急性粟粒型、亚急性及慢性）。"
-  },
-  {
-   "id": "q52",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "原发综合征的典型表现为",
-   "options": [
-    "位于上叶的片状阴影",
-    "由病变区深向肺门的条状模糊影",
-    "肺门气管支气管淋巴结肿大",
-    "两肺散在斑点状密度增高影",
-    "原发灶、肺门淋巴结及结核性淋巴管炎组成的哑铃状影"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "原发综合征由原发灶、结核性淋巴管炎、肺门淋巴结增大组成，呈哑铃状，儿童多见。"
-  },
-  {
-   "id": "q53",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "周围型肺癌是指肿瘤发生在",
-   "options": [
-    "两肺野内",
-    "段以上支气管",
-    "段及段以上支气管(中央型)",
-    "段以下支气管",
-    "叶及叶以下支气管"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "周围型肺癌发生于段以下支气管；段及段以上为中央型。"
-  },
-  {
-   "id": "q55",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "“卫星灶”是哪种疾病常见的",
-   "options": [
-    "肺错构瘤",
-    "肺炎性假瘤",
-    "肺转移瘤",
-    "肺脓肿",
-    "肺结核球"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "卫星灶指主病灶周围散在的小结节，是肺结核球的常见表现。"
-  },
-  {
-   "id": "q58",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "男性,60岁,主诉:咳嗽、痰中带血丝,伴发热5日,体检:右肺呼吸音低,未闻干湿罗音。胸片示:右肺门影增大,右上肺大片状致密影,水平裂呈横“S”样改变。根据胸片的描述应诊断为",
-   "options": [
-    "肺炎",
-    "肺结核",
-    "肺囊肿",
-    "胸部寄生虫",
-    "中央型肺癌"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "右肺门增大+右上肺大片致密影+水平裂呈横S（倒S征）→中央型肺癌。"
-  },
-  {
-   "id": "q59",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "男,57岁,左胸部不适、呼吸困难半月余,查体:左胸廓饱满,左呼吸音消失,胸片示:左肺野呈一致性密度增高影,气管、纵隔向右侧移位。应考虑为",
-   "options": [
-    "中央型肺癌",
-    "左侧肺不张",
-    "肺气肿",
-    "左侧肺底积液",
-    "左侧胸腔积液"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "左肺野一致性致密、纵隔向健侧移位、呼吸音消失→大量胸腔积液。"
-  },
-  {
-   "id": "q61",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "女性,35岁,主诉:间断性咯血4—5年,经常肺内感染。体检、实验室检查,未发现异常,胸部平片及支气管造影显示左下肺纹理增多、紊乱,支气管呈“柱状”改变,应考虑为",
-   "options": [
-    "两下肺炎",
-    "慢性支气管炎",
-    "肺结核",
-    "矽肺",
-    "支气管扩张"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "反复咯血、反复肺内感染、支气管呈柱状→支气管扩张。"
-  },
-  {
-   "id": "q63",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "女性,42岁,主诉:半年前行盲肠癌手术,近1月来咳嗽,胸闷,时有咯血丝,体检正常,胸片示:右下肺野见两个大小不等的棉球样阴影,应考虑为",
-   "options": [
-    "结核瘤",
-    "炎性假瘤",
-    "多发性肺囊肿",
-    "转移瘤",
-    "以上都不是"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "结肠癌术后两肺多发棉球样结节→肺转移瘤。"
-  },
-  {
-   "id": "q64",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "大量气胸X线胸片可见",
-   "options": [
-    "患侧膈下降",
-    "肋间隙增宽",
-    "纵隔健侧移位",
-    "肺完全压缩",
-    "以上均是"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "大量气胸可见患侧膈下降、肋间隙增宽、纵隔向健侧移位、肺完全压缩。"
-  },
-  {
-   "id": "q65",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "下列哪项属于肺实质",
-   "options": [
-    "肺动脉",
-    "肺静脉",
-    "终末呼吸细支气管",
-    "肺纹理",
-    "淋巴管"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "肺实质包括肺泡、肺泡管、终末呼吸细支气管；血管、淋巴管属肺间质。"
-  },
-  {
-   "id": "q70",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "小儿2岁胸部后前位片示纵隔宽而短,上纵隔向两侧增宽,呈帆形影,考虑为",
-   "options": [
-    "肺门淋巴结肿大",
-    "神经源性肿瘤",
-    "胸腺肿瘤",
-    "上肺不张",
-    "正常胸腺影"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "婴幼儿胸腺呈帆形属正常表现，2岁小儿可见。"
-  },
-  {
-   "id": "q80",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "大叶性肺炎的病理改变分期顺序正确的是",
-   "options": [
-    "红色肝样变期、灰色肝样变期、充血期、消散期",
-    "充血期、消散期、红色肝样变期、灰色肝样变期",
-    "充血期、灰色肝样变期、红色肝样变期、消散期",
-    "充血期、红色肝样变期、灰色肝样变期、消散期",
-    "消散期、红色肝样变期、灰色肝样变期、充血期"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "大叶性肺炎分期：充血期→红色肝样变期→灰色肝样变期→消散期。"
-  },
-  {
-   "id": "q81",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "大叶性肺炎病人典型X线表现为",
-   "options": [
-    "肺野透亮度增高",
-    "肺纹理增多、紊乱",
-    "肺部弥漫性结节状密度增高影",
-    "肺叶片状密度增高影,内部密度不均匀",
-    "肺内索条状密度增高影"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "大叶性肺炎实变期呈肺叶片状密度增高、内部密度不均（空气支气管征）。"
-  },
-  {
-   "id": "q93",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "女性,75岁,主诉:咳嗽,气促,伴声音嘶哑一个月,体检:一般情况尚可,甲状腺肿大,右肺呼吸音略低,胸片示:胸腔入口区见一软组织密度增高影,气管受压移位,应考虑为",
-   "options": [
-    "纵隔脓肿",
-    "右上叶肺不张",
-    "胸内甲状腺",
-    "上纵隔胸膜积液",
-    "右位主动脉"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "甲状腺肿大+胸腔入口软组织影+气管受压移位→胸内甲状腺肿。"
-  },
-  {
-   "id": "q94",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "女性,21岁,工作时突然胸痛、胸闷、呼吸困难,体检:左肺呼吸音消失,叩诊清音。胸片示:左侧肺野透光度强,无纹理结构,肺门处见软组织密度影。根据描述应考虑为",
-   "options": [
-    "包裹性液气胸",
-    "气胸",
-    "膈疝",
-    "肺底积液",
-    "胸腔积液"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "突发胸痛、呼吸困难、患侧呼吸音消失、肺野无纹理→气胸。"
-  },
-  {
-   "id": "q95",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "患者胸片显示两侧肺野透亮度增加,肺纹理稀疏变细,胸廓呈桶状,最可能的诊断是",
-   "options": [
-    "慢性弥漫性阻塞性肺气肿",
-    "小叶性肺气肿",
-    "间质性肺气肿",
-    "阻塞性肺气肿.",
-    "肺大泡"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "双肺透亮度增高、纹理稀疏、桶状胸→弥漫性阻塞性肺气肿。"
-  },
-  {
-   "id": "q97",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "法洛氏四联征没有下列哪种特征性改变",
-   "options": [
-    "右心室肥厚",
-    "室间隔缺损",
-    "肺动脉瓣狭窄",
-    "主动脉骑跨",
-    "左室流出道梗阻"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "法洛四联症为肺动脉狭窄、室间隔缺损、主动脉骑跨、右心室肥厚，无左室流出道梗阻。"
-  },
-  {
-   "id": "q98",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "不会出现肺动脉高压的心脏病是",
-   "options": [
-    "房间隔缺损",
-    "室间隔缺损",
-    "肺动脉口狭窄",
-    "二尖瓣狭窄",
-    "三尖瓣反流"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "三尖瓣反流主要引起右房、右室增大，不引起肺动脉高压；其余四种均可致肺高压。"
-  },
-  {
-   "id": "q100",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "下列呼吸系统疾病出现空腔表现的是",
-   "options": [
-    "II型肺结核",
-    "III型肺结核",
-    "大叶性肺炎",
-    "周围型肺癌",
-    "支气管扩张"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "支气管扩张可形成囊状空腔；其余为实变、结节或肿块。"
-  },
-  {
-   "id": "q3",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "肝脏左叶及右叶的分界标志是",
-   "options": [
-    "肝裂",
-    "第一肝门",
-    "门静脉",
-    "肝中静脉(第二肝门)",
-    "胆管"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "肝左、右叶以肝中静脉（第二肝门）为界。"
-  },
-  {
-   "id": "q9",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "胃肠道穿孔的主要X线征象是",
-   "options": [
-    "胃泡增大",
-    "膈下游离气体",
-    "肠管充气扩张",
-    "气液平面出现",
-    "胃泡缩小"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "胃肠道穿孔典型征象为膈下游离气体，立位腹平片最敏感。"
-  },
-  {
-   "id": "q19",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "腹部外伤导致最容易受挫裂伤的脏器是",
-   "options": [
-    "肝脏",
-    "脾脏",
-    "肾脏",
-    "胰腺",
-    "肠道"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "脾脏质地脆、被膜薄，是腹部外伤最易破裂的实质脏器。"
-  },
-  {
-   "id": "q26",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "诊断肠梗阻的X线依据是",
-   "options": [
-    "蠕动消失",
-    "膈下游离气体",
-    "胃腔扩张",
-    "肠腔气体消失",
-    "肠管扩张并气液平面形成"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "肠梗阻X线依据为肠管扩张并气液平面形成。"
-  },
-  {
-   "id": "q28",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "下列哪项不是结肠癌造影表现",
-   "options": [
-    "肠腔内充盈缺损,轮廓不规则",
-    "肠管狭窄,粘膜破坏",
-    "肠腔扩张,憩室形成",
-    "形状不规则龛影",
-    "肠壁僵硬,结肠袋消失"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "肠腔扩张、憩室形成不是结肠癌表现；结肠癌表现为充盈缺损、黏膜破坏、管壁僵硬、苹果核征。"
-  },
-  {
-   "id": "q32",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "脾脏在CT增强扫描过程中显示正常的是",
-   "options": [
-    "动脉期明显均匀强化",
-    "静脉期明显不均匀强化",
-    "动脉期不强化",
-    "静脉期不强",
-    "动脉期明显不均匀强化"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "脾脏CT增强动脉期呈花斑样不均匀强化属正常现象。"
-  },
-  {
-   "id": "q36",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "肝脏脓肿CT检查典型强化表现为",
-   "options": [
-    "静脉期明显强化",
-    "动脉期明显强化",
-    "不强化",
-    "环形强化",
-    "均匀强化"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "肝脓肿典型为环形强化：壁强化、中心坏死不强化。"
-  },
-  {
-   "id": "q40",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "结肠壁正常厚度约",
-   "options": [
-    "1-3mm",
-    "3-5mm",
-    "5-7mm",
-    "1cm",
-    "3cm"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "结肠壁正常厚度约1～3 mm。"
-  },
-  {
-   "id": "q43",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "疑似消化道穿孔,观察膈下游离气体应摄",
-   "options": [
-    "左侧卧位水平投照",
-    "右侧卧位水平投照",
-    "仰卧位水品投照",
-    "俯卧位水平投照",
-    "站立前后位投照"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "观察膈下游离气体需摄站立（立位）前后位片。"
-  },
-  {
-   "id": "q48",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "胰岛细胞瘤好发于",
-   "options": [
-    "胰腺头部",
-    "胰腺颈部",
-    "胰腺体尾部",
-    "胰腺钩突部",
-    "十二指肠乳头部"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "胰岛细胞瘤好发胰体尾部；胰腺癌好发胰头。"
-  },
-  {
-   "id": "q51",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "肝脏多期扫描中造影剂到达肝动脉时间约是",
-   "options": [
-    "10秒左右",
-    "18秒左右",
-    "50秒左右",
-    "60秒左右",
-    "120秒左右(15~20)"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "肝动脉期约在注药后18～20秒开始。"
-  },
-  {
-   "id": "q54",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "肝细胞肝癌典型CT增强表现为",
-   "options": [
-    "早出晚归",
-    "早出早归",
-    "晚出晚归",
-    "晚出早归",
-    "不强化"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "肝细胞癌由肝动脉供血，呈“快进快出”，即早出早归。"
-  },
-  {
-   "id": "q67",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "某患者腹痛、腹胀、呕吐,未见排气现象,既往有腹部手术史,应首先检查方法是",
-   "options": [
-    "钡餐检查",
-    "B 超",
-    "立位腹部摄片",
-    "钡灌肠",
-    "CT"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "腹痛、腹胀、呕吐、停止排气，有腹部手术史→肠梗阻，首选立位腹部平片。"
-  },
-  {
-   "id": "q76",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "当腹腔内空腔脏器发生积气、积液及扩张时我们需要观察的除了",
-   "options": [
-    "扩张肠管位置",
-    "扩张肠管排列方式",
-    "扩张肠管数量",
-    "扩张肠管粘膜皱襞形态",
-    "扩张肠管活动度"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "观察肠管扩张重点看位置、排列方式、黏膜皱襞形态、活动度；数量不是观察要点。"
-  },
-  {
-   "id": "q83",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "十二指肠球部溃疡的X线直接征象不包括",
-   "options": [
-    "十二指肠球部变形",
-    "球部激惹征",
-    "球部龛影",
-    "幽门痉挛",
-    "十二指肠憩室形成"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "十二指肠球部溃疡直接征象为龛影、球部变形、激惹征、幽门痉挛；憩室是独立疾病。"
-  },
-  {
-   "id": "q84",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "下列哪个征象不属于良性消化道溃疡",
-   "options": [
-    "粘膜线",
-    "狭颈征",
-    "项圈征",
-    "半月综合征",
-    "粘膜纠集"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "半月综合征是恶性溃疡（胃癌）征象；黏膜线、狭颈征、项圈征、黏膜纠集属良性。"
-  },
-  {
-   "id": "q88",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "消化道溃疡的好发部位是",
-   "options": [
-    "十二指肠球部",
-    "幽门部",
-    "胃窦部小弯侧",
-    "胃窦部大弯侧",
-    "胃底部"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "消化道溃疡最好发于十二指肠球部。"
-  },
-  {
-   "id": "q89",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "胃肠钡餐造影时,“革囊胃”是指",
-   "options": [
-    "黏液腺癌",
-    "胃癌沿胃壁浸润生长、胃壁增厚变硬",
-    "胃恶性溃疡广泛瘢痕形成",
-    "巨大溃疡",
-    "胃窦癌伴胃扩张"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "革囊胃是浸润型胃癌，癌沿胃壁浸润致胃壁增厚变硬、胃腔缩小。"
-  },
-  {
-   "id": "q90",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "胰腺癌首选的影像诊断方法是",
-   "options": [
-    "CT",
-    "MRI",
-    "PET-CT",
-    "ERCP",
-    "B超"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "胰腺癌首选增强CT（双期扫描）。"
-  },
-  {
-   "id": "q103",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "根据有无血液供应障碍,我们将肠梗阻分为",
-   "options": [
-    "单纯性及绞窄性",
-    "完全性及不完全性",
-    "低位及高位",
-    "麻痹性及痉挛性",
-    "机械性及动力性"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "按有无血供障碍分为单纯性与绞窄性。"
-  },
-  {
-   "id": "q105",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "正常胃底部造影检查显示粘膜为什么形状",
-   "options": [
-    "与食管长轴平行线状",
-    "环形",
-    "蕈伞状",
-    "羽毛状",
-    "结节状"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "胃底黏膜皱襞粗大、走行不规则，呈蕈伞状。"
-  },
-  {
-   "id": "q106",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "十二指肠乳头部开口于",
-   "options": [
-    "十二指肠球部",
-    "十二指肠降段",
-    "十二指肠水平段",
-    "十二指肠升段",
-    "胰腺头部"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "十二指肠乳头开口于十二指肠降段内侧。"
-  },
-  {
-   "id": "q107",
-   "chapter": "ch3",
-   "type": "single",
-   "stem": "肝脏囊肿典型CT增强表现为",
-   "options": [
-    "早出晚归",
-    "早出早归",
-    "晚出晚归",
-    "晚出早归",
-    "不强化"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "肝囊肿无血供，增强扫描不强化。"
-  },
-  {
-   "id": "q14",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "下列哪项不是骨肿瘤的基本X线征象",
-   "options": [
-    "骨质增生硬化",
-    "软骨破坏",
-    "骨质破坏",
-    "瘤骨和瘤软骨钙化",
-    "肿瘤的反应骨"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "骨肿瘤基本X线征象包括骨质破坏、软骨破坏、瘤骨与瘤软骨钙化、骨膜反应等；肿瘤反应骨不属于。"
-  },
-  {
-   "id": "q16",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "骨折的直接X线征象是",
-   "options": [
-    "骨皮质连续性中断",
-    "局部软组织肿胀",
-    "骨骼变形",
-    "骨质疏松",
-    "骨质破坏"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "骨折直接征象是骨皮质连续性中断（骨折线）。"
-  },
-  {
-   "id": "q18",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "四肢长管状骨摄片时至少应包括",
-   "options": [
-    "长骨的两端",
-    "邻近两个关节",
-    "长骨的上端或下端",
-    "长骨的软组织",
-    "邻近一个关节"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "四肢长管状骨摄片至少应包括邻近一个关节。"
-  },
-  {
-   "id": "q22",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "骨肉瘤X线诊断主要依据",
-   "options": [
-    "骨质破坏",
-    "骨膜反应",
-    "软组织肿块",
-    "肿瘤骨",
-    "肿瘤侵入关节"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "骨肉瘤X线诊断主要依据肿瘤骨形成。"
-  },
-  {
-   "id": "q23",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "成人脊柱结核好发于",
-   "options": [
-    "颈椎",
-    "骶椎",
-    "腰椎",
-    "胸椎",
-    "以上都是"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "成人脊柱结核好发腰椎；儿童以胸椎多见。"
-  },
-  {
-   "id": "q24",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "在病理状态下,才能见到的x线影像是",
-   "options": [
-    "营养血管沟",
-    "骨松质",
-    "骨皮质",
-    "骨膜",
-    "以上都是"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "骨膜正常不显影，只有在病理状态（骨膜反应）下才可见。"
-  },
-  {
-   "id": "q27",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "退行性骨关节疾病的核心机制是",
-   "options": [
-    "骨萎缩",
-    "骨缺血性坏死",
-    "骨质增生硬化",
-    "关节面软骨变性",
-    "骨质破坏"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "退行性骨关节病核心机制是关节面软骨变性、磨损。"
-  },
-  {
-   "id": "q41",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "急性化脓性骨髓炎的x线片常见表现为",
-   "options": [
-    "骨膜增生",
-    "骨质破坏",
-    "死骨形成",
-    "骨膜新生骨",
-    "以上均是"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "急性化脓性骨髓炎早期以骨质破坏为主，随后出现骨膜反应、死骨。"
-  },
-  {
-   "id": "q44",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "单位体积内骨量增多属于",
-   "options": [
-    "骨内与软骨钙化",
-    "骨膜增生",
-    "骨内矿物质沉积",
-    "骨质增生硬化",
-    "死骨"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "单位体积内骨量增多称骨质增生硬化。"
-  },
-  {
-   "id": "q46",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "骨折后24小时内摄片时X线征象为",
-   "options": [
-    "骨折邻近骨密度减低",
-    "骨折线模糊",
-    "骨痂",
-    "平行型骨膜反应",
-    "骨折线清晰、锐利"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "骨折后24小时内骨折线多清晰锐利；此后随骨痂形成逐渐模糊。"
-  },
-  {
-   "id": "q47",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "关节软骨及骨性关节面被病理组织侵犯,称为",
-   "options": [
-    "关节肿胀",
-    "关节退行性变",
-    "关节脱位",
-    "关节强直",
-    "关节破坏"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "关节软骨及骨性关节面被病理组织侵犯称关节破坏。"
-  },
-  {
-   "id": "q57",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "下列哪项不是脊柱结核的X线表现",
-   "options": [
-    "相邻椎体破坏",
-    "椎间隙变窄、消失、椎体融合",
-    "边缘性、虫蚀样骨质破坏",
-    "腰大肌肿胀,可有钙化",
-    "骨赘、骨桥形成"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "脊柱结核表现为椎体破坏、椎间隙变窄/消失、冷脓肿钙化；骨赘、骨桥属退行性变。"
-  },
-  {
-   "id": "q69",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "男,25岁,股骨颈骨折金属物内固定后复查,如了解骨折对位、对线情况,最佳方法是",
-   "options": [
-    "X线透视",
-    "X线平片",
-    "CT",
-    "CT三维重建",
-    "MRI"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "金属内固定后了解对位对线首选X线平片。"
-  },
-  {
-   "id": "q71",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "男,50岁,右髋关节疼痛1年,伴活动障碍,该下肢有短缩。病人有糖尿病多年,X线检查右股骨头变扁,密度不均,有类囊样密度减低影,关节间隙正常。最可能的诊断为",
-   "options": [
-    "股骨头缺血性坏死",
-    "股骨头结核",
-    "股骨头囊肿",
-    "右髋化脓性关节炎",
-    "右髋退行性变"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "股骨头变扁、密度不均、囊样透亮、关节间隙正常→股骨头缺血性坏死。"
-  },
-  {
-   "id": "q79",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "股骨颈骨折最常见合并症",
-   "options": [
-    "骨萎缩",
-    "骨缺血性坏死",
-    "骨感染",
-    "骨梗死",
-    "骨不连 支持带动脉 小凹动脉 闭孔动脉 腹股内侧动脉"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "股骨颈骨折最常见并发症是股骨头缺血坏死。"
-  },
-  {
-   "id": "q104",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "转移性骨肿瘤常见的部位在:",
-   "options": [
-    "肢体远端短骨",
-    "四肢长骨",
-    "脊柱",
-    "颅骨",
-    "骨盆"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "转移性骨肿瘤好发脊柱等中轴骨。"
-  },
-  {
-   "id": "q108",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "“骨巨细胞瘤”典型影像为",
-   "options": [
-    "好发于长骨干骺端",
-    "新骨生成和骨膜反应",
-    "“皂泡样”改变",
-    "病变与邻近正常组织分界不清",
-    "溶骨性或成骨性改变"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "骨巨细胞瘤呈“皂泡样”改变，位于干骺端、偏心膨胀。"
-  },
-  {
-   "id": "q109",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "“骨软骨瘤”典型影像为",
-   "options": [
-    "肿瘤骨",
-    "长骨中段外生性生长",
-    "“皂泡样”改变",
-    "病变与邻近正常组织分界不清",
-    "干骺端,背离关节生长"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "骨软骨瘤位于干骺端、背离关节生长，皮质与髓腔和母骨相通。"
-  },
-  {
-   "id": "q110",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "“强直性脊柱炎”首先发现的位置在",
-   "options": [
-    "颈椎",
-    "胸椎",
-    "腰椎",
-    "双髋关节",
-    "双侧骶髂关节"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "强直性脊柱炎最早累及双侧骶髂关节，向上发展。"
-  },
-  {
-   "id": "q11",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "脑梗塞最常见的闭塞动脉是",
-   "options": [
-    "颈内动脉",
-    "椎动脉",
-    "大脑前动脉",
-    "大脑中动脉",
-    "大脑后动脉"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "脑梗死最常见的闭塞动脉是大脑中动脉。"
-  },
-  {
-   "id": "q20",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "超急性期脑梗检查首选常用的检查方式是",
-   "options": [
-    "CT",
-    "MRI",
-    "DSA",
-    "摄片",
-    "透视"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "超急性期脑梗首选MRI（DWI），CT可无阳性表现。"
-  },
-  {
-   "id": "q29",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "急性期脑出血在MR上的表现为",
-   "options": [
-    "T1WI像高信号",
-    "T1WI像低信号",
-    "T2WI像高信号",
-    "T2WI像低信号",
-    "T1WI像及T2WI像均为等信号"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "急性期脑出血（脱氧血红蛋白）在T2WI呈低信号。"
-  },
-  {
-   "id": "q42",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "下列选项中不属于高血压性脑出血常见位置的是",
-   "options": [
-    "壳核",
-    "丘脑",
-    "基底节区",
-    "大脑灰质",
-    "大脑白质"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "高血压脑出血好发基底节、内囊、丘脑、桥脑，大脑皮质灰质少见。"
-  },
-  {
-   "id": "q60",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "脑萎缩时CT表现中不包括",
-   "options": [
-    "脑室扩大",
-    "蛛网膜下腔扩大",
-    "脑池增宽",
-    "颅缝增宽",
-    "脑沟扩大"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "脑萎缩表现为脑沟、脑池、脑室扩大，不引起颅缝增宽（后者提示颅压高）。"
-  },
-  {
-   "id": "q62",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "脑梗塞后水肿高峰期为",
-   "options": [
-    "4-6小时",
-    "3-15天",
-    "7-24小时",
-    "1-3天",
-    "2周以后"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "脑梗后脑水肿高峰在3～15天。"
-  },
-  {
-   "id": "q72",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "诊断颅内动脉瘤的金标准检查是",
-   "options": [
-    "头颅平片",
-    "头颅CT",
-    "脑血管造影",
-    "经颅多普勒超声",
-    "头颅MRI"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "颅内动脉瘤诊断金标准是脑血管造影（DSA）。"
-  },
-  {
-   "id": "q74",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "高血压性脑出血最常见的部位是",
-   "options": [
-    "外囊",
-    "内囊",
-    "丘脑",
-    "桥脑",
-    "以上均是"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "高血压脑出血常见部位包括外囊、内囊、丘脑、桥脑。"
-  },
-  {
-   "id": "q77",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "女,42岁,无明显外伤史,突发剧烈头痛,到医院就诊,医生应给病人首选做何检查",
-   "options": [
-    "MRI",
-    "CT平扫",
-    "DSA",
-    "CT增强扫描",
-    "彩超检查"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "突发剧烈头痛疑蛛网膜下腔出血，首选CT平扫。"
-  },
-  {
-   "id": "q82",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "硬膜外血肿的出血主要来源为",
-   "options": [
-    "颈内动脉",
-    "大脑中动脉",
-    "大脑前动脉",
-    "板障静脉",
-    "脑膜中动脉"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "硬膜外血肿出血多来自脑膜中动脉破裂。"
-  },
-  {
-   "id": "q92",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "脑肿瘤性病变所致效应中不包括",
-   "options": [
-    "中线结构向健侧偏移",
-    "脑室、池移位",
-    "脑室、池扩大",
-    "脑沟狭窄、闭塞",
-    "脑干缩小"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "占位效应表现为中线结构移位、脑室脑池受压变形、脑干受压；按原题答案，脑沟狭窄、闭塞不属于其列。"
-  },
-  {
-   "id": "q96",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "下列选项中不属于蛛网膜下腔出血时典型临床表现是",
-   "options": [
-    "剧烈头痛",
-    "血性脑脊液",
-    "脑膜刺激征",
-    "呕吐",
-    "口角歪斜"
-   ],
-   "answer": [
-    4
-   ],
-   "explain": "蛛网膜下腔出血典型为突发剧烈头痛、脑膜刺激征、血性脑脊液；口角歪斜属局灶体征。"
-  },
-  {
-   "id": "q99",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "脑出血超急性期时T1WI高信号原因是",
-   "options": [
-    "出血为含氧血红蛋白",
-    "出血为去氧血红蛋白",
-    "出血为细胞内正铁血红蛋白",
-    "出血为细胞外正铁血红蛋白",
-    "出血灶含铁血黄素沉积"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "超急性期脑出血为含氧血红蛋白，T1WI可呈高信号。"
-  },
-  {
-   "id": "q101",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "硬膜下血肿与硬膜外血肿典型临床症状的区别是",
-   "options": [
-    "是否受外伤",
-    "有无中间清醒期",
-    "有无颅骨骨折",
-    "有无头皮下血肿",
-    "血肿形状"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "硬膜外血肿常有“中间清醒期”；硬膜下血肿多无明显中间清醒期。"
-  },
-  {
-   "id": "q56",
-   "chapter": "ch6",
-   "type": "single",
-   "stem": "在正位胸部X线片上,青少年人右心缘上部是由哪部分组成的",
-   "options": [
-    "上腔静脉",
-    "升主动脉",
-    "奇静脉",
-    "无名动脉",
-    "右心房"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "正位胸片右心缘上部由上腔静脉构成，下部由右心房构成。"
-  },
-  {
-   "id": "q68",
-   "chapter": "ch6",
-   "type": "single",
-   "stem": "风湿性心脏病单纯性二尖瓣狭窄,X线定性诊断的依据是",
-   "options": [
-    "二尖瓣型心脏",
-    "左心房高度增大",
-    "左房左室均增大",
-    "左房增大,左室不大",
-    "左,右心室均增大"
-   ],
-   "answer": [
-    1
-   ],
-   "explain": "风湿性心脏病单纯二尖瓣狭窄，X线定性依据为左心房高度增大。"
-  },
-  {
-   "id": "q73",
-   "chapter": "ch6",
-   "type": "single",
-   "stem": "下列哪种检查方法是诊断心包积液的首选方法",
-   "options": [
-    "超声",
-    "心电图",
-    "胸部X线",
-    "CT",
-    "MRI"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "诊断心包积液首选超声（安全、经济、可引导穿刺）。"
-  },
-  {
-   "id": "q85",
-   "chapter": "ch6",
-   "type": "single",
-   "stem": "游离性胸腔积液首先发现于",
-   "options": [
-    "右侧肋膈角",
-    "左侧肋膈角",
-    "前肋膈角",
-    "后肋膈角",
-    "心膈角"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "游离性胸腔积液最先积聚于后肋膈角（立位）。"
-  },
-  {
-   "id": "q86",
-   "chapter": "ch6",
-   "type": "single",
-   "stem": "冠心病诊断的“金标准”是",
-   "options": [
-    "X线",
-    "冠脉CTA",
-    "超声心动图",
-    "冠脉造影",
-    "磁共振成像"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "冠心病诊断金标准是冠状动脉造影。"
-  },
-  {
-   "id": "q87",
-   "chapter": "ch6",
-   "type": "single",
-   "stem": "体循环起于",
-   "options": [
-    "右心室",
-    "右心房",
-    "左心室",
-    "左心房",
-    "主动脉"
-   ],
-   "answer": [
-    2
-   ],
-   "explain": "体循环起于左心室，肺循环起于右心室。"
-  },
-  {
-   "id": "n1",
-   "chapter": "ch7",
-   "type": "card",
-   "stem": "CT值",
-   "answer": [
-    "组织密度的量概念。CT检查中特定的密度单位。"
-   ],
-   "explain": "关键词：密度单位、单位体积、吸收系数平均值（水0 HU，骨皮质约+1000 HU）。"
-  },
-  {
-   "id": "n2",
-   "chapter": "ch7",
-   "type": "card",
-   "stem": "窗宽",
-   "answer": [
-    "CT图像上显示的可供选择,所需了解的CT值范围。在此范围内,组织和病变均以不同的模拟灰度显示"
-   ],
-   "explain": "窗宽决定对比度：越窄对比越强、覆盖范围越小。"
-  },
-  {
-   "id": "n3",
-   "chapter": "ch7",
-   "type": "card",
-   "stem": "窗位",
-   "answer": [
-    "窗宽的中心位置。同样的窗宽,由于窗位不同、其包括的CT值范围也会改变。通常欲观察某一组织结构及其发生的病变,应以该组织的CT值为窗位。"
-   ],
-   "explain": "窗位决定观察中心：看肝用肝CT值、看肺用肺CT值。"
-  },
-  {
-   "id": "n4",
-   "chapter": "ch7",
-   "type": "card",
-   "stem": "肺实质",
-   "answer": [
-    "肺内具有气体交换功能的所有含气腔隙及结构。包括肺泡、肺泡壁、肺泡管和未稍呼吸细支气管。"
-   ],
-   "explain": "与肺间质相对：腺泡=含气腔隙；间质=支撑结构。"
-  },
-  {
-   "id": "n5",
-   "chapter": "ch7",
-   "type": "card",
-   "stem": "肺间质",
-   "answer": [
-    "肺内由纤维结缔组织构成的肺实质的支撑结构和间隙。包括肺泡外壁和肺泡之间、肺泡与胸膜之间、肺泡与血管、支气管之间的间隙。"
-   ],
-   "explain": "间质病变呈网格、小结节、蜂窝；腺泡病变呈斑片实变。"
-  },
-  {
-   "id": "n6",
-   "chapter": "ch7",
-   "type": "card",
-   "stem": "龛影",
-   "answer": [
-    "食道、胃或肠道壁因病变溃烂,形成的凹陷被钡剂充填。在切线位时显示出的向食道、胃或肠道轮廓外突出的缺影。"
-   ],
-   "explain": "关键词：溃烂凹陷、钡剂充填、切线位、向轮廓外突出。"
-  },
-  {
-   "id": "n7",
-   "chapter": "ch7",
-   "type": "card",
-   "stem": "憩室",
-   "answer": [
-    "指食道、胃肠壁因局部发育薄弱或外在牵拉形成的管壁。局部向外囊袋状膨隆。影像表现与龛影相似,但有正常粘膜通入。"
-   ],
-   "explain": "鉴别：憩室有正常黏膜通入，龛影是溃烂凹陷。"
-  },
-  {
-   "id": "n8",
-   "chapter": "ch7",
-   "type": "card",
-   "stem": "充盈缺损",
-   "answer": [
-    "肿块向腔内突出,局部钡剂不能充盈,形成向内的缺损。"
-   ],
-   "explain": "关键词：肿块突入腔内、钡剂不能充盈、腔内缺损。"
-  },
-  {
-   "id": "n9",
-   "chapter": "ch7",
-   "type": "card",
-   "stem": "骨质疏松",
-   "answer": [
-    "单位体积骨量减少,有机质和钙盐都减少,但骨的化学成分比例正常;X 线:骨密度减低、骨小梁变细稀疏。"
-   ],
-   "explain": "骨量减少但成分比例正常；X线示骨密度减低、骨小梁稀疏。"
-  },
-  {
-   "id": "n10",
-   "chapter": "ch7",
-   "type": "card",
-   "stem": "骨质软化",
-   "answer": [
-    "骨有机成分正常,但矿化不足、钙盐减少;X 线:骨密度减低,骨小梁边缘模糊,可见骨骼变形、假骨折线。"
-   ],
-   "explain": "有机成分正常、矿化不足；可见骨骼变形、假骨折线。"
-  },
-  {
-   "id": "k1",
-   "chapter": "ch8",
-   "type": "card",
-   "stem": "X线成像的三个基本条件",
-   "answer": [
-    "① X线具有一定的穿透力；② 被穿透的组织结构存在密度和厚度的差异；③ X线是不可见的，必须经过显像过程。"
-   ],
-   "explain": "记：线源 + 物体密度厚度差异 + 显像装置，三者缺一不可。"
-  },
-  {
-   "id": "k2",
-   "chapter": "ch8",
-   "type": "card",
-   "stem": "X线图像的特点",
-   "answer": [
-    "① 由黑到白不同灰度的影像组成，以密度反映解剖及病理状态；② 影像密度由组织元素密度和人体厚度决定；③ 某些部位组织结构相互重叠；④ 锥形投射可造成放大、产生伴影。"
-   ],
-   "explain": "四句话：灰度成像、密度决定、组织重叠、放大伴影。"
-  },
-  {
-   "id": "k3",
-   "chapter": "ch8",
-   "type": "card",
-   "stem": "纵隔分区（九分法）",
-   "answer": [
-    "以胸骨角平面（第4胸椎下缘）和肺门下缘平面（第8胸椎下缘）两条水平线分为上、中、下三区；每区再以前、后纵线分为前、中、后三区，共九区。前纵隔位于胸骨与气管、升主动脉、心脏前沿连线之间，是胸腺瘤、畸胎类肿瘤好发处；中纵隔为气管、主动脉弓、肺门和心脏所在区域；后纵隔为食管前缘以后、脊柱前方。"
-   ],
-   "explain": "上下两线分三区（上/中/下），前后两线再三区（前/中/后），3×3=9。"
-  },
-  {
-   "id": "k4",
-   "chapter": "ch8",
-   "type": "card",
-   "stem": "良、恶性龛影的鉴别",
-   "answer": [
-    "良性：龛影突出于胃轮廓之外，圆形或椭圆形、边缘光滑整齐；周围黏膜纠集并直达龛影边缘，柔软；附近胃壁柔软、蠕动存在。恶性：龛影位于胃轮廓之内，形态不规则、边缘不整齐；黏膜破坏中断、呈结节状或杵状、僵硬；附近胃壁僵硬、蠕动消失；可见半月综合征。"
-   ],
-   "explain": "口诀：良性“外、光、聚、软”；恶性“内、不整、断、硬”。"
-  },
-  {
-   "id": "x1",
-   "chapter": "ch1",
-   "type": "single",
-   "stem": "X线成像的物理学基础是X线的哪种特性？",
-   "options": [
-    "穿透性",
-    "荧光效应",
-    "感光效应",
-    "生物效应"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "穿透性是成像基础；荧光效应对应透视，感光效应对应摄片。",
-   "ext": true
-  },
-  {
-   "id": "x2",
-   "chapter": "ch1",
-   "type": "single",
-   "stem": "CT检查中，窗宽变窄时会出现？",
-   "options": [
-    "对比度增强、显示范围减小",
-    "对比度减弱、显示范围增大",
-    "图像整体变亮",
-    "图像整体变暗"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "窗宽决定显示的CT值范围：窗宽越窄，对比越强，但覆盖的组织范围越小。",
-   "ext": true
-  },
-  {
-   "id": "x3",
-   "chapter": "ch1",
-   "type": "single",
-   "stem": "患者体内有非钛合金金属植入物，应禁用的检查是？",
-   "options": [
-    "X线平片",
-    "CT平扫",
-    "超声",
-    "MRI"
-   ],
-   "answer": [
-    3
-   ],
-   "explain": "强磁场可使金属移位、产热，非钛合金植入物为MRI禁忌。",
-   "ext": true
-  },
-  {
-   "id": "x4",
-   "chapter": "ch1",
-   "type": "single",
-   "stem": "急腹症怀疑消化道穿孔，首选的影像检查是？",
-   "options": [
-    "立位腹部平片",
-    "腹部MRI",
-    "钡餐造影",
-    "腹部超声"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "立位腹平片可显示膈下游离气体；钡餐为禁忌。",
-   "ext": true
-  },
-  {
-   "id": "x5",
-   "chapter": "ch1",
-   "type": "single",
-   "stem": "怀疑胆囊结石，首选的检查方法是？",
-   "options": [
-    "超声",
-    "CT增强",
-    "MRI",
-    "平片"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "肝胆胰脾疾病首选超声：无辐射、便捷、可重复。",
-   "ext": true
-  },
-  {
-   "id": "x6",
-   "chapter": "ch1",
-   "type": "single",
-   "stem": "关于X线影像密度，正确的是？",
-   "options": [
-    "组织密度越高、厚度越大，影像越白",
-    "组织密度越高，影像越黑",
-    "厚度越大，影像越黑",
-    "与密度和厚度无关"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "密度高、厚度大→X线吸收多→影像偏白。",
-   "ext": true
-  },
-  {
-   "id": "x7",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "慢性支气管炎肺功能诊断标准是？",
-   "options": [
-    "FEV1/FVC≤70%",
-    "FEV1/FVC≥80%",
-    "残气量减少",
-    "肺总量减少"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "FEV1/FVC≤70%提示阻塞性通气障碍。",
-   "ext": true
-  },
-  {
-   "id": "x8",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "大叶性肺炎实变期最具特征性的征象是？",
-   "options": [
-    "空气支气管征",
-    "轨道征",
-    "倒S征",
-    "帆征"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "实变肺组织内可见含气支气管影，即空气支气管征。",
-   "ext": true
-  },
-  {
-   "id": "x9",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "小叶性肺炎（支气管肺炎）好发于？",
-   "options": [
-    "双肺下叶",
-    "双肺上叶",
-    "右肺中叶",
-    "胸膜下"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "沿支气管分布，好发双下肺。",
-   "ext": true
-  },
-  {
-   "id": "x10",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "中央型肺癌是指发生于？",
-   "options": [
-    "段及段以上支气管",
-    "段以下支气管",
-    "肺泡",
-    "胸膜"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "段及段以上为中央型，段以下为周围型。",
-   "ext": true
-  },
-  {
-   "id": "x11",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "“倒S征”提示？",
-   "options": [
-    "中央型肺癌合并右上叶肺不张",
-    "周围型肺癌",
-    "大叶性肺炎",
-    "肺结核球"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "肺门肿块+水平裂上移，边缘呈S形。",
-   "ext": true
-  },
-  {
-   "id": "x12",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "右上叶肺不张时，水平叶间裂的改变是？",
-   "options": [
-    "上移",
-    "下移",
-    "不变",
-    "消失"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "肺体积缩小牵拉叶间裂上移。",
-   "ext": true
-  },
-  {
-   "id": "x13",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "气胸的典型X线表现是？",
-   "options": [
-    "无肺纹理透亮带伴肺压缩边缘",
-    "肺内斑片影",
-    "肺门肿块",
-    "膈下游离气体"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "胸膜腔积气形成无纹理透亮区，内侧为压缩肺边缘。",
-   "ext": true
-  },
-  {
-   "id": "x14",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "大量胸腔积液时纵隔移位方向是？",
-   "options": [
-    "向健侧移位",
-    "向患侧移位",
-    "无移位",
-    "向上移位"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "积液推挤纵隔向健侧；肺不张则向患侧。",
-   "ext": true
-  },
-  {
-   "id": "x15",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "原发综合征的典型表现是？",
-   "options": [
-    "哑铃征",
-    "倒S征",
-    "轨道征",
-    "半月征"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "原发灶、淋巴管炎、肺门淋巴结增大构成哑铃状。",
-   "ext": true
-  },
-  {
-   "id": "x16",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "支气管扩张的典型征象是？",
-   "options": [
-    "轨道征、印戒征",
-    "倒S征",
-    "新月征",
-    "帆征"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "柱状扩张呈轨道征，囊状扩张呈印戒征。",
-   "ext": true
-  },
-  {
-   "id": "x17",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "肺脓肿的典型影像表现是？",
-   "options": [
-    "厚壁空洞伴气液平面",
-    "薄壁空洞无液平",
-    "弥漫结节",
-    "肺门肿块"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "厚壁空洞、内壁较光整，常伴气液平面。",
-   "ext": true
-  },
-  {
-   "id": "x18",
-   "chapter": "ch2",
-   "type": "single",
-   "stem": "肺转移瘤最常见的表现是？",
-   "options": [
-    "两肺多发棉球样结节",
-    "单发厚壁空洞",
-    "肺叶实变",
-    "胸膜钙化"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "血行转移呈多发大小不等结节。",
-   "ext": true
-  },
-  {
-   "id": "x19",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "胃肠道穿孔最典型的X线征象是？",
-   "options": [
-    "膈下游离气体",
-    "肠管扩张",
-    "气液平面",
-    "胃泡增大"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "立位腹平片见膈下新月形游离气体。",
-   "ext": true
-  },
-  {
-   "id": "x20",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "诊断肠梗阻首选的检查是？",
-   "options": [
-    "立位腹部平片",
-    "腹部超声",
-    "钡灌肠",
-    "MRI"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "可见阶梯状气液平面；肠道气体影响超声。",
-   "ext": true
-  },
-  {
-   "id": "x21",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "结肠癌“苹果核征”多见于？",
-   "options": [
-    "浸润型",
-    "肿块型",
-    "溃疡型",
-    "息肉型"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "环形狭窄、两端膨大，提示浸润型结肠癌。",
-   "ext": true
-  },
-  {
-   "id": "x22",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "“皮革胃”属于胃癌的哪一型？",
-   "options": [
-    "浸润型",
-    "溃疡型",
-    "肿块型",
-    "息肉型"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "癌沿胃壁弥漫浸润，胃壁僵硬、胃腔缩小。",
-   "ext": true
-  },
-  {
-   "id": "x23",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "肝细胞癌的强化特点是？",
-   "options": [
-    "快进快出",
-    "早出晚归",
-    "环形强化",
-    "不强化"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "肝动脉供血，动脉期强化、门脉期廓清。",
-   "ext": true
-  },
-  {
-   "id": "x24",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "肝海绵状血管瘤的强化特点是？",
-   "options": [
-    "边缘结节状强化，逐渐向中心填充",
-    "快进快出",
-    "环形强化",
-    "不强化"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "“早出晚归”，向心性填充。",
-   "ext": true
-  },
-  {
-   "id": "x25",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "与正常胰腺相比，胰腺癌的强化特点是？",
-   "options": [
-    "低于正常胰腺",
-    "高于正常胰腺",
-    "等于正常胰腺",
-    "不强化"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "胰腺癌为乏血供肿瘤；胰岛细胞瘤富血供。",
-   "ext": true
-  },
-  {
-   "id": "x26",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "关于十二指肠憩室，正确的是？",
-   "options": [
-    "有正常黏膜通入，属独立疾病",
-    "是恶性肿瘤的一种",
-    "由溃疡形成",
-    "无黏膜通入"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "憩室为管壁薄弱处囊袋状膨出，与龛影鉴别在于有正常黏膜通入。",
-   "ext": true
-  },
-  {
-   "id": "x27",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "骨折后何时骨折线显示最清晰？",
-   "options": [
-    "24～72小时",
-    "立即",
-    "1周后",
-    "1个月后"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "24小时内因血肿可模糊，24～72小时最清晰，之后骨痂形成又变模糊。",
-   "ext": true
-  },
-  {
-   "id": "x28",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "下列哪项不是骨肿瘤的基本X线征象？",
-   "options": [
-    "骨质增生硬化",
-    "骨质破坏",
-    "瘤骨形成",
-    "骨膜反应"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "骨质增生硬化见于退行性骨关节病和慢性炎症。",
-   "ext": true
-  },
-  {
-   "id": "x29",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "骨肉瘤最好发于？",
-   "options": [
-    "青少年长骨干骺端",
-    "老年人脊柱",
-    "儿童颅骨",
-    "成人骨盆"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "好发股骨远端、胫骨近端和肱骨近端干骺端。",
-   "ext": true
-  },
-  {
-   "id": "x30",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "骨软骨瘤的生长方向是？",
-   "options": [
-    "背向关节生长",
-    "朝向关节生长",
-    "沿骨干生长",
-    "向髓腔内生长"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "自干骺端背向关节突出，皮质髓腔与母骨相通。",
-   "ext": true
-  },
-  {
-   "id": "x31",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "脊柱结核最典型的表现是？",
-   "options": [
-    "椎体边缘破坏伴椎间隙变窄",
-    "椎体广泛硬化",
-    "椎弓根破坏",
-    "椎间盘突出"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "累及相邻椎体上下缘，椎间隙变窄/消失，冷脓肿钙化。",
-   "ext": true
-  },
-  {
-   "id": "x32",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "股骨头缺血坏死的典型征象是？",
-   "options": [
-    "新月征",
-    "倒S征",
-    "轨道征",
-    "帆征"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "软骨下透亮带（新月征），继而塌陷。",
-   "ext": true
-  },
-  {
-   "id": "x33",
-   "chapter": "ch4",
-   "type": "single",
-   "stem": "骨转移瘤最好发的部位是？",
-   "options": [
-    "脊柱等中轴骨",
-    "四肢长骨远端",
-    "手足短骨",
-    "颅骨缝"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "红骨髓丰富的中轴骨最常受累。",
-   "ext": true
-  },
-  {
-   "id": "x34",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "超急性期脑梗死最敏感的检查是？",
-   "options": [
-    "MRI（DWI）",
-    "CT平扫",
-    "X线平片",
-    "超声"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "CT可阴性，DWI可早期显示细胞毒性水肿。",
-   "ext": true
-  },
-  {
-   "id": "x35",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "急诊怀疑脑卒中时，首选CT平扫的目的是？",
-   "options": [
-    "排除脑出血",
-    "显示梗死范围",
-    "评价血管狭窄",
-    "观察脑萎缩"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "快速排除出血，决定是否溶栓。",
-   "ext": true
-  },
-  {
-   "id": "x36",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "脑梗死亚急性期（1～2周）CT上可出现？",
-   "options": [
-    "模糊效应",
-    "明显高密度",
-    "钙化",
-    "环形强化"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "病灶密度接近正常脑组织，易漏诊。",
-   "ext": true
-  },
-  {
-   "id": "x37",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "高血压性脑出血最好发的部位是？",
-   "options": [
-    "基底节/内囊",
-    "大脑皮质",
-    "小脑皮质",
-    "蛛网膜下腔"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "多位于基底节、内囊等白质区。",
-   "ext": true
-  },
-  {
-   "id": "x38",
-   "chapter": "ch5",
-   "type": "single",
-   "stem": "硬膜外血肿的典型形态是？",
-   "options": [
-    "梭形，不跨颅缝",
-    "新月形，可跨颅缝",
-    "不规则形",
-    "环形"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "双凸透镜形，受颅缝限制；硬膜下为新月形。",
-   "ext": true
-  },
-  {
-   "id": "x39",
-   "chapter": "ch6",
-   "type": "single",
-   "stem": "二尖瓣狭窄首先引起哪个心腔增大？",
-   "options": [
-    "左心房",
-    "左心室",
-    "右心房",
-    "右心室"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "左房排血受阻，首先左房增大。",
-   "ext": true
-  },
-  {
-   "id": "x40",
-   "chapter": "ch6",
-   "type": "single",
-   "stem": "诊断心包积液首选的检查是？",
-   "options": [
-    "超声",
-    "心电图",
-    "胸部X线",
-    "CT"
-   ],
-   "answer": [
-    0
-   ],
-   "explain": "超声安全、经济，并可引导穿刺；X线呈烧瓶心。",
-   "ext": true
+ "subjects": [
+  {
+   "id": "kf",
+   "name": "社区康复",
+   "mcq": [
+    {
+     "id": "kf1",
+     "type": "single",
+     "stem": "在我国社区康复的对象主要包括三类人群：残疾人、慢性疾病患者和____。（ ）",
+     "options": [
+      "青壮年",
+      "老年人",
+      "中年人",
+      "儿童",
+      "婴儿"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf2",
+     "type": "single",
+     "stem": "目前全世界残疾人总数有__亿之多，占世界人口总数的__左右。（ ）",
+     "options": [
+      "3亿，8%",
+      "5亿，10%",
+      "8亿，15%",
+      "4亿，12%",
+      "6亿，10%"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf3",
+     "type": "single",
+     "stem": "在我国有慢性疾病患者__亿多人，需要提供康复服务的超过__万人。（ ）",
+     "options": [
+      "3亿，1000",
+      "3亿，1200",
+      "2亿，1000",
+      "2亿，1200",
+      "4亿，1500"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf4",
+     "type": "single",
+     "stem": "社区康复工作程序大体为：建立社会化工作体系—制订工作计划—____—调查社区康复资源、残疾人康复需求—组织实施—检查评估。（ ）",
+     "options": [
+      "培训人员",
+      "挑选人才",
+      "组织人员",
+      "调配人力"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf5",
+     "type": "single",
+     "stem": "社区康复起步阶段是从哪一年开始的？（ ）",
+     "options": [
+      "1980",
+      "1983",
+      "1986",
+      "1988",
+      "1976"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf6",
+     "type": "single",
+     "stem": "我国老年人是指多少周岁以上的公民？（ ）",
+     "options": [
+      "50",
+      "55",
+      "60",
+      "65",
+      "70"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf7",
+     "type": "single",
+     "stem": "2012年颁布的《社区康复实施方案》的任务目标不包括（ ）",
+     "options": [
+      "在全国范围内普遍开展残疾人社区康复服务",
+      "充分利用社区资源，在城市地区开展规范化的社区康复服务",
+      "在农村地区发展简便易行、经济适用的康复技术，提供基本社区康复服务",
+      "在城市和中等以上发达地区的农村，使有需求的残疾人普遍得到康复服务",
+      "丰富城市社区康复服务内容，提高服务质量"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf8",
+     "type": "multi",
+     "stem": "现今社区中常见的慢性病主要包括：①心脑血管疾病；②恶性肿瘤；③代谢异常；④慢性气管炎和肺气肿；⑤____；⑥____；⑦____；⑧其他，如肥胖症等。（ ）",
+     "options": [
+      "精神异常和精神病",
+      "遗传性疾病",
+      "慢性职业病",
+      "免疫性疾病",
+      "代谢异常"
+     ],
+     "answer": [
+      0,
+      1,
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf9",
+     "type": "multi",
+     "stem": "社区康复服务的主要途径是（ ）",
+     "options": [
+      "康复机构的康复",
+      "上门康复服务",
+      "教育康复",
+      "利用传媒",
+      "职业康复"
+     ],
+     "answer": [
+      0,
+      1,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf10",
+     "type": "multi",
+     "stem": "社区康复的工作内容包括（ ）",
+     "options": [
+      "健康",
+      "教育",
+      "谋生",
+      "社会",
+      "赋能"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf11",
+     "type": "single",
+     "stem": "社区意思是共同的东西和____关系。（ ）",
+     "options": [
+      "亲密的伙伴",
+      "亲密的朋友",
+      "亲密的家人",
+      "熟悉的伙伴"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf12",
+     "type": "single",
+     "stem": "社会变迁的总体趋势是____转变。（ ）",
+     "options": [
+      "社会向社区",
+      "社区向社会",
+      "地区向社会",
+      "社会向地区"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf13",
+     "type": "single",
+     "stem": "社区康复是社区发展计划中的一项康复策略，其目的是使所有残疾人享有____、实现机会均等、充分参与的目标。（ ）",
+     "options": [
+      "护理服务",
+      "心理服务",
+      "医疗服务",
+      "康复服务"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf14",
+     "type": "multi",
+     "stem": "1981年世界卫生组织康复专家委员会所下的定义是：“在社区的层次上采取的康复措施，这些措施是利用和依靠社区的人力资源而进行的，包括____、____、____、____。”（ ）",
+     "options": [
+      "残损",
+      "残疾",
+      "残障的人员本身",
+      "他们的家庭",
+      "社会"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf15",
+     "type": "multi",
+     "stem": "社区康复的实施，要依靠残疾人、残疾人亲友、残疾人所在的社区，以及____、____、____、____等相关部门的共同努力。（ ）",
+     "options": [
+      "卫生",
+      "教育",
+      "劳动就业",
+      "康复机构",
+      "社会保障"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf16",
+     "type": "single",
+     "stem": "社区康复评定，是以（ ）评定为主。",
+     "options": [
+      "躯体功能",
+      "家庭功能",
+      "个人功能",
+      "人体功能"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf17",
+     "type": "single",
+     "stem": "下列选项中哪个选项不是人体具有的功能（ ）。",
+     "options": [
+      "摄取食物能力",
+      "防卫功能",
+      "社会活动能力",
+      "思维能力"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf18",
+     "type": "single",
+     "stem": "生活质量评定的原则（ ）。",
+     "options": [
+      "简单的原则",
+      "实用原则",
+      "解释的原则",
+      "通用原则"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf19",
+     "type": "multi",
+     "stem": "社区康复评定的目的（ ）。",
+     "options": [
+      "确定患者的问题和拟定治疗目标",
+      "拟定社区康复",
+      "比较治疗方案的优劣",
+      "进行预后评估",
+      "明确医院康复效果治疗方案"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf20",
+     "type": "multi",
+     "stem": "生活质量评定内容（ ）。",
+     "options": [
+      "躯体方面",
+      "职业方面",
+      "健康意识方面",
+      "心理方面",
+      "认知方面"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf21",
+     "type": "single",
+     "stem": "脑卒中（stroke）包括脑梗死、____和蛛网膜下腔出血。（ ）",
+     "options": [
+      "脑血栓",
+      "脑梗塞",
+      "脑中风",
+      "脑出血"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf22",
+     "type": "single",
+     "stem": "脑卒中大多数发生于（ ）。",
+     "options": [
+      "青年人",
+      "中老年人",
+      "儿童",
+      "老年人"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf23",
+     "type": "multi",
+     "stem": "脑卒中患者存在的心理问题可以发生在疾病的不同时期，主要包括____、____、____、____情绪。（ ）",
+     "options": [
+      "抑郁",
+      "焦虑",
+      "恐惧",
+      "悲观"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf24",
+     "type": "multi",
+     "stem": "正确的健侧卧位：健侧卧位有利于患侧的____、____，预防患者水肿。（ ）",
+     "options": [
+      "感染",
+      "血液循环",
+      "痉挛",
+      "抽搐"
+     ],
+     "answer": [
+      1,
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf25",
+     "type": "single",
+     "stem": "对于颅脑损伤以下说法正确的是（ ）",
+     "options": [
+      "颅脑损伤患病率为783.3/10人",
+      "男女比例为1:2",
+      "颅脑损伤多于四肢伤",
+      "病死率居首位"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf26",
+     "type": "single",
+     "stem": "颅脑损伤常见的并发症有（ ）。",
+     "options": [
+      "挛缩，压疮",
+      "直立性低血压",
+      "深静脉血栓形成",
+      "以上都是"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf27",
+     "type": "single",
+     "stem": "颅脑损伤后注意障碍的康复治疗有（ ）。",
+     "options": [
+      "环境适应",
+      "兴趣法与示范法",
+      "帮助记忆的一些方法",
+      "层叠法"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf28",
+     "type": "multi",
+     "stem": "颅脑损伤可分为（ ）。",
+     "options": [
+      "头部损伤",
+      "头皮损伤",
+      "颅骨损伤",
+      "脑损伤"
+     ],
+     "answer": [
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf29",
+     "type": "multi",
+     "stem": "颅脑损伤后记忆障碍的康复治疗有（ ）。",
+     "options": [
+      "活动日程表",
+      "时间感",
+      "地图、交通图使用",
+      "记忆提示工具"
+     ],
+     "answer": [
+      0,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf30",
+     "type": "single",
+     "stem": "颈脊髓损伤造成____。（ ）",
+     "options": [
+      "偏瘫",
+      "截瘫",
+      "四肢瘫痪",
+      "不完全性瘫痪"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf31",
+     "type": "single",
+     "stem": "脊髓损伤分____和____脊髓损伤。（ ）",
+     "options": [
+      "外伤性和非外伤性",
+      "内源性和外源性",
+      "自发性和非自发性",
+      "自免性和非自免性"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf32",
+     "type": "single",
+     "stem": "间歇导尿时，应限制患者的液体摄入量，一般掌握在____ml/24h左右，以免膀胱过度膨胀。（ ）",
+     "options": [
+      "1500",
+      "2000",
+      "2500",
+      "3000"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf33",
+     "type": "multi",
+     "stem": "脊髓损伤是由于外伤、炎症、肿瘤等原因引起的脊髓结构、功能的损害，造成损伤平面以下____、____、____和____等功能障碍。（ ）",
+     "options": [
+      "运动",
+      "感觉",
+      "括约肌",
+      "自主神经",
+      "结构"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf34",
+     "type": "multi",
+     "stem": "社区生活能力的评估包括：（ ）",
+     "options": [
+      "一般情况评估",
+      "工作能力的评估",
+      "日常生活活动能力评定",
+      "社会生活能力评定"
+     ],
+     "answer": [
+      0,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf35",
+     "type": "single",
+     "stem": "痉挛型脑性瘫痪患者最常见的下肢异常为（ ）",
+     "options": [
+      "双下肢过伸展",
+      "痉挛性强直",
+      "双下肢无力",
+      "病理反射",
+      "无自主运动"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf36",
+     "type": "single",
+     "stem": "纠正脑性瘫痪患者头后仰正确方法是（ ）",
+     "options": [
+      "双手贴在患者头的两侧，向上方拉，使其颈部伸展",
+      "用手托住下颌",
+      "一手扶住前额一手扶脑后",
+      "单手按住头顶",
+      "双手按住头顶"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf37",
+     "type": "single",
+     "stem": "不随意型脑性瘫痪患者常用治疗方法不包括（ ）",
+     "options": [
+      "增加关节活动度",
+      "纠正坐姿",
+      "抑制非对称姿势",
+      "促进对称姿势运动",
+      "以上全不包括"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf38",
+     "type": "single",
+     "stem": "痉挛型的抱位体位是（ ）",
+     "options": [
+      "臀部坐在双手上",
+      "双腿分开环在抱者的腰部两侧",
+      "抱起时双腿并拢",
+      "抱在抱者的胸前",
+      "需要两人抱起"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf39",
+     "type": "single",
+     "stem": "不随意运动型的抱位体位是（ ）",
+     "options": [
+      "抱起时双腿并拢",
+      "抱起时先控制好下肢",
+      "抱在抱者的胸前或身体的一侧",
+      "抱起时头须下垂",
+      "头偏向一侧"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf40",
+     "type": "single",
+     "stem": "肌张力低下型的抱位体位是（ ）",
+     "options": [
+      "双腿分开抱",
+      "随意抱起",
+      "将患者双手控制在身体两侧再抱起",
+      "需要两人抱起",
+      "双腿蜷起和头微微下垂"
+     ],
+     "answer": [
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf41",
+     "type": "multi",
+     "stem": "抑制异常姿势运动主要包括（ ）",
+     "options": [
+      "抑制异常运动模式",
+      "抑制异常姿势",
+      "抑制异常的姿势反射",
+      "抑制病理反射",
+      "抑制运动"
+     ],
+     "answer": [
+      0,
+      1,
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf42",
+     "type": "multi",
+     "stem": "脑性瘫痪预后的相关因素包括（ ）",
+     "options": [
+      "与脑损伤的程度有关",
+      "与是否早期发现、早期干预有关",
+      "与康复治疗有关",
+      "与康复预防有关",
+      "与社会因素有关"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf43",
+     "type": "multi",
+     "stem": "脑性瘫痪的预防包括（ ）",
+     "options": [
+      "防止外伤发生",
+      "防止近亲结婚",
+      "预防残障的发生",
+      "防止脑性瘫痪的产生",
+      "防止发生残疾"
+     ],
+     "answer": [
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf44",
+     "type": "single",
+     "stem": "帕金森病是一种中老年人常见的（ ）疾病",
+     "options": [
+      "神经系统变性",
+      "脑组织受损",
+      "功能缺失",
+      "肌肉功能障碍"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf45",
+     "type": "single",
+     "stem": "（ ）这是目前国际上较通用的帕金森病病情程度评定法，它主要评定的是患者功能障碍和能力障碍的综合水平。",
+     "options": [
+      "Schwab和英格兰日常生活活动量表",
+      "韦氏帕金森病评定法",
+      "Hoehn-Yahr期分级法",
+      "Braden评估表"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf46",
+     "type": "single",
+     "stem": "Schwab和英格兰日常生活活动量表中100%表示：（ ）。",
+     "options": [
+      "完全依赖他人",
+      "部分依赖他人",
+      "完全独立",
+      "非常依赖他人"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf47",
+     "type": "multi",
+     "stem": "帕金森临床上以（ ）等为特征表现。",
+     "options": [
+      "静止性震颤",
+      "肌强直",
+      "运动迟缓",
+      "吞咽障碍"
+     ],
+     "answer": [
+      0,
+      1,
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf48",
+     "type": "multi",
+     "stem": "帕金森患者言语障碍表现为（ ）。",
+     "options": [
+      "语音变低",
+      "尖叫音",
+      "发音呈暴发性",
+      "咬音不准"
+     ],
+     "answer": [
+      0,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf49",
+     "type": "single",
+     "stem": "颈椎关节活动度评定主要用于（ ）患者。",
+     "options": [
+      "脊髓型",
+      "神经根型",
+      "椎动脉型",
+      "交感型"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf50",
+     "type": "single",
+     "stem": "颈椎病患者急性期应该（ ）。",
+     "options": [
+      "适度活动颈椎",
+      "做颈椎保健操",
+      "牵引",
+      "休息与制动"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf51",
+     "type": "single",
+     "stem": "徒手肌力评定的方法对易受累的肌肉进行肌力评定，正常值为（ ）。",
+     "options": [
+      "0级",
+      "1级",
+      "10级",
+      "5级"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf52",
+     "type": "multi",
+     "stem": "颈椎病分为颈型、（ ）其他型。",
+     "options": [
+      "精髓型",
+      "交感型",
+      "神经根型",
+      "椎动脉型"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf53",
+     "type": "multi",
+     "stem": "颈型颈椎病的社区康复训练计划包括（ ）。",
+     "options": [
+      "牵引",
+      "按摩",
+      "针灸",
+      "物理因子治疗"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf54",
+     "type": "single",
+     "stem": "肩周炎多发生在____岁以上的中老年人（ ）",
+     "options": [
+      "20",
+      "30",
+      "50",
+      "60"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf55",
+     "type": "single",
+     "stem": "肩周炎的临床过程大致可分为____期（ ）",
+     "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf56",
+     "type": "single",
+     "stem": "肩周炎的病程相对____，给患者带来的痛苦较大（ ）",
+     "options": [
+      "较短",
+      "适中",
+      "较长",
+      "5"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf57",
+     "type": "multi",
+     "stem": "肩周炎的临床过程冻结期表现为（ ）",
+     "options": [
+      "持续性肩痛",
+      "夜间加重",
+      "肩部自发性疼痛",
+      "肩关节挛缩僵硬"
+     ],
+     "answer": [
+      0,
+      1,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf58",
+     "type": "multi",
+     "stem": "用测角器测量肩关节活动度，患者的患侧肩关节____、____、____等活动度范围均小于正常范围。（ ）",
+     "options": [
+      "前后摆动",
+      "外展上举",
+      "后伸及内旋",
+      "前屈上举"
+     ],
+     "answer": [
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf59",
+     "type": "single",
+     "stem": "腰椎间盘突出特点说法错误的是（ ）。",
+     "options": [
+      "20-50岁青壮年多发",
+      "病变部位以L6/7、L5/S1多见",
+      "为社区常见的慢性疾病",
+      "社区康复治疗场所就近，形式灵活"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf60",
+     "type": "single",
+     "stem": "腰椎间盘突出急性期的目标（ ）。",
+     "options": [
+      "维持和提高功能",
+      "尽可能恢复日常的工作与劳动",
+      "减轻疼痛",
+      "预防复发"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf61",
+     "type": "single",
+     "stem": "腰椎间盘突出常见的功能性姿势不包括（ ）。",
+     "options": [
+      "伸直倾向",
+      "坐位倾向",
+      "屈区倾向",
+      "非承重倾向"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf62",
+     "type": "multi",
+     "stem": "根据腰椎间盘突出方向不同可分为（ ）。",
+     "options": [
+      "膨出",
+      "后中央突出",
+      "后侧方突出",
+      "侧方突出"
+     ],
+     "answer": [
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf63",
+     "type": "multi",
+     "stem": "对于汽车司机预防腰椎间盘突出正确的是（ ）。",
+     "options": [
+      "座位适当移向方向盘",
+      "靠背后倾角度以100°为宜",
+      "尽量避免连续开车超过1小时",
+      "长时间开车应中途休息5-10分钟"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf64",
+     "type": "multi",
+     "stem": "人工关节置换术是指用人工关节替代和置换病损或损伤的关节，目的是：（ ）。",
+     "options": [
+      "缓解疼痛",
+      "矫正畸形",
+      "重建一个稳定的关节",
+      "恢复和改善关节的运动功能"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf65",
+     "type": "multi",
+     "stem": "关节置换术后常见的康复问题主要有：（ ）。",
+     "options": [
+      "疼痛",
+      "关节活动度受限",
+      "神经损伤",
+      "肌力低下"
+     ],
+     "answer": [
+      0,
+      1,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf66",
+     "type": "multi",
+     "stem": "人工关节置换术后的康复目标（ ）。",
+     "options": [
+      "训练和加强关节周围的肌群，达到重建关节的稳定性",
+      "改善关节置换术后关节的活动范围，保证重建关节的良好功能",
+      "加强对置换关节的保护，延长关节使用的寿命",
+      "获得运动和日常生活能力最大限度的恢复",
+      "减少术后并发症"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf67",
+     "type": "multi",
+     "stem": "人工关节置换术后伤口情况评估包括：",
+     "options": [
+      "观察有无局部皮肤红、肿、热等感染体征，伤口愈合情况",
+      "观察伤口愈合情况",
+      "观察有无渗出等",
+      "观察肌肉活动情况"
+     ],
+     "answer": [
+      0,
+      1,
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf68",
+     "type": "single",
+     "stem": "下列关于骨性关节炎的概述正确的是（ ）。",
+     "options": [
+      "遗传基因",
+      "多发生于幼年",
+      "起病较急",
+      "不会影响患者的日常生活与工作"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf69",
+     "type": "single",
+     "stem": "属于骨性关节炎提高肌肉功能训练内容的是（ ）。",
+     "options": [
+      "上、下踏步训练",
+      "靠墙下蹲练习",
+      "全范围伸膝训练",
+      "牵伸"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf70",
+     "type": "single",
+     "stem": "属于骨性关节炎改善关节活动度训练内容的是（ ）。",
+     "options": [
+      "直腿抬高",
+      "全范围伸膝训练",
+      "半弓箭步",
+      "牵伸"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf71",
+     "type": "multi",
+     "stem": "骨性关节炎的康复目标（ ）。",
+     "options": [
+      "改善家庭和社区环境，减轻疼痛",
+      "改善功能，延缓疾病进展",
+      "明确医院康复效果治疗方案",
+      "改善患者问题，拟定治疗方案",
+      "改善预后，降低残障，增进活动与参与能力"
+     ],
+     "answer": [
+      0,
+      1,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf72",
+     "type": "multi",
+     "stem": "骨性关节炎的康复预防（ ）。",
+     "options": [
+      "合理饮食控制体重，避免身体肥胖，减少关节负担",
+      "避免不良姿势减少或避免屈膝运动和作业",
+      "尽量不乘坐电梯，上下楼最好爬楼梯",
+      "休息和安全运动",
+      "积极配合康复治疗"
+     ],
+     "answer": [
+      0,
+      1,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf73",
+     "type": "single",
+     "stem": "冠心病血压管理目标<____mmHg；糖尿病患者和慢性肾病患者≤____mmHg。（ ）",
+     "options": [
+      "140/90mmHg，130/80mmHg",
+      "140/95mmHg，120/80mmHg",
+      "145/90mmHg，135/80mmHg",
+      "135/85mmHg，135/85mmHg"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf74",
+     "type": "single",
+     "stem": "冠心病的康复目标：（ ）",
+     "options": [
+      "增加患者的心肺功能",
+      "改善有氧能力",
+      "提高生活质量",
+      "以上均是"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf75",
+     "type": "multi",
+     "stem": "运动时或运动后出现以下情况，暂时停止练习：（ ）",
+     "options": [
+      "运动时自觉胸痛、呼吸困难、眩晕或诱发心绞痛",
+      "运动时心率超过130次/分或心率波动范围超过30次/分",
+      "运动时血压>200/100mmHg，收缩压升高>30mmHg或下降10mmHg以上",
+      "运动时或运动后出现严重的心律失常",
+      "如有心电图监测ST段下移≥0.1mV或上升≥0.2mV"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf76",
+     "type": "multi",
+     "stem": "冠心病分为急性冠脉综合征包括____、____和____、也有把____包括在内的。（ ）",
+     "options": [
+      "不稳定型心绞痛",
+      "ST段抬高心肌梗死",
+      "稳定型心绞痛",
+      "冠心病猝死",
+      "非ST段抬高心肌梗死"
+     ],
+     "answer": [
+      0,
+      1,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf77",
+     "type": "multi",
+     "stem": "冠状动脉粥样硬化性心脏病是指冠状动脉粥样硬化使____、____、____、____导致心肌缺血、缺氧或坏死而引起的心脏病，统称为冠状动脉性心脏病，简称冠心病，又称缺血性心脏病。（ ）",
+     "options": [
+      "管腔狭窄",
+      "功能性改变",
+      "阻塞",
+      "痉挛",
+      "出血"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf78",
+     "type": "single",
+     "stem": "慢性阻塞性肺疾病是一组（ ）为特征的肺部疾病，气流受限不完全可逆，呈进行性发展，但是可以预防和治疗的疾病。",
+     "options": [
+      "咳血",
+      "气流受限",
+      "气流不受限",
+      "感染"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf79",
+     "type": "single",
+     "stem": "COPD体位引流适应证为痰量每天多于（ ）ml，或痰量中等但其他方法不能排出者；",
+     "options": [
+      "10",
+      "20",
+      "30",
+      "40"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf80",
+     "type": "single",
+     "stem": "在6分钟步行测试进行前，患者需要休息最少（ ）分钟。",
+     "options": [
+      "10",
+      "15",
+      "5",
+      "20"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf81",
+     "type": "multi",
+     "stem": "BODE指数是一个预测COPD患者病情及预后的多维分级系统，包含____、____、____和____四方面内容。（ ）",
+     "options": [
+      "体重指数",
+      "气流阻塞",
+      "呼吸困难",
+      "运动耐力",
+      "心理障碍"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf82",
+     "type": "single",
+     "stem": "餐后2小时静脉血浆血糖<（ ）mmol/L为葡萄糖耐量正常；",
+     "options": [
+      "7.8",
+      "7.0",
+      "7.5",
+      "7.9"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf83",
+     "type": "single",
+     "stem": "空腹静脉血浆葡萄糖浓度<（ ）mmol/L为正常空腹血糖。",
+     "options": [
+      "7.0",
+      "6.8",
+      "6.1",
+      "6.5"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf84",
+     "type": "single",
+     "stem": "最佳运动时间应在进食（ ）小时后，因在此时运动患者的血糖升至最高值，故不仅不易发生低血糖，而且还能避免餐后高血糖的发生，有助于血糖的稳定。",
+     "options": [
+      "1.5",
+      "0.5",
+      "2",
+      "1"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf85",
+     "type": "multi",
+     "stem": "糖尿病的社区康复，强调的是综合康复治疗，包括____、____、____、____和血糖监测五个方面。（ ）",
+     "options": [
+      "饮食疗法",
+      "运动疗法",
+      "药物疗法",
+      "糖尿病教育",
+      "心理治疗"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf86",
+     "type": "multi",
+     "stem": "1997年WHO/ADA（美国糖尿病学会）将糖尿病分为四型，即____、____、____、____和____。（ ）",
+     "options": [
+      "1型糖尿病",
+      "2型糖尿病",
+      "其他特殊类型糖尿病",
+      "妊娠期糖尿病",
+      "3型糖尿病"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf87",
+     "type": "multi",
+     "stem": "精神疾病的康复有三项基本原则：____、____、____。（ ）",
+     "options": [
+      "功能训练",
+      "全面康复",
+      "回归社会",
+      "药物治疗",
+      "以上都不是"
+     ],
+     "answer": [
+      0,
+      1,
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf88",
+     "type": "multi",
+     "stem": "社区精神康复的目的包括：（ ）",
+     "options": [
+      "恢复劳动能力",
+      "预防精神残疾的发生",
+      "尽可能减轻精神残疾程度",
+      "提高精神残疾人的社会适应能力"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf89",
+     "type": "multi",
+     "stem": "社区精神卫生服务内容包括：（ ）",
+     "options": [
+      "开展社区康复治疗，促使早日回归社会",
+      "建立应急处置机制，避免不良事件发生",
+      "定期随访，对重性精神疾病进行管理治疗",
+      "开展精神疾病线索调查",
+      "为社区普通人群提供心理咨询，普及精神卫生知识"
+     ],
+     "answer": [
+      0,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf90",
+     "type": "multi",
+     "stem": "精神疾病家庭干预包括：（ ）",
+     "options": [
+      "心理教育性家庭干预",
+      "危机取向家庭干预",
+      "行为训练的家庭干预",
+      "社会取向的家庭干预"
+     ],
+     "answer": [
+      0,
+      1,
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf91",
+     "type": "single",
+     "stem": "双相情感障碍的康复治疗最基础的是（ ）",
+     "options": [
+      "心理社会治疗",
+      "认知行为治疗",
+      "生活技能训练",
+      "药物治疗"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf92",
+     "type": "single",
+     "stem": "关于老年期痴呆的概述正确的是（ ）",
+     "options": [
+      "表现为情感高涨、言语增多",
+      "老年痴呆一般不会反复发作",
+      "不会影响患者的日常生活",
+      "老年人脑功能障碍的一种综合征"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf93",
+     "type": "multi",
+     "stem": "精神分裂症的康复治疗（ ）",
+     "options": [
+      "心理治疗",
+      "生活技能训练",
+      "药物治疗",
+      "定期随访",
+      "健康教育"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf94",
+     "type": "multi",
+     "stem": "儿童孤独症的康复治疗（ ）",
+     "options": [
+      "综合性治疗",
+      "教育",
+      "训练治疗",
+      "药物治疗",
+      "心理社会治疗"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf95",
+     "type": "multi",
+     "stem": "老年期痴呆的康复治疗（ ）",
+     "options": [
+      "认知行为治疗",
+      "记忆训练",
+      "智力训练",
+      "右脑训练",
+      "合理的饮食，保持足够的营养"
+     ],
+     "answer": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf96",
+     "type": "single",
+     "stem": "智力残疾的筛查性测验为（ ）",
+     "options": [
+      "ADL量表",
+      "丹佛智力发育筛查法",
+      "贝利发育量表",
+      "格塞尔发育量表",
+      "粗大功能评定"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf97",
+     "type": "single",
+     "stem": "根据世界卫生组织（WHO）和美国智力低下协会（AAMD）的智力残疾的分级标准，按其智力商数（IQ）及社会适应行为来划分，将智力残疾分为（ ）",
+     "options": [
+      "6个等级",
+      "4个等级",
+      "7个等级",
+      "5个等级",
+      "10个等级"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf98",
+     "type": "single",
+     "stem": "智力残疾康复训练方法要因人而异，重要的是及时给予（ ）",
+     "options": [
+      "语言治疗",
+      "运动训练",
+      "心理治疗",
+      "强化和适当提示",
+      "以上均符合"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf99",
+     "type": "single",
+     "stem": "针对智力残疾者感知能力的训练内容不应包含（ ）",
+     "options": [
+      "灵敏度",
+      "记忆",
+      "注意广度",
+      "协调能力",
+      "分辨力"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf100",
+     "type": "multi",
+     "stem": "为智力残疾者制订一个完整的个别康复训练计划，包括（ ）",
+     "options": [
+      "个案资料整理",
+      "康复训练评估项目",
+      "评分依据",
+      "效果判定",
+      "认知能力测试"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf101",
+     "type": "multi",
+     "stem": "智力残疾者分辨气味训练包括分辨各种常见气味并建立（ ）",
+     "options": [
+      "气味的概念",
+      "表达闻到的气味",
+      "学会如何闻气味能力",
+      "对味觉敏感性",
+      "恢复味觉的能力"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf102",
+     "type": "multi",
+     "stem": "穿衣服的训练可分为（ ）",
+     "options": [
+      "对于能力较好的患者要在训练独自穿衣服的能力",
+      "要求患者一定自己穿衣服",
+      "训练在他人的简单帮助下把衣服穿好",
+      "必须他人帮助穿衣服",
+      "对于能力较差的患者，训练他能主动配合把衣服穿好"
+     ],
+     "answer": [
+      0,
+      2,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf103",
+     "type": "single",
+     "stem": "失语症是一种由各种大脑神经系统损伤引起的（ ）语言障碍，而脑血管疾病、脑外伤、脑部肿瘤等是最常见的病因。",
+     "options": [
+      "流畅性",
+      "神经性",
+      "非流畅性",
+      "皮质下性"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf104",
+     "type": "multi",
+     "stem": "口语表达治疗-长句包括：（ ）",
+     "options": [
+      "扩展言语表达的内容",
+      "动作图卡和故事",
+      "阅读训练",
+      "对话训练"
+     ],
+     "answer": [
+      0,
+      1,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf105",
+     "type": "multi",
+     "stem": "在临床上进行功能性书写技能治疗时，可参照以下顺序进行：（ ）",
+     "options": [
+      "功能词的书写，如自己的名字、家庭成员的名字等",
+      "功能清单的书写，如购物清单等",
+      "留言、便条、地址等内容的书写",
+      "填写表格",
+      "写书信"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf106",
+     "type": "multi",
+     "stem": "口语表达治疗-长句包括：（ ）",
+     "options": [
+      "扩展言语表达的内容",
+      "动作图卡和故事",
+      "阅读训练",
+      "对话训练"
+     ],
+     "answer": [
+      0,
+      1,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf107",
+     "type": "multi",
+     "stem": "帕金森患者言语障碍表现为（ ）",
+     "options": [
+      "语音变低",
+      "尖叫音",
+      "发音呈暴发性",
+      "咬音不准"
+     ],
+     "answer": [
+      0,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf108",
+     "type": "single",
+     "stem": "正常的发育领域不包括以下哪项？（ ）",
+     "options": [
+      "体格发育",
+      "视力、听力等感知觉发育",
+      "骨骼发育",
+      "运动发育",
+      "语言言语发育"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf109",
+     "type": "single",
+     "stem": "社区残疾儿童筛查的基本原则是什么（ ）",
+     "options": [
+      "以二级预防为总目标",
+      "早期发现和治疗，阻止疾病的发展",
+      "各级医疗保健部门和社区残疾人工作等部门",
+      "家长一起确保社区的儿童获得及时的早期诊断，并及时转介使残疾儿童获得适宜的早期康复",
+      "以上都是"
+     ],
+     "answer": [
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf110",
+     "type": "single",
+     "stem": "正常新生儿中，双侧先天性听力障碍的发病率约为（ ）",
+     "options": [
+      "3‰",
+      "4‰",
+      "5‰",
+      "6‰",
+      "7‰"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf111",
+     "type": "single",
+     "stem": "4~6个月，出现以下哪个症状应警惕听力损失（ ）",
+     "options": [
+      "还未能说出第一个单字，如爸、妈、灯、车",
+      "有声音时不会张望寻找声源",
+      "不会望向讲话时被提及的人或物体",
+      "无法听从动作指示做出反应，如把球给我",
+      "对隔壁房间或距离较远的呼唤声无动于衷"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf112",
+     "type": "single",
+     "stem": "12~15个月，出现以下哪个症状应警惕听力损失（ ）",
+     "options": [
+      "对隔壁房间或距离较远的呼唤声无动于衷",
+      "能说出的字少于100个",
+      "还未能说出第一个单字，如爸、妈、灯、车",
+      "还未运用两个字的词句"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf113",
+     "type": "single",
+     "stem": "到何时若还未能说出第一个单字，如爸、妈、灯、车，就要警惕听力障碍（ ）",
+     "options": [
+      "12~15个月",
+      "15~18个月",
+      "18~24个月",
+      "24~30个月",
+      "30~36个月"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf114",
+     "type": "single",
+     "stem": "新生儿听力筛查为基本的系统工程项目，包括（ ）",
+     "options": [
+      "科普宣教和筛查告知",
+      "筛查环节（含初筛和复筛）",
+      "筛查结果告知和解释",
+      "听力测试、诊断评估、干预康复",
+      "以上都是"
+     ],
+     "answer": [
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf115",
+     "type": "single",
+     "stem": "视觉功能的发育在何时可基本完成（ ）",
+     "options": [
+      "5个月",
+      "6个月",
+      "7个月",
+      "8个月",
+      "9个月"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf116",
+     "type": "single",
+     "stem": "出生后1个月内出现以下哪种症状需要警惕视力障碍发生（ ）",
+     "options": [
+      "在仰卧、安静、觉醒、睁眼的状态下无法看到或注视离自己约25cm远的物体",
+      "在仰卧、安静、觉醒、睁眼的状态下无法视觉跟踪水平/左右方向缓慢移动的物体",
+      "在仰卧、安静、觉醒、睁眼的状态下无法看自己的手",
+      "无法视觉跟踪垂直/上下方向缓慢移动的物体",
+      "在仰卧、安静、觉醒、睁眼的状态下不能主动四处张望"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf117",
+     "type": "single",
+     "stem": "合适0~3岁的婴幼儿，用来实施新生儿住院期间的听力普遍筛查的是什么工具（ ）",
+     "options": [
+      "儿童筛查式听力计",
+      "发声玩具",
+      "声阻抗",
+      "耳声发射",
+      "电耳镜"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf118",
+     "type": "single",
+     "stem": "常用的1岁以内婴儿的视觉功能筛查方法有哪些（ ）",
+     "options": [
+      "视动性眼球震颤试验",
+      "眨眼反射",
+      "眼动行为测试",
+      "选择性观看测试",
+      "以上都是"
+     ],
+     "answer": [
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf119",
+     "type": "single",
+     "stem": "GMs评估拍摄时，儿童置于何种体位（ ）",
+     "options": [
+      "仰卧",
+      "侧卧",
+      "俯卧",
+      "坐位",
+      "以上都不对"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf120",
+     "type": "single",
+     "stem": "GMs评估适用于哪个阶段（ ）",
+     "options": [
+      "出生至1月龄",
+      "出生至5~6月龄",
+      "1~3月龄",
+      "4~6月龄",
+      "6~12月龄"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf121",
+     "type": "single",
+     "stem": "全身运动是一种自发性运动模式，最早出现于何时（ ）",
+     "options": [
+      "妊娠9周的胎儿",
+      "妊娠20周的胎儿",
+      "出生后",
+      "足月后",
+      "3月龄"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf122",
+     "type": "single",
+     "stem": "“所有肢体运动幅度大，顺序混乱，失去流畅性，动作突然不连贯”是哪种运动模式（ ）",
+     "options": [
+      "“单调性”GMs（poor repertoire GMs, PR）",
+      "“痉挛-同步性”GMs（cramped-synchronised GMs, CS）",
+      "“不安运动缺乏”（absence of fidget movements, F）",
+      "“异常性”不安运动（abnormal fidgety movements, AF）",
+      "“混乱性”GMs（chaotic GMs, Ch）"
+     ],
+     "answer": [
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf123",
+     "type": "single",
+     "stem": "预测痉挛型脑瘫的早期特异性指标为（ ）",
+     "options": [
+      "连贯一致“单调性”GMs（PR）和“不安运动缺乏”（F）",
+      "连贯一致“痉挛-同步性”GMs（CS）和“不安运动缺乏”（F）",
+      "持续的“不安运动缺乏”（F）",
+      "连贯一致“异常性”不安运动（AF）",
+      "持续存在的“混乱性”GMs（Ch）"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf124",
+     "type": "single",
+     "stem": "训练台适用于下列哪种患者（ ）",
+     "options": [
+      "脊髓损伤、偏瘫",
+      "脊柱侧弯、帕金森病",
+      "肩周炎、关节炎",
+      "下肢骨折、运动失调"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf125",
+     "type": "single",
+     "stem": "肋木适用于下列哪种患者（ ）",
+     "options": [
+      "迟缓性驼背",
+      "偏瘫、截瘫",
+      "下肢骨折",
+      "运动失调"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf126",
+     "type": "single",
+     "stem": "下列选项中不属于康复训练器材的是（ ）",
+     "options": [
+      "肋木",
+      "姿势矫正镜",
+      "电动站立台",
+      "电动轮椅"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf127",
+     "type": "single",
+     "stem": "用于步行训练和日常社会活动能力训练的器材是（ ）",
+     "options": [
+      "分指板",
+      "滚筒",
+      "助行架",
+      "肋木"
+     ],
+     "answer": [
+      2
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf128",
+     "type": "multi",
+     "stem": "康复训练器械的选择要求（ ）",
+     "options": [
+      "明确使用者的康复训练需求",
+      "可调整性为适应不同的患者",
+      "可独立操作性",
+      "规范使用，要注意防止出现器械故障",
+      "价廉物美，性价比高，适合于社区"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf129",
+     "type": "single",
+     "stem": "家居环境无障碍标准，门开启后的通行净宽度不应小于____，有条件时，不宜小于____。（ ）",
+     "options": [
+      "800mm，900mm",
+      "600mm，700mm",
+      "700mm，800mm",
+      "900mm，1000mm"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf130",
+     "type": "single",
+     "stem": "供乘轮椅者使用的厨房，操作台下方净宽和高度都不应小于，深度不应小于（ ）",
+     "options": [
+      "600mm，200mm",
+      "650mm，250mm",
+      "650mm，200mm",
+      "600mm，250mm"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf131",
+     "type": "single",
+     "stem": "生活环境评定的方法（ ）",
+     "options": [
+      "问卷调查法",
+      "个案访谈",
+      "小组调查",
+      "直接观察法"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf132",
+     "type": "multi",
+     "stem": "家居环境评定内容（ ）。",
+     "options": [
+      "家庭人口",
+      "家用电器的安全性",
+      "浴室安全性",
+      "电话及紧急出口",
+      "楼梯、地面"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf133",
+     "type": "multi",
+     "stem": "房屋物理结构的改造，是指____、____、____、____、____和过道等房屋空间与物件设置，应适应残疾人的功能和生活需要。（ ）",
+     "options": [
+      "起居室（厅）",
+      "卧室",
+      "厨房",
+      "卫生间",
+      "阳台"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf134",
+     "type": "single",
+     "stem": "社区康复步行训练：每周（  ）次。",
+     "options": [
+      "3~4",
+      "3~5",
+      "1~2",
+      "2~3",
+      "2~4"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf135",
+     "type": "single",
+     "stem": "脑卒中偏瘫患者良肢位摆放的核心目的不包括（  ）。",
+     "options": [
+      "预防肩关节半脱位",
+      "预防关节挛缩和压疮",
+      "预防或减轻痉挛模式",
+      "立即恢复患侧肢体的随意运动",
+      "为后续康复训练创造条件"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf136",
+     "type": "single",
+     "stem": "社区康复服务的对象是（  ）。",
+     "options": [
+      "仅精神残疾人",
+      "仅住院患者",
+      "仅肢体残疾人",
+      "仅老年人",
+      "社区中有康复需求的残疾人及其他功能障碍者"
+     ],
+     "answer": [
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf137",
+     "type": "single",
+     "stem": "肩周炎缓解期一般经（  ）个月至26个月，炎症逐渐好转，疼痛缓解，肩关节活动渐恢复。",
+     "options": [
+      "8",
+      "5",
+      "6",
+      "9",
+      "7"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf138",
+     "type": "single",
+     "stem": "按Hoehn-Yahr分期，帕金森病患者表现为直立反射障碍，一定程度上活动受限，但仍能从事某些职业方面的工作，通常属于（  ）。",
+     "options": [
+      "Ⅱ期",
+      "Ⅴ期",
+      "Ⅳ期",
+      "Ⅲ期",
+      "Ⅰ期"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf139",
+     "type": "single",
+     "stem": "脑卒中偏瘫后，患者手指能在发病后1~3个月之内完成全关节活动范围协调的屈伸，对患者手功能预测最为准确的是（  ）。",
+     "options": [
+      "几乎全部恢复为实用手",
+      "大部分恢复为实用手，小部分为辅助手",
+      "小部分恢复为辅助手，多数为废用手",
+      "大部分恢复为辅助手，小部分为实用手",
+      "多为废用手"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf140",
+     "type": "single",
+     "stem": "女性，55岁，患肩周炎近1年，为改善肩关节功能障碍，最好的治疗方法是（  ）。",
+     "options": [
+      "肩关节封闭",
+      "超短波",
+      "红外线",
+      "肩部按摩",
+      "功能锻炼"
+     ],
+     "answer": [
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf141",
+     "type": "single",
+     "stem": "女性，67岁，右膝骨关节炎起步活动时疼痛，稍活动后疼痛减轻，X线片关节边缘轻度骨赘、增生，最佳治疗方法为（  ）。",
+     "options": [
+      "膝关节镜治疗",
+      "超短波治疗",
+      "增加屈伸膝运动",
+      "紫外线治疗",
+      "消炎止痛药"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf142",
+     "type": "single",
+     "stem": "颅脑损伤患者出院后康复的影响因素包括（  ）。",
+     "options": [
+      "患者身体具体情况",
+      "患者家庭经济条件",
+      "社区康复条件",
+      "以上都是",
+      "医院等级"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf143",
+     "type": "single",
+     "stem": "男性，60岁，进行性肩周疼痛5个月余，肩部活动后加重，夜间易痛醒。查体：肩关节前方有明显压痛，外展、外旋及上举明显受限并使疼痛加重，X线未见异常。最可能诊断为（  ）。",
+     "options": [
+      "冈上肌肌腱炎",
+      "肩周炎",
+      "颈肌筋膜炎",
+      "肩胛袖肌腱炎",
+      "肩峰下滑囊炎"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf144",
+     "type": "single",
+     "stem": "我国残疾人三级预防体系中，第三级预防的核心目标是（  ）。",
+     "options": [
+      "在伤病发生后防止功能障碍固定化",
+      "只针对老年人开展慢性病管理",
+      "以手术治疗为主",
+      "预防致残性伤害和残疾的发生",
+      "残疾发生后防止残障，通过康复训练减轻障碍、提高参与能力"
+     ],
+     "answer": [
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf145",
+     "type": "single",
+     "stem": "治疗帕金森病的药物主要为抗胆碱能制剂和（  ）。",
+     "options": [
+      "左旋多巴",
+      "银杏叶片",
+      "尼莫地平",
+      "维生素B12",
+      "胞磷胆碱钠"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf146",
+     "type": "single",
+     "stem": "女性，65岁，双膝关节骨性关节炎6年，双膝疼痛活动受限加重1个月，带有心脏起搏器，最合适的治疗是（  ）。",
+     "options": [
+      "中频",
+      "蜡疗",
+      "超声波",
+      "TENS",
+      "超短波"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf147",
+     "type": "single",
+     "stem": "社区康复与机构康复最本质的区别在于（  ）。",
+     "options": [
+      "康复技术手段不同",
+      "以社区为基础、依靠社区资源，就地就近提供服务",
+      "服务对象仅限于残疾人",
+      "领导机构不同",
+      "不需要专业康复人员参与"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf148",
+     "type": "single",
+     "stem": "关于“社区”的构成要素，下列哪一项不属于教材所列的基本要素（  ）。",
+     "options": [
+      "有一定数量的人口",
+      "必须有正式的行政建制",
+      "有一定的地域范围",
+      "有共同的生活方式与社区意识",
+      "有特有的文化维系力"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf149",
+     "type": "single",
+     "stem": "社会生活能力评定的原则是（  ）。",
+     "options": [
+      "通用原则",
+      "综合性原则",
+      "实用原则",
+      "随机性原则",
+      "解释原则"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf150",
+     "type": "single",
+     "stem": "骨性关节炎的治疗原则中，哪项不正确（  ）。",
+     "options": [
+      "早期治疗，预防功能障碍",
+      "尽早选择手术",
+      "对患者进行相关知识教育",
+      "适当控制体重，防止加重关节负荷",
+      "必须进行早期功能康复训练"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf151",
+     "type": "single",
+     "stem": "膝关节骨性关节炎的X线表现不包括（  ）。",
+     "options": [
+      "软骨下骨质硬化",
+      "关节面虫蚀样破坏",
+      "有时可见游离体",
+      "关节间隙变窄",
+      "有骨赘形成"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf152",
+     "type": "single",
+     "stem": "短下肢矫形器适用于（  ）以下的脊髓损伤，膝关节能完全伸展的患者。",
+     "options": [
+      "L5",
+      "L3",
+      "S1",
+      "L4",
+      "L2"
+     ],
+     "answer": [
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf153",
+     "type": "multi",
+     "stem": "帕金森病患者躯体功能评定的内容包括（  ）。",
+     "options": [
+      "平衡与协调能力评定",
+      "关节活动范围测量",
+      "肌张力评定、肌力评定",
+      "家庭遗传史",
+      "步行能力、吞咽功能、呼吸功能评定"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf154",
+     "type": "multi",
+     "stem": "脑卒中后，偏瘫患者适于社区及家庭康复训练应具备的条件有（  ）。",
+     "options": [
+      "有康复欲望，能控制自己的情绪，无认知方面的障碍",
+      "可在家人监护下实现社区内步行",
+      "能理解指导人员或家属说的话，并能按指导人员或家人的指导行动",
+      "无心慌、气短、嘴唇发绀、下肢水肿、心前区疼痛",
+      "全身情况较好，安静状态下血压低于150mmHg/90mmHg"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf155",
+     "type": "multi",
+     "stem": "社区的理解归类为四种类型，包括（  ）。",
+     "options": [
+      "心理学的方法",
+      "社会学的方法",
+      "生态学的方法",
+      "人类学的方法",
+      "定性的方法"
+     ],
+     "answer": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf156",
+     "type": "multi",
+     "stem": "脊髓损伤患者矫形器的选择与使用，正确的是（  ）。",
+     "options": [
+      "短下肢矫形器适用于L4以下的脊髓损伤，膝关节能完全伸展的患者",
+      "C7及以下平面损伤的患者选择普通手动轮椅即可",
+      "腋拐适用于佩戴膝踝足矫形器后的截瘫患者进行行走训练",
+      "手部矫形器每日至少进行两次皮肤检查，观察有无红肿",
+      "长下肢矫形器适用于T10~L4脊髓损伤，膝关节不能或不完全伸展的患者"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf157",
+     "type": "multi",
+     "stem": "下列有关腰椎间盘突出症的说法，正确的是（  ）。",
+     "options": [
+      "患者常存在腰背肌和腹肌的减弱，影响了腰椎稳定性，是腰痛迁延难愈的原因之一",
+      "临床以L4~L5及L5~S1两个节段最为多见",
+      "发生原因是在椎间盘退行性变的基础上，由于急性或慢性损伤而引起",
+      "常见的腰腿痛疾病",
+      "多见于50岁以上的年长者，从事体力劳动者居多"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf158",
+     "type": "multi",
+     "stem": "吞咽困难患者的食物和餐具应如何选择（  ）。",
+     "options": [
+      "开始时选择的食物应有适当黏性",
+      "进食时一般先以少量试之",
+      "开始时大的勺子做餐具比较合适",
+      "开始时选择的食物应是流质",
+      "开始时应选择的食物密度均"
+     ],
+     "answer": [
+      0,
+      1,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf159",
+     "type": "multi",
+     "stem": "社区康复评估的原则包括（  ）。",
+     "options": [
+      "实事求是",
+      "定量分析与定性分析相结合",
+      "整体评估",
+      "资料查阅与实地调查相结合",
+      "以经济效益为唯一标准"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf160",
+     "type": "multi",
+     "stem": "社区康复的基本原则以《残疾人权利公约》为基础，包括（  ）。",
+     "options": [
+      "不歧视",
+      "尊重差异，接受残疾人是人的多样性的一部分",
+      "充分和切实地参与和融入社会",
+      "尊重固有尊严和个人自主",
+      "机会均等、无障碍、男女平等"
+     ],
+     "answer": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf161",
+     "type": "multi",
+     "stem": "社会生活能力包括（  ）。",
+     "options": [
+      "社会生活的意识",
+      "思考能力",
+      "防卫能力",
+      "基本生活技巧",
+      "交往能力"
+     ],
+     "answer": [
+      0,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf162",
+     "type": "multi",
+     "stem": "哪一种情况下脑卒中患者应及时转诊（  ）。",
+     "options": [
+      "失眠",
+      "突然感到一侧脸部或手脚麻木",
+      "突然发生的眩晕",
+      "突然一侧肢体无力",
+      "突然出现一时性视物不清"
+     ],
+     "answer": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf163",
+     "type": "multi",
+     "stem": "颈椎病的病因内在因素包括（  ）。",
+     "options": [
+      "内分泌功能紊乱",
+      "颈椎先天性畸形",
+      "脑卒中偏瘫",
+      "体质虚弱",
+      "年龄在40~60岁"
+     ],
+     "answer": [
+      0,
+      1,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf164",
+     "type": "multi",
+     "stem": "对肩周炎关节松动技术的治疗，正确的是（  ）。",
+     "options": [
+      "缓解期Ⅱ、Ⅲ级手法",
+      "禁用合并肩关节半脱位者",
+      "持续的时间和频率越多越好",
+      "急性期Ⅰ级手法",
+      "每种手法重复使用2~3次"
+     ],
+     "answer": [
+      0,
+      3
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf165",
+     "type": "multi",
+     "stem": "社区康复的主要途径包括（  ）。",
+     "options": [
+      "机构康复服务",
+      "定期住院药物预防性治疗",
+      "延伸服务",
+      "残疾人工作者经常性服务",
+      "融入其他部门的服务"
+     ],
+     "answer": [
+      0,
+      2,
+      3,
+      4
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf166",
+     "type": "tf",
+     "stem": "社区康复的服务对象仅限肢体残疾人。",
+     "options": [
+      "对",
+      "错"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf167",
+     "type": "tf",
+     "stem": "社区康复工作程序的第一步是检查评估。",
+     "options": [
+      "对",
+      "错"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf168",
+     "type": "tf",
+     "stem": "社区康复是社区发展计划中的一项康复策略，其目的是使所有残疾人享有康复服务、实现机会均等、充分参与。",
+     "options": [
+      "对",
+      "错"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf169",
+     "type": "tf",
+     "stem": "我国社区康复的对象主要包括残疾人、慢性疾病患者和老年人。",
+     "options": [
+      "对",
+      "错"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf170",
+     "type": "tf",
+     "stem": "社区康复的基本原则包括不歧视、机会均等、无障碍和男女平等。",
+     "options": [
+      "对",
+      "错"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf171",
+     "type": "tf",
+     "stem": "社区康复服务的主要途径包括机构康复服务、延伸服务和融入其他部门的服务等。",
+     "options": [
+      "对",
+      "错"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf172",
+     "type": "tf",
+     "stem": "社区康复评估只采用定量方法，不需要定性分析。",
+     "options": [
+      "对",
+      "错"
+     ],
+     "answer": [
+      1
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf173",
+     "type": "tf",
+     "stem": "社区康复评估的常用方法包括数据调查与资料查阅、个案访谈与焦点讨论、实地调查与观察。",
+     "options": [
+      "对",
+      "错"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    },
+    {
+     "id": "kf174",
+     "type": "tf",
+     "stem": "社区康复评估应遵循实事求是、整体评估、定量与定性相结合、资料查阅与实地调查相结合的原则。",
+     "options": [
+      "对",
+      "错"
+     ],
+     "answer": [
+      0
+     ],
+     "explain": ""
+    }
+   ],
+   "cards": [
+    {
+     "id": "kfc1",
+     "front": "失语症",
+     "back": "失语症是一种由各种大脑神经系统损伤引起的神经性语言障碍，常见于脑血管疾病、脑外伤、脑部肿瘤的患者。",
+     "kind": "名解"
+    },
+    {
+     "id": "kfc2",
+     "front": "残疾人（国内）",
+     "back": "我国对残疾人的定义是指在心理、生理、人体结构上，某种组织、功能丧失或者不正常，全部或者部分丧失以正常方式从事某种活动能力的人。",
+     "kind": "名解"
+    },
+    {
+     "id": "kfc3",
+     "front": "无障碍环境",
+     "back": "无障碍环境是相对环境有障碍而言，指某个事物对某人是可进入、可接近、易获得的，每个人都可以获得使用这个物件或参与这件事情的机会。",
+     "kind": "名解"
+    },
+    {
+     "id": "kfc4",
+     "front": "MET（代谢当量）",
+     "back": "又称梅脱，是指单位体重、单位时间内的耗氧量。",
+     "kind": "名解"
+    },
+    {
+     "id": "kfc5",
+     "front": "半切综合征",
+     "back": "是脊髓一侧受到损伤，导致损伤平面以下同侧和对侧的神经功能选择性受损，出现一组特征性的综合征。表现为同侧深感觉、运动功能障碍，对侧浅感觉障碍。",
+     "kind": "名解"
+    }
+   ]
+  },
+  {
+   "id": "zy",
+   "name": "作业治疗",
+   "mcq": [],
+   "cards": [
+    {
+     "id": "zyc1",
+     "front": "作业治疗",
+     "back": "以康复对象为中心，通过有选择的作业活动或适当的环境干预来改善康复对象躯体、心理和社会功能，促进活动和参与，提高生活质量的康复医学专业 。",
+     "kind": "名解"
+    },
+    {
+     "id": "zyc2",
+     "front": "作业评定",
+     "back": "是一个系统的收集那些影响人们作业表现的信息的过程。通过作业评定，获取康复对象作业能力信息，并发现问题、形成想法，提出治疗目标和计划的过程。",
+     "kind": "名解"
+    },
+    {
+     "id": "zyc3",
+     "front": "作业分析",
+     "back": "指作业治疗师在一定理论框架的指导下，运用自己的专业知识分析服务对象、作业活动构成、所需技能以及活动对服务对象所具有的意义和潜在的治疗价值这一系列问题的过程。",
+     "kind": "名解"
+    },
+    {
+     "id": "zyc4",
+     "front": "职业康复",
+     "back": "是一个时间进展性的康复过程，通过多学科的综合康复手段和技术，为有需要的个人提供帮助，克服在维持或重返工作岗位的过程中所面临的阻碍，最大限度地恢复和提高治疗对象的身心功能和职业能力，促进其实现就业、再就业或重返工作岗位，更好地参与社会，提高生活质量。",
+     "kind": "名解"
+    },
+    {
+     "id": "zyc5",
+     "front": "感觉",
+     "back": "是人脑对直接作用于感觉器官的客观事物个别属性的反映。感觉是最初级的认知活动，也是知觉、记忆、思维等复杂认知活动的基础。",
+     "kind": "名解"
+    },
+    {
+     "id": "zyc6",
+     "front": "认识",
+     "back": "是人们认识与知晓事物过程的总称。包括感知，识别，记忆，形成概念，思维，推理及表象过程。",
+     "kind": "名解"
+    },
+    {
+     "id": "zyc7",
+     "front": "格斯特曼综合症",
+     "back": "又称Gerstmann综合症和角回综合征，是有4种基础症状组合的神经学障碍，这4种严重包括失写症，失算症，左右辨别障碍，手指失认",
+     "kind": "名解"
+    },
+    {
+     "id": "zyc8",
+     "front": "知觉",
+     "back": "是指利用视觉、听觉、味觉、感觉等系统来定位、识别和响应感觉信息，解释感知和记忆觉事件的行为。",
+     "kind": "名解"
+    },
+    {
+     "id": "zyc9",
+     "front": "辅助技术",
+     "back": "指用来帮助残疾人、老年人进行功能代偿，以促进其独立生活并充分发挥他们潜力的多种技术、服务和系统的统称，包括三个方面：①技术：硬件（器具）、软件（方法）；②服务：适配服务和供应服务；③系统：包括研发、生产、供应、服务和管理。辅助技术可概括为辅助器具和辅助技术服务两方面",
+     "kind": "名解"
+    },
+    {
+     "id": "zyc10",
+     "front": "社区康复",
+     "back": "是在社区发展的过程中，为残疾人提供康复、平等参与及交往的一种策略。我国实现“人人享有康复服务”这一目标的重要措施之一",
+     "kind": "名解"
+    },
+    {
+     "id": "zyc11",
+     "front": "孤独症（ASD）",
+     "back": "是以社会交往和沟通障碍，狭隘兴趣以刻板重复行为为主要特征的神经发育障碍性疾病",
+     "kind": "名解"
+    },
+    {
+     "id": "zyb1",
+     "front": "作业治疗方案的制定｜综合分析资料     在此阶段中",
+     "back": "综合分析资料     在此阶段中，作业治疗师应重点考虑康复对象疾病所导致的功能障碍，在找出康复对象全部存在的问题的基础上，对有关资料进行整理，通过分析研究，对问题作出合理解释，在采用相应作业模式的基础上，对康复对象存在的问题、产生问题原因、应采取的措施以及措施的理论依据一一加以分析。；在明确康复对象的功能障碍之后，为了确定治疗重点，治疗师还需要对种种作业活动障碍按照重要程度的先后顺序进行一些调整，使之与康复对象的考虑和需求一致。为此，治疗师需要与康复对象及其家属一起，从作业治疗评估的角度向他们介绍患者存在的问题，并提出治疗目标。",
+     "kind": "解答"
+    },
+    {
+     "id": "zyb2",
+     "front": "作业治疗方案的制定｜明确治疗且标     目标是",
+     "back": "明确治疗且标     目标是指康复对象在未来某个时间段内最终能达到的总体功能改善程度，最终目标必须通过多个短期和长期目标来实现，治疗目标应能够反映康复对象的需要并与最终目标相吻合。治疗目标分为最终目标（长期目标）和近期目标（短期目标）。近期目标是指通过1~3周的作业治疗和训练，在某些问题上可能达到的康复效果。近期目标是实现长期目标的阶段性目标，是长期目标的基础和具体步骤。长期目标应是康复治疗结束或出院时所达到的效果，也应是康复对象通过作业治疗可能达到的最佳状态，如可独立进食、梳洗、修饰等。",
+     "kind": "解答"
+    },
+    {
+     "id": "zyb3",
+     "front": "作业治疗方案的制定｜选择治疗方法     治疗方",
+     "back": "选择治疗方法     治疗方法的选择决定了治疗目标能否实现。有时选择多种治疗方法实现一个目标，有时一个治疗方法适用于多个治疗目标。确定需要解决的问题后，作业治疗师和康复对象一起选择一种或多种治疗方法指导作业治疗。",
+     "kind": "解答"
+    },
+    {
+     "id": "zyb4",
+     "front": "作业治疗方案的制定｜实施治疗计划       当",
+     "back": "实施治疗计划       当目标和治疗方法确定后就可以实施计划，治疗师及康复对象应努力合作，按康复计划进行，克服存在的问题，发挥康复对象潜在功能。",
+     "kind": "解答"
+    },
+    {
+     "id": "zyb5",
+     "front": "作业治疗方案的制定｜再评定及治疗计划的修正   ",
+     "back": "再评定及治疗计划的修正   随着治疗计划的实施，需要经常评估治疗效果，治疗师要注意观察和询问的问题有:①治疗目的是否适合康复对象的需要和能力；②选择的治疗方法是否最适合于目标的实现；③康复对象是否认为这些治疗方法是有价值和有意义的；④治疗目标是否与康复对象目标相一致。",
+     "kind": "解答"
+    },
+    {
+     "id": "zyb6",
+     "front": "作业治疗方案的制定｜修改治疗计划    通过观察",
+     "back": "修改治疗计划    通过观察和评定可以发现康复对象的功能变化，包括治疗目的的修改，治疗量的调整，如活动时间、强度、难度的调整，可以说整个治疗过程就是治疗计划不断评估、修改、实施的过程。",
+     "kind": "解答"
+    },
+    {
+     "id": "zyb7",
+     "front": "临床常见周围神经损伤（主要背标红的）｜尺神经损伤  表现为“爪形手”",
+     "back": "尺神经损伤  表现为“爪形手”，环指和小指掌指关节过伸，远节指间关节屈曲，拇指为收受限。手掌面尺侧、小指和环指尺侧半，手背部小指、环指和一半中指可出现感觉功能障碍。拇内收肌失去尺神经支配可出现手的力量、稳定性和协调性丧失，患者捏、抓握较大物体功能受限。；(1)早期：①疼痛管理；②控制水肿；③矫形器的使用；④想象和认知行为疗法。；(2) 中期：①手部协调性、抓握能力和肌力训练；穿珠子、折纸改善手部协调能力；抓握并转移木钉改善患者抓握能力；捏锥形橡皮泥、弹力带训练改善患者手内肌肌力。②关节活动度训练。③预防组织粘连和畸形。④感觉功能训练：书写可以促进尺侧缘皮肤感觉功能恢复。；(3) 后期：①肌力训练；②感觉功能训练；③作业活动训练；④职业康复训练。对有瘢痕者进行瘢痕抑制。",
+     "kind": "解答"
+    },
+    {
+     "id": "zyb8",
+     "front": "临床常见周围神经损伤（主要背标红的）｜腓总神经损伤    腓总神经损伤时",
+     "back": "腓总神经损伤    腓总神经损伤时，小腿前外侧伸肌麻痹，表现为足下垂、内翻，行走时呈现跨阈步态，后期可形成马蹄内翻足。小腿外侧及足背皮肤可出现感觉功能障碍。；(1) 早期：①疼痛管理;②控制水肿；③利用足托或矫形鞋保护受损肢体，保持关节功能；位；④想象和认知行为疗法。；(2) 中期：①小腿前外侧肌肌力训练。可进行跟腱牵拉、踝关节背屈训练。采用手法治疗或借助器械实现。②关节活动度训练。，③预防组织粘连和畸形。④感觉功能训练。；(3)后期：①肌力训练；②感觉功能训练；③平衡、协调和步态训练。",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt1",
+     "front": "|日常生活活动的分类",
+     "back": "基础性和工具性",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt2",
+     "front": "日常生活活动训练[条件",
+     "back": "平衡二级（动态平衡）、具有一定的认知]；穿脱衣训练步骤；穿脱裤子训练步骤；床上翻身训练步骤；轮椅转移训练（关于轮椅：偏瘫夹角45度、截瘫夹角30度）；选择题",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt3",
+     "front": "作业的内容",
+     "back": "日常生活活动：①自理活动（进食、穿衣等）；②家务活动；③睡眠和休息；工作：①有偿工作；②无偿工作；③学业活动；休闲活动（主要目的是享受乐趣：娱乐）；作业活动的模式：①习惯②常规③生活方式",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt4",
+     "front": "作业层次",
+     "back": "①角色（已有期望、责任和权利的社会中的角色及位置，一个人可以同时拥有多个角色，例如：父亲、儿子、朋友、登山爱好者等）；②活动（通常是指有目的及指定的工作）；③任务（指对参与者有意义的目的行动组合）；④行动（指可以认识的看得见的行为）；⑤能力/技巧（指支持作业表现的一般特性和个人特性）",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt5",
+     "front": "作业治疗的范围及服务领域",
+     "back": "三级医疗机构康复作业治疗（重点危机危重症和疑难复杂疾病患者提供康复服务）；二级医疗机构康复作业治疗（重点为诊断明确、病情稳定或者需要长期康复的患者提供康复医疗服务）；基层医疗机构康复作业治疗（优先为失跟能或高龄老年人、慢性病患者、重度残疾人等提供居家康复医疗、训练、康复指导）",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt6",
+     "front": "作业治疗的原则",
+     "back": "注重参与；反馈及反思；关注康复结局；沟通与合作；环境干预；确保安全；提供支持",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt7",
+     "front": "加拿大作业表现模式CMOP理论包含了两个关键特性",
+     "back": "以康复对象为中心的理论；作业表现的理论",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt8",
+     "front": "CMOP模式核心内容",
+     "back": "个人：①精神②身体③认知④情感；作业活动：①自理活动②生产性活动③休闲活动；环境：①物理性环境②文化性环境③社会性环境④制度性环境",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt9",
+     "front": "加拿大作业表现评估量表COPM 用于测量具体步骤",
+     "back": "确认作业表现方面的问题；确认问题的重要程度；作业活动表现和满分度评分；再评估",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt10",
+     "front": "人-环境-作业模式PEO",
+     "back": "要素内容：①人②环境③作业活动",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt11",
+     "front": "人在不同的发展阶段有不同的变化",
+     "back": "作业表现（多-少-多）；①对于新生婴儿（作业表现多）；②对于成年人（作业表现少）；③对于老年人（作业表现多）",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt12",
+     "front": "人类作业模式关于人的描述",
+     "back": "意志2、习惯3、履行能力",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt13",
+     "front": "人类注意模式关于环境的描述",
+     "back": "多个维度：1、个体活动时所使用的物体；2、个体活动的空间；3、在特定情况下可用…；4、构成个体背景的社会团体…；人类作业活动的三个层次：①作业参与②作业表现③作业技能",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt14",
+     "front": "河流模式  河流隐喻个体生活的特征",
+     "back": "①生活的多样性②生命的时序性；河流模式的储存部分：①河流（代表个体生活状态与整体日常活动）；②河岸床（代表物质及社会环境/背景）；③岩石（代表障碍与挑战）；④浮木（代表影响因素）",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt15",
+     "front": "作业治疗方案的实施的原则",
+     "back": "选择的内容和方式需要与目标一致；根据康复对象的愿望和兴趣选择活动；建议选择康复对象能完成80%的作业活动；考虑局部效果需注意对全身功能的影响；选择需与康复对象所处的环境条件相结合",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt16",
+     "front": "作业评定的",
+     "back": "1、形式主要有： 访谈、问卷调查、直接观察、量表评定等；2、 基本要求：①全面性②可信性③敏感性④适应性⑤实用性⑥同一性。；作业评定从哪4个方面评定。；作业需求评定；作业表现层次评定；作业技能层次评定；作业情景层次评定",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt17",
+     "front": "作业分析的内容",
+     "back": "从事活动的对象；活动分析；活动实施环境的分析；活动的适宜与改良",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt18",
+     "front": "作业治疗记录撰写临床文件的内容有哪些",
+     "back": "临床文件的内容① 服务对象的基本信息②服务对象的…；临床文件完成方式",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt19",
+     "front": "（SOAP",
+     "back": "S主观资料O：客观资料A：评估与分析P：治疗方案）；循证实践作业治疗的具体步骤；确定临床问题；搜寻与问题相关的证据；分析评价证据；推荐实施高质量研究证据；后期治疗效果评估；娱乐休闲活动的训练方式",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt20",
+     "front": "治疗作用",
+     "back": "1、促进手的握力，捏力，关节活动度，灵活度，协调性和感觉功能恢复。提高手的精细运动能力。；2、增强上肢耐力和手眼协调能力；3、改善耐力，提高平衡力；4、改善注意力，提高创造性",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt21",
+     "front": "职业康复的原则",
+     "back": "①早期康复②平等原则③实用原则④个体化原则⑤循序渐进⑥全程协助；职业康复流程的连续性： ①暂停工作→②获取工作→③维持工作",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt22",
+     "front": "感觉的分类",
+     "back": "特殊感觉：视觉听觉，嗅觉，味觉；一般感觉；①浅感觉：触觉，痛觉，温度觉，压觉；②深感觉：运动觉，位置觉，振动觉；③复合感觉：图形觉，两点辨别觉，体表图形觉，定位觉，重量觉等；感觉训练的方法；感觉代偿（主要针对保护性感觉障碍的治疗对象，常用视力和听觉去代偿）；①持续性低压②集中性高压③过热或过冷④重复的机械应力⑤感染组织压力；脱敏疗法（原理是提高疼痛阈值为基础，采用循序渐进增强训练对象的耐受力。常用振动、拍打等）；感觉再教育常用技术有哪些；①触觉感受②触觉辨别③温度辨别④重量辨别⑤触觉定位⑥日常生活训练等",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt23",
+     "front": "认知功能的分类",
+     "back": "定向力；注意；记忆：①感觉记忆（又称瞬时记忆）；②短时记忆（又称工作记忆）；③长时记忆：程序性记忆、陈述性记忆（又分为情景记忆、语义记忆）；思维；执行功能",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt24",
+     "front": "注意障碍根据临床表现分为",
+     "back": "觉醒状态低下；注意范围缩小；持续注意障碍；选择注意障碍；转移注意障碍；分别注意障碍；记忆障碍；根据病因不同分为：生理性记忆力减退、病理性记忆障碍",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt25",
+     "front": "知觉障碍",
+     "back": "躯体构图障碍：①单侧忽略②疾病失认③手指失认④躯体失认⑤左右分别障碍；视空间关系障碍：①图形背景分辨困难②空间定位障碍③空间关系障碍④地形定向障碍⑤物体恒常性识别障碍⑥深度与距离判断障碍",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt26",
+     "front": "失认症",
+     "back": "①视觉失认（分为：物体，面孔，同时，颜色失认）；②触觉失认；③听觉失认",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt27",
+     "front": "失用症",
+     "back": "①运动性失用（临床表现常见于颜面部，上肢，下肢及躯干等部位，以一侧上肢或舌多见）；②意念性失用（中枢受损，导致动作意念或概念形成的障碍）；③意念运动性失用（不能执行运动的口头指令，也不能模仿他人的动作）；④结构性失用；⑤穿衣失用；意识状态评定：①嗜睡②昏睡③昏迷（又分为浅昏迷，深昏迷）；认知训练训练策略：（认知康复训练分为：功能恢复、功能代偿两大策略）",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt28",
+     "front": "定向力训练",
+     "back": "①现实定向力疗法②团体现实定向力疗法③集体认知刺激疗法④个体认知刺激疗法",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt29",
+     "front": "注意力训练",
+     "back": "分类：①兴趣法②示范法③奖赏法④电话交谈",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt30",
+     "front": "记忆力训练",
+     "back": "分类：①内在记忆辅助工具（不用工具，而是大脑）；②外在记忆辅助工具（重点是应用工具）；执行能力训练",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt31",
+     "front": "分类",
+     "back": "①目标管理训练②辅助意图监控训练③执行及解决问题的能力训练④镜像神经元疗法⑤虚拟现实训练⑥体感游戏训练⑦冥想练习",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt32",
+     "front": "手部功能性活动常见的体位",
+     "back": "休息位（静止状态下半握拳姿势）；功能位（进行活动之前准备的姿势）；保护位（保护或维护手部功能而设计的体位）；.基本功能显示包括：悬垂，托举，触摸，推压等支持和固定作用形式",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt33",
+     "front": "手部常见功能障碍及临床表现",
+     "back": "水肿（手部损伤最常见的临床表现之一）；疼痛与营养障碍（是手外伤最常见的表现）；关节僵硬（手外伤比较常见的表现）；运动运动障碍（肌力、耐力下降，关节活动的受限灵活度，协调性降低）；感觉障碍（表现为感觉减退，异常，感觉过敏等。手部功能障碍是影响手实用功能的重要原因之一）；生活和工作能力障碍；其他",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt34",
+     "front": "促进组织愈合",
+     "back": "①控制肿胀②尽早活动③减轻软组织粘连④预防及纠正关节僵硬与变形；促进功能恢复；积极进行职业治疗；重视社会康复",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt35",
+     "front": "手灵活性评定方法",
+     "back": "①九孔插板事试验②Purdue钉板测试；Jebsen手功能测试（整套测试共有7项计时的测试）；内容：手写文字，模拟翻书页，捡拾细小的物品，模拟进食，摆放物品，挪动空的盛物罐，挪动重的盛物罐，；水肿与疤痕控制",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt36",
+     "front": "控制水肿技术",
+     "back": "①抬高患手（手高于肘，肘高于肩，肩高于心脏，10~20cm）；②冷热疗法；③主动活动；④压力疗法；⑤手法引流",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt37",
+     "front": "疤痕控制技术",
+     "back": "①压力疗法；②硅胶片、硅胶贴（至少佩戴12小时）；③按摩；④功能训练；⑤体位和矫形器的应用",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt38",
+     "front": "低温热塑板的性能",
+     "back": "塑形性；记忆性；牵拉性；抗压性；黏附性；加热及冷却时间；透明性",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt39",
+     "front": "低温热塑矫形器作用",
+     "back": "稳定与支持；固定和保护；预防和矫正畸形；代偿功能；免负荷作用；抑制痉挛；功能训练",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt40",
+     "front": "压力疗法的作用",
+     "back": "预防和治疗增生性疤痕；控制肢体水肿；促进截肢残端塑形；预防深静脉血栓；防止下肢静脉曲张；预防关节挛缩和畸形",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt41",
+     "front": "早期应用",
+     "back": "①10天内愈合的不需要；②10~21天愈合需要预防性加压包扎；③21天以上愈合的，必须进行预防性加压包扎",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt42",
+     "front": "适合的压力/有效的压力",
+     "back": "①理想的压力为24~25mmHg；②单纯压力衣最多只能达到20mmHg左右；③临床上使用10%缩率的压力衣，内加90mm；④一般绷带使用4小时内应重新缠绕或更换；⑤腋下的需要用“8”字带来保证；长期使用；压力疗法的适应症和禁忌症",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt43",
+     "front": "适应症",
+     "back": "①增生性瘢痕；②水肿；③截肢；④预防性治疗（烧伤、长期卧床者、久坐或久站工作者。",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt44",
+     "front": "禁忌症",
+     "back": "①治疗部位有感染性创面；②脉管炎及性发作；③下肢深静脉血栓；无障碍环境设计，通用设计7原则；公平使用原则；灵活使用原则；简易而直观原则；明确的资讯原则；容许错误原则；尽可能省力原则；适当的尺寸及空间可供使用原则；社区康复的结构：健康、教育、谋生、社会、赋能5个方面",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt45",
+     "front": "社区作业治疗的原则",
+     "back": "立足社区；共同参与；经济实用；共享资源；完善系统",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt46",
+     "front": "作业治疗原则",
+     "back": "早期介入；循序渐进；持之以恒；医患合作；系统管理；脊髓损伤的作业治疗；保持良肢位①仰卧位②侧卧位",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt47",
+     "front": "体位变换",
+     "back": "①定时翻身（每2小时换一次体位）；②起立床站立训练（从倾斜30°开始，直至90°且无不适感为止）；维持关节活动度；转移训练；上肢及手功能训练；辅助具的应用；颅脑损伤检查与评估",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt48",
+     "front": "作业治疗方法",
+     "back": "一般康复处理①良肢位的摆放②定时翻身与拍背③维持和改善关节活动度；促醒治疗①听觉刺激②触觉刺激③视觉刺激④运动觉刺激⑤嗅觉和味觉的刺激；周围神经损伤",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt49",
+     "front": "作业治疗的方法",
+     "back": "保持关节功能位与关节活动度训练；肿胀的处理；疼痛管理；矫形器的使用；促进感觉功能的恢复（①感觉再训练②感觉再教育③感觉脱敏）；骨关节炎作业治疗实施；健康教育；适度运动；保护关节；合理休息；环境改造；辅助器具与矫形器的使用；类风湿关节炎（RA）；是一种慢性、对称性、多关节炎为主的全身性自身免疫性疾病。多见于女性，男女比例为1:3，每个年龄段皆可发病，以30~50岁为发病高峰。",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt50",
+     "front": "关节表现",
+     "back": "晨僵（持续超1小时）；肿胀；关节疼痛及压痛；关节畸形（约20%患者会发生“天鹅颈”畸形）；关节功能障碍",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt51",
+     "front": "作业治疗方法",
+     "back": "1、维持关节活动度训练；2、保护关节，预防畸形；骨折（骨的完整性和连续性中断）；根据损伤程度分为：完整性、不完整性；根据骨折端是否与外界相通分为：闭合性、开放性；根据断端的稳定程度分为：稳定性、不稳定性；根据有无邻近神经血管损伤分为：单纯性、复杂性；截肢",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt52",
+     "front": "截肢术前作业治疗",
+     "back": "心理干预；关节活动度训练；肌力和耐力训练；ADL训练",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt53",
+     "front": "截肢术后作业治疗",
+     "back": "心理干预；保持合理的残肢体位；镜像治疗；残肢皮肤护理；弹性绷带包扎技术；后面的与术前治疗相同；肱骨外上髁炎（网球肘）、肱骨内上髁炎（高尔夫球肘）",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt54",
+     "front": "脑性瘫痪",
+     "back": "作业治疗的原则；早发现早治疗；促通与抑制并用；医教结合；将治疗活动游戏化；作业治疗的方案与实施；促进正确姿势的作业治疗；促进手部精细运动功能的作用治疗；提升日常生活活动技巧的作业治疗；感觉统合训练；引导式教育法；辅助器具的使用；“以家庭为中心”的服务模式；虚拟现实技术；家庭宣教与指导；注意缺陷多动障碍；三大核心症状：①注意力缺陷②多动行为③冲动行为",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt55",
+     "front": "方案与实施",
+     "back": "行为矫正疗法（①强化法②惩罚法）；认知行为训练；感觉统合治疗；①感觉调节障碍治疗；触觉调节：可选择“三明治”游戏；前庭觉调节：可选择“球上滚动”游戏；本体觉调节：我选择模拟动作活动或者仰卧位于平衡台上；②感觉分析障碍治疗；触觉辨别：可选择球池内“寻宝”游戏；前庭觉及本体觉辨别：可选择蒙眼类活动；疏泄疗法；多感官训练法；对父母和老师的宣讲；饮食指导",
+     "kind": "解答"
+    },
+    {
+     "id": "zyt56",
+     "front": "帕金森病（PD）",
+     "back": "临床表现及功能障碍；静止性震颤（“搓丸样”动作）；肌强直（“铅管样强直”、“齿轮样强直”）；动作迟缓（“写字过小症”）；姿势异常（“慌张步态”）",
+     "kind": "解答"
+    }
+   ]
+  },
+  {
+   "id": "sjn",
+   "name": "神经病学",
+   "mcq": [],
+   "cards": [
+    {
+     "front": "完全性内囊损坏",
+     "back": "病灶对侧偏瘫，偏身感觉障碍及偏盲（三偏综合征）",
+     "id": "sjna1",
+     "kind": "名解"
+    },
+    {
+     "front": "延髓背外侧综合征（wallenberg syndrome）临床表现",
+     "back": "①眩晕、恶心、呕吐及眼震（前庭神经核损害）;②病灶侧软腭、咽喉肌瘫痪，表现为吞咽困难、构音障碍、同侧软腭低垂及咽反射消失（疑核及舌咽、迷走神经损害）;③病灶侧共济失调;④病灶侧霍纳综合征（交感神经下行纤维损害）;⑤交叉性感觉障碍，即同侧面部痛、温觉缺失（三叉神经脊束核损害），对侧偏身痛、温觉减退或丧失（脊髓丘脑侧束损害）",
+     "id": "sjna2",
+     "kind": "解答"
+    },
+    {
+     "front": "意识障碍",
+     "back": "脑干上行网状激活系统，丘脑的非特异性核团，大脑皮质损害",
+     "id": "sjna3",
+     "kind": "名解"
+    },
+    {
+     "front": "能唤醒",
+     "back": "嗜睡，昏睡",
+     "id": "sjna4",
+     "kind": "名解"
+    },
+    {
+     "front": "不能唤醒",
+     "back": "昏迷",
+     "id": "sjna5",
+     "kind": "名解"
+    },
+    {
+     "front": "昏迷分为三级",
+     "back": "浅昏迷，中昏迷，深昏迷",
+     "id": "sjna6",
+     "kind": "名解"
+    },
+    {
+     "front": "颅内压增高",
+     "back": "病理状态下，颅内压力超过200mmH₂O。80~180mmH₂O 正常，超过200mmH₂O 为颅内压增高，小于70mmH₂O 为低颅内压 。临床表现：头痛、呕吐、视神经乳头水肿（三联症）",
+     "id": "sjna7",
+     "kind": "解答"
+    },
+    {
+     "front": "浅感觉",
+     "back": "1痛觉，2触觉，3温觉",
+     "id": "sjna8",
+     "kind": "名解"
+    },
+    {
+     "front": "深感觉",
+     "back": "1运动觉，2位置觉，3振动觉",
+     "id": "sjna9",
+     "kind": "名解"
+    },
+    {
+     "front": "复合感觉",
+     "back": "1定位觉，2两点辨别觉，3图形觉，4实体觉",
+     "id": "sjna10",
+     "kind": "名解"
+    },
+    {
+     "front": "颈强直",
+     "back": "患者仰卧，检查者托患者颈部并使其头部前屈而表现不同程度的颈强直，被动屈颈受限，但需排除颈椎病",
+     "id": "sjna11",
+     "kind": "名解"
+    },
+    {
+     "front": "kernig征",
+     "back": "患者仰卧，下肢于髋、膝关节处屈曲呈直角，如伸直受限并出现疼痛，大、小腿间夹角<135⁰为阳性",
+     "id": "sjna12",
+     "kind": "名解"
+    },
+    {
+     "front": "brudzinski征",
+     "back": "患者仰卧屈颈时出现双侧髋、膝部屈曲，以及一侧下肢膝关节屈曲位，检查者使该侧下肢向腹部屈曲，对侧下肢亦发生屈曲呈阳性",
+     "id": "sjna13",
+     "kind": "名解"
+    },
+    {
+     "front": "脑膜刺激征症状",
+     "back": "脑膜炎，蛛网膜下腔出血，脑水肿及颅内压增高",
+     "id": "sjna14",
+     "kind": "名解"
+    },
+    {
+     "front": "神经系统疾病的诊断原则：",
+     "back": "神经系统疾病的诊断原则：",
+     "id": "sjna15",
+     "kind": "名解"
+    },
+    {
+     "front": "定位诊断",
+     "back": "根据疾病所表现的神经系统症状、体征，结合神经解剖、生理和病理等方面的知识确定疾病的损害部位。",
+     "id": "sjna16",
+     "kind": "名解"
+    },
+    {
+     "front": "定性诊断",
+     "back": "确定疾病病因的诊断，建立在定位诊断的基础上，将年龄、性别、病史特点、体格检查以及临床辅助检查结合在一起进行综合分析。",
+     "id": "sjna17",
+     "kind": "名解"
+    },
+    {
+     "front": "临床常见的原发性头痛",
+     "back": "无先兆偏头痛",
+     "id": "sjna18",
+     "kind": "名解"
+    },
+    {
+     "front": "偏头痛病因",
+     "back": "1遗传因素2内分泌和代谢因素3饮食、药物和精神因素：劳累、睡眠、情绪",
+     "id": "sjna19",
+     "kind": "名解"
+    },
+    {
+     "front": "短暂性脑出血（TIA）的定义",
+     "back": "脑或视网膜局灶性缺血所致的、未发生急性梗死的短暂性神经功能缺损发作。",
+     "id": "sjna20",
+     "kind": "名解"
+    },
+    {
+     "front": "脑梗死（又称缺血性脑卒中）",
+     "back": "各种脑血管病变所致脑部血液供应障碍，导致局部脑组织缺血、缺氧性坏死，而迅速出现相应神经功能缺损的一类临床综合征。",
+     "id": "sjna21",
+     "kind": "名解"
+    },
+    {
+     "front": "脑卒中最常见的类型",
+     "back": "脑梗死",
+     "id": "sjna22",
+     "kind": "名解"
+    },
+    {
+     "front": "脑卒中分为",
+     "back": "缺血性脑卒中和出血性脑卒中。",
+     "id": "sjna23",
+     "kind": "名解"
+    },
+    {
+     "front": "DW1高信号为脑梗死;CT 高密",
+     "back": "DW1高信号为脑梗死;CT 高密度灶为脑出血。",
+     "id": "sjna24",
+     "kind": "名解"
+    },
+    {
+     "front": "脑梗死按病因分为5型",
+     "back": "大动脉粥样硬化型、心源性栓塞型、小动脉闭塞型、其他明确病因型和不明原因型。",
+     "id": "sjna25",
+     "kind": "名解"
+    },
+    {
+     "front": "脑梗死最常见的病因",
+     "back": "动脉粥样硬化",
+     "id": "sjna26",
+     "kind": "名解"
+    },
+    {
+     "front": "大动脉粥样硬化性脑梗死发病机制",
+     "back": "1、原位血栓形成，2、动脉-动脉栓塞，3、低灌注，4、载体动脉病变堵塞穿支动脉。",
+     "id": "sjna27",
+     "kind": "名解"
+    },
+    {
+     "front": "benedikt综合征",
+     "back": "同侧动眼神经麻痹和对侧不自主运动和震颤。（病变位于中脑被盖腹内侧部，动眼神经、红核、黑质和内侧丘系）",
+     "id": "sjna28",
+     "kind": "名解"
+    },
+    {
+     "front": "脑梗死与脑出血的鉴别要点",
+     "back": "脑梗死与脑出血的鉴别要点",
+     "id": "sjna29",
+     "kind": "名解"
+    },
+    {
+     "front": "心源性脑栓塞辅助检查",
+     "back": "1、常规进行心电图、胸部 X 线片和超声心电图检查。2、颅脑 CT 及 MRI。",
+     "id": "sjna30",
+     "kind": "名解"
+    },
+    {
+     "front": "心源性脑栓塞诊断与鉴别诊断以及治",
+     "back": "心源性脑栓塞诊断与鉴别诊断以及治疗",
+     "id": "sjna31",
+     "kind": "名解"
+    },
+    {
+     "front": "脑出血最常见病因",
+     "back": "高血压性脑细小动脉硬化",
+     "id": "sjna32",
+     "kind": "名解"
+    },
+    {
+     "front": "高血压性脑出血的好发部位",
+     "back": "基底节区。过豆纹动脉。",
+     "id": "sjna33",
+     "kind": "名解"
+    },
+    {
+     "front": "一颅内动脉瘤",
+     "back": "蛛网膜下腔出血最常见病因，其中囊性动脉瘤占绝大多数，也可见梭形动脉瘤、夹层动脉瘤及感染所致的动脉瘤。",
+     "id": "sjna34",
+     "kind": "名解"
+    },
+    {
+     "front": "二脑血管畸形",
+     "back": "动脉瘤畸形最主要",
+     "id": "sjna35",
+     "kind": "名解"
+    },
+    {
+     "front": "三其他病因",
+     "back": "包括脑血管结构异常的其他疾病，如烟雾病、高血压性脑细小动脉硬化和颅内肿瘤，以及脑静脉血栓形成、各种抗栓治疗、血液病或影响出凝血功能的肝脏疾病。",
+     "id": "sjna36",
+     "kind": "解答"
+    },
+    {
+     "front": "蛛网膜下腔出血主要并发症",
+     "back": "一再出血，二脑血管痉挛，三脑积水",
+     "id": "sjna37",
+     "kind": "名解"
+    },
+    {
+     "front": "蛛网膜下腔出血与其他类型卒中的鉴",
+     "back": "蛛网膜下腔出血与其他类型卒中的鉴别要点",
+     "id": "sjna38",
+     "kind": "名解"
+    },
+    {
+     "front": "阿尔茨海默病",
+     "back": "一种以进行性认知功能障碍和行为损害为特征的中枢神经系统退行性病变。（是最常见的痴呆类型）",
+     "id": "sjna39",
+     "kind": "名解"
+    },
+    {
+     "front": "1胆酰酯酶抑制剂",
+     "back": "主要提高脑内胆碱的水平;2兴奋性氨基酸受体拮抗剂：调节谷氨酸活性",
+     "id": "sjna40",
+     "kind": "名解"
+    },
+    {
+     "front": "路易体痴呆",
+     "back": "一种常见的神经系统变性疾病，临床主要表现为波动性认知障碍、视幻觉和帕金森综合征。",
+     "id": "sjna41",
+     "kind": "名解"
+    },
+    {
+     "front": "路易体痴呆核心症状",
+     "back": "波动性认知障碍，视幻觉和帕金森综合征",
+     "id": "sjna42",
+     "kind": "名解"
+    },
+    {
+     "front": "运动神经元病4种临床类型",
+     "back": "肌萎缩侧索硬化、进行性肌萎缩、进行性延髓麻痹和原发性侧索硬化。",
+     "id": "sjna43",
+     "kind": "名解"
+    },
+    {
+     "front": "病毒性脑膜炎辅助检查",
+     "back": "脑脊液压力正常或增高，蛋白水平正常或轻度增高，糖和氯化物含量正常。",
+     "id": "sjna44",
+     "kind": "名解"
+    },
+    {
+     "front": "多发性硬化",
+     "back": "一种免疫介导的中枢神经系统炎性脱髓鞘疾病",
+     "id": "sjna45",
+     "kind": "名解"
+    },
+    {
+     "front": "主要临床特点为病灶的空间多发性（",
+     "back": "主要临床特点为病灶的空间多发性（大脑、脑干、小脑、脊髓、视神经可同时受累）和病程的时间多发性（复发缓解）。",
+     "id": "sjna46",
+     "kind": "名解"
+    },
+    {
+     "front": "视神经脊髓炎谱系疾病（NMOSD）",
+     "back": "免疫介导的主要累及视神经和脊髓的原发性中枢神经系统炎性脱髓鞘疾病。",
+     "id": "sjna47",
+     "kind": "名解"
+    },
+    {
+     "front": "病灶主要位于",
+     "back": "视神经和脊髓",
+     "id": "sjna48",
+     "kind": "名解"
+    },
+    {
+     "front": "视神经炎",
+     "back": "病变节段可>1/2视神经长度",
+     "id": "sjna49",
+     "kind": "名解"
+    },
+    {
+     "front": "急性脊髓炎",
+     "back": "脊髓长节段横贯性炎性损害，连续长度一般≥3个椎体节段",
+     "id": "sjna50",
+     "kind": "名解"
+    },
+    {
+     "front": "帕金森病运动症状",
+     "back": "1、静止性震颤，2、肌强直（铅管样强直和齿轮样强直），3、运动迟缓（面具脸，小字征），4、姿势步态与平衡障碍（前冲步态或慌张步态，冻结现象）。",
+     "id": "sjna51",
+     "kind": "解答"
+    },
+    {
+     "front": "感觉障碍",
+     "back": "疾病早期即可出现嗅觉减退，中、晚期常有肢体麻木、疼痛。",
+     "id": "sjna52",
+     "kind": "名解"
+    },
+    {
+     "front": "睡眠障碍",
+     "back": "疾病早期即可出现，尤其以快速眼动睡眠行为障碍常见，有些患者可伴有不宁腿综合征。",
+     "id": "sjna53",
+     "kind": "名解"
+    },
+    {
+     "front": "自主神经功能障碍",
+     "back": "临床常见，如便秘、多汗、脂溢性皮炎等。吞咽活动减少可导致流涎。疾病后期也可出现性功能减退、排尿障碍或直立性低血压。",
+     "id": "sjna54",
+     "kind": "名解"
+    },
+    {
+     "front": "精神和认知障碍",
+     "back": "多达半数患者伴有抑郁，其次常伴有焦虑。患者在疾病晚期可发生认知障碍乃至痴呆，以及幻觉，其中是幻觉多见。",
+     "id": "sjna55",
+     "kind": "名解"
+    },
+    {
+     "front": "癫痫按病因分类",
+     "back": "结构性、感染性、遗传性、代谢性、免疫性及不明原因。",
+     "id": "sjna56",
+     "kind": "名解"
+    },
+    {
+     "front": "脊髓亚急性联合变性病变",
+     "back": "脊髓后索、侧索及周围神经。",
+     "id": "sjna57",
+     "kind": "名解"
+    },
+    {
+     "front": "脊髓亚急性联合病变临床表现：",
+     "back": "脊髓亚急性联合病变临床表现：",
+     "id": "sjna58",
+     "kind": "名解"
+    },
+    {
+     "front": "后索损害",
+     "back": "早期出现步态不稳、踩棉花感及感觉性共济失调。查体可见双下肢振动觉、位置觉障碍，romberg征阳性。",
+     "id": "sjna59",
+     "kind": "名解"
+    },
+    {
+     "front": "Lhermitte征",
+     "back": "患者屈颈时出现由脊背向下肢足底放射的触电感",
+     "id": "sjna60",
+     "kind": "名解"
+    },
+    {
+     "front": "侧索损害",
+     "back": "早期出现双下肢无力，查体可见肌张力增高、腱反射亢进和病理性阳征。",
+     "id": "sjna61",
+     "kind": "名解"
+    },
+    {
+     "front": "周围神经损害",
+     "back": "手指足趾末端对称性持续刺痛、麻木或烧灼感，查体可见腱反射减弱，少数患者有手套-袜套样感觉减退。",
+     "id": "sjna62",
+     "kind": "名解"
+    },
+    {
+     "front": "其他",
+     "back": "贫血、腹泻和舌炎",
+     "id": "sjna63",
+     "kind": "名解"
+    },
+    {
+     "front": "辅助检查可发现维生素 B12检测",
+     "back": "辅助检查可发现维生素 B12检测吸收障碍。",
+     "id": "sjna64",
+     "kind": "名解"
+    },
+    {
+     "front": "特发性面神经麻痹（贝尔麻痹，面神经炎）",
+     "back": "常见的脑神经单神经病变，因茎乳孔内面神经非特异性炎症而导致周围性面瘫，为面瘫最常见的原因。",
+     "id": "sjna65",
+     "kind": "名解"
+    },
+    {
+     "front": "特发性面神经麻痹临床表现：",
+     "back": "特发性面神经麻痹临床表现：",
+     "id": "sjna66",
+     "kind": "名解"
+    },
+    {
+     "front": "主要表现为单侧周围性面瘫，如受累",
+     "back": "主要表现为单侧周围性面瘫，如受累侧闭目、皱眉、鼓腮、示齿和闭唇无力，以及口角向对侧歪斜;可伴有同侧耳后疼痛或乳突压痛。",
+     "id": "sjna67",
+     "kind": "名解"
+    },
+    {
+     "front": "体格检查时，可见患者闭眼时眼球向",
+     "back": "体格检查时，可见患者闭眼时眼球向外上方转动，露出白色巩膜，称为贝尔征（Bell sign）;鼻唇沟变浅，口角下垂，露齿时口角歪向健侧;由于口轮匝肌瘫痪，鼓气、吹口哨漏气。",
+     "id": "sjna68",
+     "kind": "解答"
+    },
+    {
+     "front": "不同部位面神经损害出现不同临床症状。一膝状神经节前损伤",
+     "back": "同侧舌前2/3味觉障碍;镫骨肌分支受累，出现听觉过敏，过度回响。二膝状神经节病变：除表面为面神经麻痹、舌前2/3味觉障碍和听觉过敏外，还有耳郭、外耳道感觉减退和外耳道、鼓膜疱疹，称为亨特综合征（Hunt syndrome）。三径乳孔附近病变：出现上述典型的周围性面瘫体征和耳后疼痛。",
+     "id": "sjna69",
+     "kind": "解答"
+    },
+    {
+     "front": "1糖皮质激素",
+     "back": "急性期应尽早使用",
+     "id": "sjna70",
+     "kind": "名解"
+    },
+    {
+     "front": "2B 族维生素",
+     "back": "促进神经髓鞘恢复",
+     "id": "sjna71",
+     "kind": "名解"
+    },
+    {
+     "front": "吉兰-巴雷综合征",
+     "back": "一种自身免疫介导的多发性脊神经根神经病，也常累及脑神经。",
+     "id": "sjna72",
+     "kind": "名解"
+    },
+    {
+     "front": "诊断标准为脑脊液出现蛋白-细胞分",
+     "back": "诊断标准为脑脊液出现蛋白-细胞分离现象",
+     "id": "sjna73",
+     "kind": "名解"
+    },
+    {
+     "front": "MFS",
+     "back": "以眼外肌麻痹、共济失调和腱反射消失为主要临床特点。",
+     "id": "sjna74",
+     "kind": "名解"
+    },
+    {
+     "front": "静脉注射大剂量免疫球蛋白",
+     "back": "静脉注射大剂量免疫球蛋白",
+     "id": "sjna75",
+     "kind": "名解"
+    },
+    {
+     "front": "糖皮质激素",
+     "back": "不推荐糖皮质激素用于 GPS 治疗",
+     "id": "sjna76",
+     "kind": "名解"
+    },
+    {
+     "front": "重症肌无力危象处理",
+     "back": "一旦发生呼吸肌瘫痪，应立即进行气管插管或切开，必要时使用呼吸机辅助通气，并对不同类型的危象采用不同处理办法，如肌无力危象者应加大胆碱酯酶抑制剂用量;胆碱能危象者应暂停胆碱酯酶抑制剂的应用，观察一段时间后再恢复应用胆碱酯酶抑制剂，同时进行对症治疗。危象是重症肌无力最危急的状态，病死率为15.4%~50%。不管何种危象，除了上述特殊处理外，仍需进行以下基本处理：1、保持呼吸道通畅，加强排痰，防止发生窒息。2、积极控制感染，选用有效、足量和对神经肌肉接头无阻滞作用的抗生素以控制肺部感染，3、积极的 PE 或 IVIg治疗可加快恢复。",
+     "id": "sjna77",
+     "kind": "解答"
+    },
+    {
+     "front": "胆碱酯酶抑制剂",
+     "back": "溴吡斯的明是最常用的药物。",
+     "id": "sjna78",
+     "kind": "名解"
+    },
+    {
+     "front": "递增法",
+     "back": "有显著的临床改善，安全起效慢",
+     "id": "sjna79",
+     "kind": "名解"
+    },
+    {
+     "front": "递减法",
+     "back": "起始剂量高，达到目标治疗量后，酌情逐渐减量，起效慢",
+     "id": "sjna80",
+     "kind": "名解"
+    },
+    {
+     "front": "免疫抑制剂",
+     "back": "对糖皮质激素治疗有禁忌",
+     "id": "sjna81",
+     "kind": "名解"
+    },
+    {
+     "front": "运动性失语",
+     "back": "优势半球额下回后部区受损，口语表达困难，言语不流利，听理解相对较好，可伴复述书写障碍。",
+     "id": "sjna82",
+     "kind": "名解"
+    },
+    {
+     "id": "sjnb1",
+     "front": "运动障碍疾病：帕金森病｜四大运动主征",
+     "back": "静止性震颤、动作迟缓、肌强直、姿势步态异常（慌张步态、冻结步态）。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb2",
+     "front": "运动障碍疾病：帕金森病｜非运动症状",
+     "back": "感觉障碍、植物神经功能紊乱（便秘、体位性低血压）、睡眠障碍、精神认知异常，晚期可出现帕金森痴呆。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb3",
+     "front": "运动障碍疾病：帕金森病｜递质机制",
+     "back": "帕金森病→多巴胺减少；阿尔茨海默病→乙酰胆碱下降，影响学习记忆。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb4",
+     "front": "痴呆鉴别｜阿尔茨海默病（老年痴呆）",
+     "back": "老年最常见痴呆，病程进行性持续加重。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb5",
+     "front": "痴呆鉴别｜血管性痴呆",
+     "back": "发病率第二，由反复脑血管损伤造成。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb6",
+     "front": "痴呆鉴别｜路易体痴呆三联征",
+     "back": "波动性认知障碍（时轻时重）、视幻觉、帕金森综合征样表现。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb7",
+     "front": "癫痫｜原发性",
+     "back": "找不到明确病因；继发性：有明确病因。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb8",
+     "front": "癫痫｜检查原则",
+     "back": "25岁以后新发癫痫基本为继发性，必须做头颅MRI；青少年良性原发性癫痫无异常体征可暂不做。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb9",
+     "front": "偏头痛｜无先兆偏头痛",
+     "back": "疲劳、紧张为诱因，直接出现偏侧搏动性头痛，伴畏光畏声、恶心呕吐。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb10",
+     "front": "偏头痛｜有先兆偏头痛",
+     "back": "头痛前5‑60分钟出现散光、暗点等视觉先兆，之后发生头痛。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb11",
+     "front": "周围神经疾病｜",
+     "back": "特发性面神经麻痹（贝尔麻痹）",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb12",
+     "front": "周围神经疾病｜",
+     "back": "吉兰‑巴雷综合征（急性炎症性脱髓鞘性多发性神经病）",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb13",
+     "front": "周围神经疾病｜周期性麻痹",
+     "back": "钾离子通道异常，周期性迟缓性骨骼肌瘫痪；分低钾、正常钾、高钾三型。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb14",
+     "front": "周围神经疾病｜亚急性脊髓联合变性",
+     "back": "胃病+贫血+四肢麻痛+踩棉花感；优先查血清维生素B12。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb15",
+     "front": "中枢脱髓鞘疾病｜多发性硬化",
+     "back": "中枢脱髓鞘，时间多发（复发‑缓解）、空间多发（病灶新旧不一），致残率高，MRI可区分新旧病灶（新病灶高信号发白）。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb16",
+     "front": "中枢脱髓鞘疾病｜视神经脊髓炎",
+     "back": "脊髓受累节段≥3个节段。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb17",
+     "front": "中枢脱髓鞘疾病｜",
+     "back": "大动脉粥样硬化性脑梗4大发病机制",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb18",
+     "front": "中枢脱髓鞘疾病｜",
+     "back": "特征性瘫痪",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb19",
+     "front": "重症肌无力（变态免疫病）｜住院（可监护抢救）",
+     "back": "下楼法：大剂量激素起始，病情好转后逐步减量；追求快速起效，可应对激素早期一过性肌无力加重。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb20",
+     "front": "重症肌无力（变态免疫病）｜门诊（无法及时抢救）",
+     "back": "上楼法：从小剂量激素开始，逐步加量，规避加重风险。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb21",
+     "front": "重症肌无力（变态免疫病）｜危象",
+     "back": "累及呼吸肌，发生周围性呼吸衰竭。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb22",
+     "front": "其他重要考点｜病毒性脑炎腰穿",
+     "back": "脑脊液可完全正常，或仅有轻微异常，无特异性。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb23",
+     "front": "其他重要考点｜浅感觉",
+     "back": "痛觉、温度觉、粗触觉；两点辨别觉属于复合觉。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb24",
+     "front": "其他重要考点｜意识障碍分级",
+     "back": "嗜睡、昏睡、昏迷；昏迷分为浅、中、深昏迷。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb25",
+     "front": "其他重要考点｜运动神经元病四型",
+     "back": "肌萎缩侧索硬化、进行性脊肌萎缩症、进行性延髓麻痹、原发性侧索硬化。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb26",
+     "front": "其他重要考点｜延髓背外侧综合征",
+     "back": "吞咽障碍、饮水呛咳、眩晕、共济失调，可合并偏瘫、感觉障碍。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb27",
+     "front": "其他重要考点｜短暂性全面遗忘",
+     "back": "TIA特殊亚型；海马、颞叶内侧短暂缺血，一过性记忆丧失。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb28",
+     "front": "通用规律｜变态免疫类疾病共性",
+     "back": "基础治疗为激素；多存在复发‑缓解病程。",
+     "kind": "解答"
+    },
+    {
+     "id": "sjnb29",
+     "front": "通用规律｜",
+     "back": "CT看密度（高密白，低密黑）；MRI看信号（高信号白，低信号黑）。",
+     "kind": "解答"
+    }
+   ]
   }
  ]
 };
@@ -2865,293 +4135,315 @@ window.BANK = {
 </script>
 <script>
 (function(){
-  const BANK = window.BANK || {chapters:[],questions:[]};
-  const TYPE = {single:"单选", tf:"判断", card:"背诵"};
-  const L = "ABCDEFG";
+  const BANK = window.BANK, SUBS = {};
+  BANK.subjects.forEach(s => SUBS[s.id] = s);
+  const COLORS = ["#e5484d","#f59e0b","#10b981","#3b82f6","#8b5cf6","#ec4899","#0891b2","#7c3aed"];
   const $ = s => document.querySelector(s);
-  const stage = $("#stage");
+  const esc = s => String(s==null?"":s).replace(/[&<>"]/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+  const L = "ABCDEFG";
+  const load = (k,d) => { try { return JSON.parse(localStorage.getItem(k))||d; } catch(e){ return d; } };
+  const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+  let ST = load("kf2_state", {});          // 记录
+  let NAV = load("kf3_nav", {});           // 导航
+  let SET = load("kf3_set", {auto:false, dark:false});
+  if (SET.dark) document.body.classList.add("dark");
+  const st = (sid,id) => ((ST[sid]=ST[sid]||{})[id]=ST[sid][id]||{});
+  const setSt = (sid,id,v) => { ST[sid]=ST[sid]||{}; ST[sid][id]=Object.assign({},ST[sid][id]||{},v); save("kf2_state",ST); };
+  const saveSet = () => save("kf3_set", SET);
 
-  /* ---------- 状态 ---------- */
-  const KEY = "yx_bank_v3";
-  const S = { mode:"order", chapter:"all", idx:0, answers:{}, done:{}, fav:{}, wrong:{}, typed:{} };
-  try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
-  const save = () => localStorage.setItem(KEY, JSON.stringify({
-    answers:S.answers, done:S.done, fav:S.fav, wrong:S.wrong, typed:S.typed }));
+  function allItems(sj){ const a=[]; (sj.mcq||[]).forEach(q=>a.push(Object.assign({_t:"mcq",_k:q.type},q))); (sj.cards||[]).forEach(c=>a.push(Object.assign({_t:"card"},c))); return a; }
+  function sectionOf(it){ if (it._t==="mcq") return {single:"单选题",multi:"多选题",tf:"判断题"}[it._k]||"选择题"; return it.kind==="解答"?"解答题":"名词解释"; }
+  function stat(sj, list){
+    list = list || allItems(sj);
+    let done=0,right=0;
+    list.forEach(it=>{ const a=st(sj.id,it.id); if(a.done!==undefined){done++; if(a.done) right++;} });
+    return {total:list.length, done, right, wrong:list.filter(it=>st(sj.id,it.id).w).length, fav:list.filter(it=>st(sj.id,it.id).fav).length, rate:done?Math.round(right/done*100):0};
+  }
 
-  const chapterName = id => (BANK.chapters.find(c => c.id === id) || {}).name || "未分类";
-  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
-  const shuffle = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  window.addEventListener("hashchange", render);
+  const go = h => location.hash = h;
+  function render(){
+    const raw = (location.hash||"#/").replace("#/","");
+    const p = raw.split("/").map(x => { try { return decodeURIComponent(x); } catch(e){ return x; } });
+    if (!p[0]) return home();
+    const sj = SUBS[p[0]]; if (!sj) return home();
+    if (!p[1]) return subject(sj);
+    if (p[1] === "exam") return exam(sj);
+    if (p[1] === "recite") return recite(sj);
+    return practice(sj, p[1]);
+  }
 
-  function pool(){
-    let qs = BANK.questions.slice();
-    if (S.chapter !== "all") qs = qs.filter(q => q.chapter === S.chapter);
-    if (S.mode === "wrong") qs = qs.filter(q => S.wrong[q.id]);
-    if (S.mode === "fav") qs = qs.filter(q => S.fav[q.id]);
-    if (S.mode === "random") qs = shuffle(qs);
-    return qs;
+  /* ---------- 首页 ---------- */
+  function home(){
+    const lastSub = NAV.last ? SUBS[NAV.last.subj] : null;
+    const cards = BANK.subjects.map(sj => {
+      const s = stat(sj), mcqN=(sj.mcq||[]).length, cardN=(sj.cards||[]).length;
+      return '<div class="subcard" data-id="'+sj.id+'"><div style="display:flex;align-items:center;gap:8px"><h3>'+esc(sj.name)+'</h3><span class="spacer"></span>'+
+        '<span class="pill">'+(mcqN?mcqN+' 题选择':'')+(mcqN&&cardN?' · ':'')+(cardN?cardN+' 名解/解答':'')+'</span></div>'+
+        '<div class="bar"><i style="width:'+(s.total?Math.round(s.done/s.total*100):0)+'%"></i></div>'+
+        '<div class="srow"><span>已做 '+s.done+'/'+s.total+'</span><span>正确率 '+s.rate+'%</span><span>错题 '+s.wrong+'</span></div></div>';
+    }).join("");
+    const resume = lastSub ? '<div class="resume" id="resume"><div><div style="font-weight:800">继续上次：'+esc(lastSub.name)+' · '+esc(NAV.last.name)+'</div><div class="muted" style="font-size:12px">回到上次练到的地方</div></div><span class="spacer"></span><span class="arr">›</span></div>' : "";
+    $("#app").innerHTML = '<header><div class="hw"><div style="font-weight:800"><span style="color:var(--pri)">康</span>复刷题</div><span class="spacer"></span>'+
+      '<button class="iconbtn" id="theme">'+(SET.dark?"☀️ 日间":"🌙 夜间")+'</button></div></header>'+
+      '<main><div class="hero"><h1>康复三科 · 刷题与背诵</h1><p>按项目分类 · 做错自动进错题本 · 口诀同色对照</p></div>'+resume+
+      '<div class="subs" style="margin-top:14px">'+cards+'</div></main>';
+    document.querySelectorAll(".subcard").forEach(el => el.onclick = () => go("#/"+el.dataset.id));
+    const r = $("#resume"); if (r) r.onclick = () => go("#/"+NAV.last.subj+"/"+encodeURIComponent(NAV.last.name));
+    $("#theme").onclick = () => { SET.dark = !SET.dark; saveSet(); document.body.classList.toggle("dark", SET.dark); home(); };
+  }
+
+  /* ---------- 科目页：项目列表 ---------- */
+  function subject(sj){
+    const all = allItems(sj), groups = {};
+    all.forEach(it => { const s = sectionOf(it); (groups[s]=groups[s]||[]).push(it); });
+    const icons = { "单选题":["选","#5b7cfa"], "多选题":["多","#7c5cf0"], "判断题":["判","#f59e0b"], "名词解释":["名","#18a058"], "解答题":["解","#e06c9f"] };
+    let rows = "";
+    ["单选题","多选题","判断题","名词解释","解答题"].forEach(name => {
+      const list = groups[name]; if (!list || !list.length) return;
+      const s = stat(sj, list);
+      rows += '<div class="sec" data-go="'+name+'"><div class="ico" style="background:'+icons[name][1]+'">'+icons[name][0]+'</div><div><div class="tt">'+name+' <span class="muted" style="font-weight:400">'+list.length+' 题</span></div><div class="ss">已做 '+s.done+' · 正确率 '+s.rate+'% · 错题 '+s.wrong+'</div></div><span class="spacer"></span><span class="arr">›</span></div>';
+    });
+    const s = stat(sj);
+    rows += '<div class="sec" data-go="错题本"><div class="ico" style="background:#e5484d">错</div><div><div class="tt">错题本 <span class="muted" style="font-weight:400">'+s.wrong+' 题</span></div><div class="ss">答错的题自动收纳</div></div><span class="spacer"></span><span class="arr">›</span></div>';
+    rows += '<div class="sec" data-go="收藏"><div class="ico" style="background:#b7791f">★</div><div><div class="tt">收藏 <span class="muted" style="font-weight:400">'+s.fav+' 题</span></div><div class="ss">手动收藏的题</div></div><span class="spacer"></span><span class="arr">›</span></div>';
+    const hasMcq = (sj.mcq||[]).length > 0;
+    rows += '<div class="sec" data-go="'+(hasMcq?"exam":"recite")+'"><div class="ico" style="background:#111827">考</div><div><div class="tt">科目模考</div><div class="ss">'+(hasMcq?"限时选择题模考":"随机抽 20 张名解/解答，自评打分")+'</div></div><span class="spacer"></span><span class="arr">›</span></div>';
+    $("#app").innerHTML = '<header><div class="hw"><button class="back" id="back">←</button><div class="hname">'+esc(sj.name)+'<small>共 '+all.length+' 题</small></div><span class="spacer"></span><button class="iconbtn" id="reset">清空进度</button></div></header><main><div class="secs">'+rows+'</div></main>';
+    $("#back").onclick = () => go("#/");
+    $("#reset").onclick = () => { if (confirm("清空该科目所有做题记录、错题和收藏？")) { ST[sj.id]={}; save("kf2_state",ST); subject(sj); } };
+    document.querySelectorAll(".sec").forEach(el => el.onclick = () => {
+      const g = el.dataset.go;
+      if (g === "exam") return go("#/"+sj.id+"/exam");
+      if (g === "recite") return go("#/"+sj.id+"/recite");
+      go("#/"+sj.id+"/"+encodeURIComponent(g));
+    });
   }
 
   /* ---------- 练习 ---------- */
-  function renderChapters(){
-    const total = BANK.questions.length;
-    let h = '<div class="ch'+(S.chapter==="all"?" active":"")+'" data-ch="all"><span>全部</span><span class="n">'+total+'</span></div>';
-    BANK.chapters.forEach(c => {
-      const n = BANK.questions.filter(q => q.chapter === c.id).length;
-      if (!n) return;
-      h += '<div class="ch'+(S.chapter===c.id?" active":"")+'" data-ch="'+c.id+'"><span>'+c.name+'</span><span class="n">'+n+'</span></div>';
-    });
-    $("#chapters").innerHTML = h;
-    $("#chapters").querySelectorAll(".ch").forEach(el => {
-      el.onclick = () => { S.chapter = el.dataset.ch; S.idx = 0; renderChapters(); renderPractice(); };
-    });
+  function practice(sj, name){
+    NAV.last = {subj:sj.id, name}; save("kf3_nav", NAV);
+    const all = allItems(sj);
+    let list;
+    if (name === "错题本") list = all.filter(it => st(sj.id,it.id).w);
+    else if (name === "收藏") list = all.filter(it => st(sj.id,it.id).fav);
+    else list = all.filter(it => sectionOf(it) === name);
+    const key = "n_"+sj.id+"_"+name;
+    const nav = (NAV[key] = NAV[key] || {idx:0});
+    const head = '<header><div class="hw"><button class="back" id="back">←</button><div class="hname">'+esc(sj.name)+'<small>'+esc(name)+' · '+list.length+' 题</small></div><span class="spacer"></span>'+
+      '<label class="switch" title="答对后自动下一题"><input type="checkbox" id="autoNext"'+(SET.auto?" checked":"")+'>自动下一题</label></div></header>';
+    if (!list.length) { $("#app").innerHTML = head + '<main><div class="card empty"><div style="font-size:30px">🎉</div>这里暂时没有题目<br><span style="font-size:12px">'+(name==="错题本"?"去练其他项目，错了会自动进来":name==="收藏"?"点题目右下角 ☆ 收藏":"")+'</span><div style="margin-top:14px"><button class="btn" id="toSub">返回科目</button></div></div></main>'; $("#back").onclick=()=>subject(sj); $("#toSub").onclick=()=>subject(sj); return; }
+    if (nav.idx >= list.length) nav.idx = 0;
+    if (nav.idx < 0) nav.idx = 0;
+    const it = list[nav.idx];
+    const body = it._t === "mcq" ? mcqHtml(sj,it,list,nav,name) : cardHtml(sj,it,list,nav,name);
+    $("#app").innerHTML = head + '<main>' + body + '</main>';
+    $("#back").onclick = () => subject(sj);
+    $("#autoNext").onchange = e => { SET.auto = e.target.checked; saveSet(); };
+    if (it._t === "mcq") bindMcq(sj,it,list,nav,name); else bindCard(sj,it,list,nav,name);
+    swipe(sj, list, nav, name);
   }
-  function renderStats(){
-    const doneIds = Object.keys(S.done).filter(k => S.done[k] !== undefined);
-    const right = doneIds.filter(k => S.done[k] === true).length;
-    $("#sDone").textContent = doneIds.length;
-    $("#sRight").textContent = doneIds.length ? Math.round(right/doneIds.length*100)+"%" : "0%";
-    $("#sWrong").textContent = Object.keys(S.wrong).length;
+  function swipe(sj,list,nav,name){
+    let sx = 0, sy = 0;
+    const card = document.querySelector(".card"); if (!card) return;
+    card.addEventListener("touchstart", e => { if (e.target.closest("textarea")) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+    card.addEventListener("touchend", e => {
+      if (e.target.closest("textarea")) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy)*1.6) {
+        if (dx < 0) { nav.idx = (nav.idx+1)%list.length; }
+        else { nav.idx = (nav.idx-1+list.length)%list.length; }
+        save("kf3_nav", NAV); practice(sj, name);
+      }
+    }, {passive:true});
   }
-
-  function renderPractice(){
-    const qs = pool(); renderStats();
-    if (!qs.length) { stage.innerHTML = '<div class="blank">这个范围还没有题目</div>'; return; }
-    if (S.idx >= qs.length) S.idx = 0;
-    if (S.idx < 0) S.idx = qs.length - 1;
-    const q = qs[S.idx];
-    stage.innerHTML = q.type === "card" ? cardHtml(q, qs) : singleHtml(q, qs);
-    if (q.type === "card") bindCard(q); else bindSingle(q);
-  }
-
-  function headHtml(q, qs){
-    const tag = q.type === "card" ? '<span class="tag tf">背诵</span>'
-      : (q.ext ? '<span class="tag ext">扩展</span>' : '<span class="tag">单选</span>');
-    return '<div class="qhead">'+tag+'<span style="font-size:12px;color:var(--sub)">'+chapterName(q.chapter)+
-      '</span><span class="qidx">'+(S.idx+1)+' / '+qs.length+'</span></div>';
-  }
-
-  function singleHtml(q, qs){
-    const sel = (S.answers[q.id] || []).slice();
-    const answered = Object.prototype.hasOwnProperty.call(S.done, q.id);
-    let h = headHtml(q, qs) + '<div class="qbody"><p class="stem">'+esc(q.stem)+'</p>';
-    q.options.forEach((o, i) => {
-      let cls = "opt";
-      if (answered) {
-        if (q.answer.includes(i)) cls += " right";
-        else if (sel.includes(i)) cls += " wrong";
-      } else if (sel.includes(i)) cls += " sel";
+  function mcqHtml(sj,q,list,nav,name){
+    const a = st(sj.id,q.id), answered = a.done !== undefined, sel = a.ans||[];
+    const pct = Math.round((nav.idx+1)/list.length*100);
+    const tag = q.type==="single"?'<span class="pill">单选</span>':q.type==="multi"?'<span class="pill violet">多选</span>':'<span class="pill gold">判断</span>';
+    let h = '<div class="card"><div class="qhead">'+tag+(a.w?'<span class="pill red">错题</span>':'')+'<span class="qnum">'+(nav.idx+1)+' / '+list.length+'</span></div>';
+    h += '<div class="bar" style="margin:0;border-radius:0"><i style="width:'+pct+'%"></i></div>';
+    h += '<div class="qbody"><p class="stem">'+esc(q.stem)+'</p>';
+    q.options.forEach((o,i) => {
+      let cls="opt";
+      if (answered) { if (q.answer.includes(i)) cls+=" right"; else if (sel.includes(i)) cls+=" wrong"; else cls+=" dim"; }
+      else if (sel.includes(i)) cls+=" sel";
       h += '<div class="'+cls+'" data-i="'+i+'"><span class="k">'+L[i]+'</span><span>'+esc(o)+'</span></div>';
     });
-    h += '</div>';
-    h += '<div class="exp'+(answered?" show":"")+'">'+explainHtml(q, answered)+'</div>';
-    h += '<div class="foot"><button class="btn ghost" id="prev">上一题</button>'+
-         '<button class="btn ghost" id="fav">'+(S.fav[q.id]?"★ 已收藏":"☆ 收藏")+'</button>'+
-         '<span class="kbd">A–E 选择 · Enter 下一题</span>'+
-         '<button class="btn" id="next">'+(answered?"下一题":"提交")+'</button></div>';
+    h += '</div><div class="exp'+(answered?' on':'')+'">'+(answered?ansHtml(q,sel):"")+'</div>';
+    h += '<div class="foot"><button class="btn g sm" id="fav">'+(a.fav?'★ 已收藏':'☆ 收藏')+'</button><span class="spacer"></span>'+(answered?'<button class="btn" id="next">下一题</button>':'<button class="btn" id="submit">提交</button>')+'</div></div>';
     return h;
   }
-
-  function explainHtml(q, answered){
-    if (!answered) return "";
-    const sel = S.answers[q.id] || [];
-    const right = JSON.stringify([...q.answer].sort()) === JSON.stringify([...sel].sort());
-    const ans = q.answer.map(i => L[i]).join("、");
-    return '<div class="res '+(right?"ok":"bad")+'">'+(right?"✓ 回答正确":"✗ 回答错误")+
-      '　正确答案：'+ans+'</div><div>'+(q.explain ? esc(q.explain) : "（原题库未提供解析）")+'</div>';
+  function ansHtml(q,sel){
+    const ok = [...q.answer].sort().join(",")===[...sel].sort().join(",");
+    return '<div class="al '+(ok?'ok':'bad')+'">'+(ok?'✓ 正确':'✗ 错误')+'　正确答案：'+q.answer.map(i=>L[i]).join("、")+'</div><div style="margin-top:4px">'+esc(q.answer.map(i=>q.options[i]).join("；"))+'</div>';
   }
-
-  function bindSingle(q){
-    stage.querySelectorAll(".opt").forEach(el => {
-      el.onclick = () => {
-        if (Object.prototype.hasOwnProperty.call(S.done, q.id)) return;
-        S.answers[q.id] = [+el.dataset.i];
-        submitPractice(q);
-      };
+  function bindMcq(sj,q,list,nav,name){
+    const a = st(sj.id,q.id), answered = a.done!==undefined;
+    document.querySelectorAll(".opt").forEach(el => el.onclick = () => {
+      if (answered) return;
+      const i = +el.dataset.i; let sel=(a.ans||[]).slice();
+      if (q.type==="multi") { const k=sel.indexOf(i); k>=0?sel.splice(k,1):sel.push(i); }
+      else sel=[i];
+      setSt(sj.id,q.id,{ans:sel});
+      if (q.type !== "multi") {
+        const ok = [...q.answer].sort().join(",")===[...sel].sort().join(",");
+        setSt(sj.id,q.id,{done:ok,w:!ok});
+        practice(sj,name);
+        if (ok && SET.auto) setTimeout(()=>{ nav.idx=(nav.idx+1)%list.length; save("kf3_nav",NAV); practice(sj,name); }, 650);
+        return;
+      }
+      practice(sj,name);
     });
-    $("#prev").onclick = () => { S.idx--; renderPractice(); };
-    $("#next").onclick = () => {
-      if (Object.prototype.hasOwnProperty.call(S.done, q.id)) { S.idx++; renderPractice(); }
-      else if ((S.answers[q.id]||[]).length) submitPractice(q);
-    };
-    $("#fav").onclick = () => { S.fav[q.id] = !S.fav[q.id]; save(); renderPractice(); };
-  }
-  function submitPractice(q){
-    const sel = S.answers[q.id] || [];
-    if (!sel.length) return;
-    const right = JSON.stringify([...q.answer].sort()) === JSON.stringify([...sel].sort());
-    S.done[q.id] = right;
-    if (right) delete S.wrong[q.id]; else S.wrong[q.id] = true;
-    save(); renderPractice();
+    $("#fav").onclick = () => { setSt(sj.id,q.id,{fav:!a.fav}); practice(sj,name); };
+    const sub=$("#submit"); if(sub) sub.onclick=()=>{ const sel=st(sj.id,q.id).ans||[]; if(!sel.length)return; const ok=[...q.answer].sort().join(",")===[...sel].sort().join(","); setSt(sj.id,q.id,{done:ok,w:!ok}); practice(sj,name); };
+    const nx=$("#next"); if(nx) nx.onclick=()=>{ nav.idx=(nav.idx+1)%list.length; save("kf3_nav",NAV); practice(sj,name); };
+    const p=$("#prev"); if(p) p.onclick=()=>{ nav.idx=(nav.idx-1+list.length)%list.length; save("kf3_nav",NAV); practice(sj,name); };
   }
 
-  function cardHtml(q, qs){
-    const shown = !!S.shown && !!S.shown[q.id];
-    const marked = Object.prototype.hasOwnProperty.call(S.done, q.id) && S.done[q.id] !== undefined;
-    const typed = S.typed[q.id] || "";
-    let h = headHtml(q, qs) + '<div class="qbody"><p class="stem">'+esc(q.stem)+'</p>'+
-      '<div style="font-size:12.5px;color:var(--sub);margin-bottom:8px">先自己写/默背，再对照参考答案（可打字，内容自动保存）</div>'+
-      '<textarea id="ta" placeholder="在这里输入你的答案…">'+esc(typed)+'</textarea></div>';
-    h += '<div class="exp'+(shown?" show":"")+'" id="cardExp">'+
-         '<div class="res ok">参考答案</div><div>'+(q.answer||[]).map(a=>esc(a)).join("<br>")+'</div>'+
-         (q.explain ? '<div style="margin-top:8px;color:var(--sub)">💡 '+esc(q.explain)+'</div>' : '')+'</div>';
-    h += '<div class="foot"><button class="btn ghost" id="prev">上一题</button>'+
-         '<button class="btn ghost" id="fav">'+(S.fav[q.id]?"★ 已收藏":"☆ 收藏")+'</button>'+
-         (shown ? '<button class="btn ghost" id="no">没记住</button><button class="btn" id="yes">记住了</button>'
-                : '<button class="btn" id="show">查看参考答案</button>')+'</div>';
+  /* ---------- 背题 ---------- */
+  function tipOf(back){
+    let units = back.split(/[①②③④⑤⑥⑦⑧⑨⑩]/).filter(x=>x.trim()).map(x=>x.trim());
+    if (units.length<2) units = back.split(/[；;。]/).filter(x=>x.trim().length>=3).map(x=>x.trim());
+    if (units.length<2) units = back.split(/[、，,]/).filter(x=>x.trim().length>=2).map(x=>x.trim());
+    const out = units.slice(0,8).map((u,idx)=>{
+      const clean = u.replace(/^[\d\.、：:（）()\s]+/,"").replace(/^[是指以在对将把向从于由为和及与的了在有]+/,"");
+      return {text:u, key:clean.slice(0,2), color:COLORS[idx%COLORS.length]};
+    });
+    const nums = (back.match(/\d+(?:\.\d+)?\s*(?:mmH2O|mmHg|%|岁|天|周|个月|年|次|级|期|个|条|种|对)/g)||[]).slice(0,6);
+    return {units:out, nums};
+  }
+  function hi(text,key,color){
+    if(!key) return esc(text);
+    const i=text.indexOf(key); if(i<0) return esc(text);
+    return esc(text.slice(0,i))+'<span class="hl" style="color:'+color+'">'+esc(key)+'</span>'+esc(text.slice(i+key.length));
+  }
+  function cloze(s){ let o="",n=0; for(const ch of String(s)){ if(/[\u4e00-\u9fa5]/.test(ch)){n++;o+=(n%4===0?"＿":ch);} else o+=ch; } return o; }
+  function cardHtml(sj,c,list,nav,name){
+    const a=st(sj.id,c.id), rev=!!a.rev, tip=tipOf(c.back), mask=(a.mask||[]).slice();
+    const pct=Math.round((nav.idx+1)/list.length*100);
+    let h='<div class="card"><div class="qhead"><span class="pill '+(c.kind==="解答"?"violet":"mint")+'">'+(c.kind||"名解")+'</span>'+(a.w?'<span class="pill red">错题</span>':'')+'<span class="qnum">'+(nav.idx+1)+' / '+list.length+'</span></div>';
+    h+='<div class="bar" style="margin:0;border-radius:0"><i style="width:'+pct+'%"></i></div>';
+    h+='<div class="qbody"><p class="term">'+esc(c.front||"（考点）")+'</p>';
+    h+='<textarea id="ta" placeholder="先默写/回想，再点显示答案">'+esc(a.typed||"")+'</textarea>';
+    h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm" id="reveal">'+(rev?'收起答案':'显示答案')+'</button><button class="btn g sm" id="speak">🔊 朗读</button><span class="spacer"></span><button class="btn g sm" id="fav">'+(a.fav?'★':'☆')+'</button></div>';
+    if(rev){
+      h+='<div class="tipbar">'; tip.units.forEach((u,i)=>{ if(u.key) h+=(i?'<span class="tarrow">→</span>':'')+'<span class="tkey" style="background:'+u.color+'">'+esc(u.key)+'</span>'; }); h+='</div>';
+      h+='<div class="muted" style="font-size:12px;margin-bottom:4px">口诀 ↔ 答案（同色对应）</div>';
+      h+='<div>'+tip.units.map(u=>'<div class="maprow"><span class="tkey" style="background:'+u.color+'">'+esc(u.key||"·")+'</span><div>'+hi(u.text,u.key,u.color)+'</div></div>').join("")+'</div>';
+      if(tip.nums.length) h+='<div class="item" style="border-style:solid;border-color:#f3e3bb;background:#fff8e8;cursor:default"><div class="n" style="color:#b7791f">数字锚</div><div class="t">'+esc(tip.nums.join("、"))+'</div></div>';
+      h+='<div class="items" id="items">';
+      tip.units.forEach((u,i)=>{ const show=mask.includes(i); h+='<div class="item" data-i="'+i+'" style="border-left:4px solid '+u.color+'"><div class="n">第 '+(i+1)+' 点 '+(show?'✓':'（挖空）')+'</div><div class="t">'+(show?esc(u.text):esc(cloze(u.text)))+'</div></div>'; });
+      h+='</div><div class="grade"><button class="g1" data-g="1">会了</button><button class="g2" data-g="2">模糊</button><button class="g3" data-g="3">不会</button></div>';
+    }
+    h+='</div><div class="foot"><button class="btn g sm" id="prev">上一题</button><span class="spacer"></span><span class="muted">'+(a.grade?({1:"上次：会了",2:"上次：模糊",3:"上次：不会"})[a.grade]:"")+'</span><span class="spacer"></span><button class="btn g sm" id="next">下一题</button></div></div>';
     return h;
   }
-  function bindCard(q){
-    const ta = $("#ta");
-    if (ta) ta.oninput = () => { S.typed[q.id] = ta.value; save(); };
-    const b = id => document.getElementById(id);
-    if (b("show")) b("show").onclick = () => { S.shown = S.shown || {}; S.shown[q.id] = true; renderPractice(); };
-    if (b("yes")) b("yes").onclick = () => { S.done[q.id] = true; delete S.wrong[q.id]; save(); S.idx++; renderPractice(); };
-    if (b("no")) b("no").onclick = () => { S.done[q.id] = false; S.wrong[q.id] = true; save(); S.idx++; renderPractice(); };
-    if (b("prev")) b("prev").onclick = () => { S.idx--; renderPractice(); };
-    if (b("fav")) b("fav").onclick = () => { S.fav[q.id] = !S.fav[q.id]; save(); renderPractice(); };
+  function bindCard(sj,c,list,nav,name){
+    const a=st(sj.id,c.id);
+    $("#ta").oninput=e=>setSt(sj.id,c.id,{typed:e.target.value});
+    $("#reveal").onclick=()=>{ setSt(sj.id,c.id,{rev:!a.rev}); practice(sj,name); };
+    $("#speak").onclick=()=>{ try{ const u=new SpeechSynthesisUtterance(c.front+"。"+c.back); u.lang="zh-CN"; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} };
+    $("#fav").onclick=()=>{ setSt(sj.id,c.id,{fav:!a.fav}); practice(sj,name); };
+    document.querySelectorAll("#items .item").forEach(el=>el.onclick=()=>{ const i=+el.dataset.i; const m=(st(sj.id,c.id).mask||[]).slice(); const k=m.indexOf(i); k>=0?m.splice(k,1):m.push(i); setSt(sj.id,c.id,{mask:m}); practice(sj,name); });
+    document.querySelectorAll(".grade button").forEach(el=>el.onclick=()=>{ const g=+el.dataset.g; setSt(sj.id,c.id,{rev:false,mask:[],grade:g,done:(g===1),w:(g!==1)}); nav.idx=(nav.idx+1)%list.length; save("kf3_nav",NAV); practice(sj,name); });
+    $("#prev").onclick=()=>{ nav.idx=(nav.idx-1+list.length)%list.length; save("kf3_nav",NAV); practice(sj,name); };
+    $("#next").onclick=()=>{ nav.idx=(nav.idx+1)%list.length; save("kf3_nav",NAV); practice(sj,name); };
   }
 
-  /* ---------- 模考 ---------- */
-  const EX = { on:false, list:[], ans:{}, idx:0, left:0, timer:null, n:30, min:30 };
-  function showExam(setup){
-    $("#viewPractice").style.display = "none";
-    $("#viewExam").style.display = "block";
-    $("#tabPractice").classList.remove("active"); $("#tabExam").classList.add("active");
-    if (setup) examSetup();
-  }
-  function showPractice(){
-    $("#viewExam").style.display = "none"; $("#viewPractice").style.display = "block";
-    $("#tabExam").classList.remove("active"); $("#tabPractice").classList.add("active");
-    if (EX.timer) { clearInterval(EX.timer); EX.timer = null; }
-    EX.on = false; renderPractice();
-  }
-  function examSetup(){
-    const v = $("#viewExam");
-    v.innerHTML = '<div class="card exam-setup"><h2>模拟考试</h2>'+
-      '<div style="color:var(--sub);font-size:13px;margin-bottom:14px">从全部题库随机抽题，交卷后统一评分并给出解析。</div>'+
-      '<div style="font-weight:700;font-size:13.5px">题量</div><div class="optrow" id="pickN">'+
-      [20,30,50,BANK.questions.length].map((n,i)=>'<div class="pick'+(i===1?" active":"")+'" data-n="'+n+'">'+(n===BANK.questions.length?"全部 "+n:n+" 题")+'</div>').join("")+'</div>'+
-      '<div style="font-weight:700;font-size:13.5px">时间</div><div class="optrow" id="pickM">'+
-      [20,30,45,60].map((m,i)=>'<div class="pick'+(i===1?" active":"")+'" data-m="'+m+'">'+m+' 分钟</div>').join("")+'</div>'+
-      '<button class="btn" id="start" style="width:100%">开始考试</button>'+
-      '<div style="font-size:12px;color:var(--sub);margin-top:10px">提示：考试中不显示对错，可随时切换题目；时间到自动交卷。</div></div>';
+  /* ---------- 科目模考（选择题） ---------- */
+  let EX = null, timer = null;
+  function fmt(s){ s=Math.max(0,s); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
+  function exam(sj){
+    const mcq = sj.mcq || [];
     let n = 30, m = 30;
-    $("#pickN").onclick = e => { const t = e.target.closest(".pick"); if(!t) return;
-      $("#pickN").querySelectorAll(".pick").forEach(x=>x.classList.remove("active")); t.classList.add("active"); n = +t.dataset.n; };
-    $("#pickM").onclick = e => { const t = e.target.closest(".pick"); if(!t) return;
-      $("#pickM").querySelectorAll(".pick").forEach(x=>x.classList.remove("active")); t.classList.add("active"); m = +t.dataset.m; };
-    $("#start").onclick = () => startExam(n, m);
-  }
-  function startExam(n, m){
-    const singles = BANK.questions.filter(q => q.type === "single");
-    EX.list = shuffle(singles).slice(0, Math.min(n, singles.length));
-    EX.ans = {}; EX.idx = 0; EX.on = true; EX.left = m*60;
-    const v = $("#viewExam");
-    v.innerHTML = '<div class="card"><div class="exam-top"><b>模拟考试</b>'+
-      '<span style="font-size:12px;color:var(--sub)">'+EX.list.length+' 题</span>'+
-      '<span class="timer" id="timer">--:--</span><span class="spacer"></span>'+
-      '<button class="btn" id="submit">交卷</button></div>'+
-      '<div id="examStage"></div><div class="sheet" id="sheet"></div></div>';
-    $("#submit").onclick = () => { if (confirm("确定交卷？")) submitExam(); };
-    EX.timer = setInterval(tick, 1000); tick(); renderExam();
-  }
-  function tick(){
-    EX.left--;
-    const t = $("#timer"); if (!t) return;
-    const mm = String(Math.max(0, Math.floor(EX.left/60))).padStart(2,"0");
-    const ss = String(Math.max(0, EX.left%60)).padStart(2,"0");
-    t.textContent = mm+":"+ss;
-    t.classList.toggle("warn", EX.left <= 60);
-    if (EX.left <= 0) { clearInterval(EX.timer); EX.timer = null; submitExam(true); }
-  }
-  function renderExam(){
-    const q = EX.list[EX.idx];
-    const sel = EX.ans[q.id] || [];
-    let h = '<div class="qhead"><span class="tag">单选</span><span style="font-size:12px;color:var(--sub)">'+
-      chapterName(q.chapter)+'</span><span class="qidx">'+(EX.idx+1)+' / '+EX.list.length+'</span></div>';
-    h += '<div class="qbody"><p class="stem">'+esc(q.stem)+'</p>';
-    q.options.forEach((o,i)=>{
-      h += '<div class="opt'+(sel.includes(i)?" sel":"")+'" data-i="'+i+'"><span class="k">'+L[i]+'</span><span>'+esc(o)+'</span></div>';
-    });
-    h += '</div><div class="foot"><button class="btn ghost" id="eprev">上一题</button>'+
-      '<button class="btn ghost" id="enext">下一题</button></div>';
-    $("#examStage").innerHTML = h;
-    $("#examStage").querySelectorAll(".opt").forEach(el=>{
-      el.onclick = () => { EX.ans[q.id] = [+el.dataset.i]; renderExam(); };
-    });
-    $("#eprev").onclick = () => { if (EX.idx>0){ EX.idx--; renderExam(); } };
-    $("#enext").onclick = () => { if (EX.idx<EX.list.length-1){ EX.idx++; renderExam(); } };
-    let s = "";
-    EX.list.forEach((qq,i)=>{
-      s += '<div class="sq'+(EX.ans[qq.id]?" done":"")+(i===EX.idx?" cur":"")+'" data-i="'+i+'">'+(i+1)+'</div>';
-    });
-    $("#sheet").innerHTML = s;
-    $("#sheet").querySelectorAll(".sq").forEach(el=>{ el.onclick = () => { EX.idx = +el.dataset.i; renderExam(); }; });
-  }
-  function submitExam(auto){
-    if (EX.timer) { clearInterval(EX.timer); EX.timer = null; }
-    EX.on = false;
-    let right = 0;
-    EX.list.forEach(q => {
-      const sel = EX.ans[q.id] || [];
-      const ok = JSON.stringify([...q.answer].sort()) === JSON.stringify([...sel].sort());
-      if (ok) right++;
-    });
-    const total = EX.list.length;
-    const score = Math.round(right/total*100);
-    const wrongs = EX.list.filter(q => JSON.stringify([...q.answer].sort()) !== JSON.stringify([...(EX.ans[q.id]||[])].sort()));
-    let h = '<div class="card result"><div style="color:var(--sub);font-size:13px">'+(auto?"时间到，已自动交卷":"交卷完成")+'</div>'+
-      '<div class="score">'+score+'<span style="font-size:16px;color:var(--sub);font-weight:400"> 分</span></div>'+
-      '<div style="color:var(--sub);font-size:13.5px;margin-bottom:10px">答对 '+right+' / '+total+' 题</div>'+
-      '<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn" id="again">再考一次</button>'+
-      '<button class="btn ghost" id="back">返回练习</button></div>';
-    if (wrongs.length){
-      h += '<div style="font-weight:700;margin:10px 0 4px">错题回顾（'+wrongs.length+'）</div>';
-      wrongs.forEach(q=>{
-        const mine = (EX.ans[q.id]||[]).map(i=>L[i]).join("、") || "未作答";
-        h += '<div class="wrongitem"><div class="q">'+esc(q.stem)+'</div>'+
-          '<div class="b">你的答案：'+mine+'</div>'+
-          '<div class="a">正确答案：'+q.answer.map(i=>L[i]).join("、")+'（'+esc(q.options[q.answer[0]])+'）</div>'+
-          '<div class="e">'+(q.explain?esc(q.explain):"")+'</div></div>';
-      });
-    } else {
-      h += '<div style="color:var(--ok);font-weight:700">全部答对，厉害！</div>';
-    }
-    h += '</div>';
-    $("#viewExam").innerHTML = h;
-    $("#again").onclick = () => examSetup();
-    $("#back").onclick = () => showPractice();
-  }
-
-  /* ---------- 事件 ---------- */
-  document.querySelectorAll("#modes .mode").forEach(el=>{
-    el.onclick = () => {
-      document.querySelectorAll("#modes .mode").forEach(x=>x.classList.remove("active"));
-      el.classList.add("active"); S.mode = el.dataset.mode; S.idx = 0; renderPractice();
+    $("#app").innerHTML = '<header><div class="hw"><button class="back" id="back">←</button><div class="hname">科目模考<small>'+esc(sj.name)+' · 共 '+mcq.length+' 道选择题</small></div></div></header>'+
+      '<main><div class="card pad"><div class="muted" style="margin-bottom:8px">题量</div><div id="pickN" style="display:flex;gap:6px;flex-wrap:wrap">'+
+      [20,30,50,mcq.length].map(x=>'<span class="pk'+(x===30?' on':'')+'" data-n="'+x+'">'+x+' 题</span>').join("")+'</div>'+
+      '<div class="muted" style="margin:14px 0 8px">时间</div><div id="pickM" style="display:flex;gap:6px;flex-wrap:wrap">'+
+      [20,30,45].map(x=>'<span class="pk'+(x===30?' on':'')+'" data-m="'+x+'">'+x+' 分钟</span>').join("")+'</div>'+
+      '<div style="margin-top:18px"><button class="btn" id="goExam">开始考试</button></div></div></main>';
+    document.querySelectorAll(".pk").forEach(el => { el.style.cssText="border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;color:var(--sub)"; if(el.classList.contains("on")) el.style.cssText+=";border-color:var(--pri);color:var(--pri);background:var(--pri-l);font-weight:700"; });
+    $("#back").onclick = () => subject(sj);
+    document.querySelectorAll("#pickN .pk").forEach(el => el.onclick = () => { n=+el.dataset.n; document.querySelectorAll("#pickN .pk").forEach(x=>{x.classList.remove("on");x.style.borderColor="var(--line)";x.style.color="var(--sub)";x.style.background="";}); el.classList.add("on"); el.style.borderColor="var(--pri)"; el.style.color="var(--pri)"; el.style.background="var(--pri-l)"; });
+    document.querySelectorAll("#pickM .pk").forEach(el => el.onclick = () => { m=+el.dataset.m; document.querySelectorAll("#pickM .pk").forEach(x=>{x.classList.remove("on");x.style.borderColor="var(--line)";x.style.color="var(--sub)";x.style.background="";}); el.classList.add("on"); el.style.borderColor="var(--pri)"; el.style.color="var(--pri)"; el.style.background="var(--pri-l)"; });
+    $("#goExam").onclick = () => {
+      const list = mcq.slice().sort(()=>Math.random()-0.5).slice(0, Math.min(n, mcq.length));
+      EX = {sj, list, ans:{}, idx:0, left:m*60, done:false};
+      if (timer) clearInterval(timer);
+      timer = setInterval(()=>{ if(!EX||EX.done)return; EX.left--; const t=$("#timer"); if(t)t.textContent=fmt(EX.left); if(EX.left<=0){ clearInterval(timer); examDone(true);} },1000);
+      examRender();
     };
-  });
-  $("#tabPractice").onclick = () => showPractice();
-  $("#tabExam").onclick = () => showExam(true);
-  $("#btnReset").onclick = () => {
-    if (!confirm("清空练习记录、错题、收藏和默写内容？")) return;
-    S.answers={}; S.done={}; S.fav={}; S.wrong={}; S.typed={}; S.shown={}; save(); renderPractice();
-  };
+  }
+  function examRender(){
+    const q = EX.list[EX.idx], sel = EX.ans[q.id]||[];
+    let h = '<header><div class="hw"><button class="back" id="eb">←</button><div class="hname">科目模考<small>'+esc(EX.sj.name)+'</small></div><span class="spacer"></span><span class="timer" id="timer">'+fmt(EX.left)+'</span><button class="iconbtn" id="submitExam">交卷</button></div></header>';
+    h += '<main><div class="card"><div class="qhead"><span class="pill">单选</span><span class="qnum">'+(EX.idx+1)+' / '+EX.list.length+'</span></div><div class="qbody"><p class="stem">'+esc(q.stem)+'</p>';
+    q.options.forEach((o,i)=>{ h += '<div class="opt'+(sel.includes(i)?" sel":"")+'" data-i="'+i+'"><span class="k">'+L[i]+'</span><span>'+esc(o)+'</span></div>'; });
+    h += '</div><div class="foot"><button class="btn g sm" id="eprev">上一题</button><span class="spacer"></span><button class="btn g sm" id="enext">下一题</button></div>';
+    h += '<div class="sheet">'+EX.list.map((qq,i)=>'<div class="sq'+((EX.ans[qq.id]||[]).length?' d':'')+'" data-i="'+i+'">'+(i+1)+'</div>').join("")+'</div></div></main>';
+    $("#app").innerHTML = h;
+    document.querySelectorAll(".opt").forEach(el => el.onclick = () => { EX.ans[q.id]=[+el.dataset.i]; examRender(); });
+    $("#eprev").onclick = () => { if(EX.idx>0){EX.idx--;examRender();} };
+    $("#enext").onclick = () => { if(EX.idx<EX.list.length-1){EX.idx++;examRender();} };
+    document.querySelectorAll(".sq").forEach(el => el.onclick = () => { EX.idx=+el.dataset.i; examRender(); });
+    $("#submitExam").onclick = () => { if (confirm("确定交卷？")) examDone(false); };
+    $("#eb").onclick = () => { if (confirm("退出模考并返回？")) { clearInterval(timer); subject(EX.sj); } };
+  }
+  function examDone(auto){
+    if(!EX||EX.done) return; EX.done = true; clearInterval(timer);
+    const sj = EX.sj; let right = 0;
+    EX.list.forEach(q => { const sel=EX.ans[q.id]||[]; const ok=[...q.answer].sort().join(",")===[...sel].sort().join(","); if(ok)right++; setSt(sj.id,q.id,{w:!ok}); if(ok) setSt(sj.id,q.id,{w:false}); });
+    const wrongs = EX.list.filter(q => [...q.answer].sort().join(",") !== [...(EX.ans[q.id]||[])].sort().join(","));
+    let h = '<header><div class="hw"><button class="back" id="back">←</button><div class="hname">考试结果<small>'+esc(sj.name)+'</small></div></div></header>';
+    h += '<main><div class="card pad center"><div class="muted">'+(auto?"时间到，已自动交卷":"交卷完成")+'</div><div class="big">'+Math.round(right/EX.list.length*100)+'<span style="font-size:15px;color:var(--sub)"> 分</span></div><div class="muted">答对 '+right+'/'+EX.list.length+' · 错题自动进错题本</div><div style="margin-top:14px"><button class="btn" id="backSub">返回科目</button></div></div>';
+    if (wrongs.length) { h += '<div class="card pad" style="margin-top:12px"><b>错题回顾（'+wrongs.length+'）</b>'; wrongs.forEach(q => { h += '<div class="wrong"><div><b>'+esc(q.stem)+'</b></div><div class="muted">正确：'+q.answer.map(i=>L[i]+'.'+esc(q.options[i])).join("；")+'</div></div>'; }); h += '</div>'; }
+    h += '</main>';
+    $("#app").innerHTML = h;
+    $("#back").onclick=()=>subject(sj); $("#backSub").onclick=()=>subject(sj);
+  }
+
+  /* ---------- 抽背模考（卡片科目） ---------- */
+  let RC = null;
+  function recite(sj){
+    RC = {sj, list:(sj.cards||[]).slice().sort(()=>Math.random()-0.5).slice(0,20), idx:0, res:{}, rev:false};
+    $("#app").innerHTML = '<header><div class="hw"><button class="back" id="back">←</button><div class="hname">科目模考<small>'+esc(sj.name)+' · 随机 20 张</small></div></div></header><main><div class="card pad center"><div style="font-size:30px">📝</div><p class="muted">随机抽 20 张名词解释 / 解答题，自己回想后查看答案，逐张自评。</p><button class="btn" id="go">开始</button></div></main>';
+    $("#back").onclick = () => subject(sj);
+    $("#go").onclick = () => recRender();
+  }
+  function recRender(){
+    if (RC.idx >= RC.list.length) return recResult();
+    const c = RC.list[RC.idx], rev = RC.rev;
+    let h = '<header><div class="hw"><button class="back" id="back">←</button><div class="hname">科目模考<small>'+esc(RC.sj.name)+' · '+(RC.idx+1)+' / '+RC.list.length+'</small></div></div></header>';
+    h += '<main><div class="card"><div class="qhead"><span class="pill '+(c.kind==="解答"?"violet":"mint")+'">'+(c.kind||"名解")+'</span><span class="qnum">'+(RC.idx+1)+' / '+RC.list.length+'</span></div><div class="qbody"><p class="term">'+esc(c.front)+'</p>';
+    if (!rev) h += '<button class="btn" id="show">显示答案</button></div></div></main>';
+    else h += '</div><div class="exp on" style="display:block">'+esc(c.back)+'</div><div class="foot"><button class="btn g" id="no">没记住</button><button class="btn" id="yes">记住了</button></div></div></main>';
+    $("#app").innerHTML = h;
+    $("#back").onclick = () => subject(RC.sj);
+    const s=$("#show"); if(s) s.onclick=()=>{ RC.rev=true; recRender(); };
+    const y=$("#yes"); if(y) y.onclick=()=>{ RC.res[c.id]=true; RC.idx++; RC.rev=false; recRender(); };
+    const n=$("#no"); if(n) n.onclick=()=>{ RC.res[c.id]=false; RC.idx++; RC.rev=false; recRender(); };
+  }
+  function recResult(){
+    let right=0; RC.list.forEach(c=>{ if(RC.res[c.id]) right++; });
+    let h = '<header><div class="hw"><button class="back" id="back">←</button><div class="hname">抽背结果</div></div></header><main><div class="card pad center"><div class="big">'+Math.round(right/RC.list.length*100)+'<span style="font-size:15px;color:var(--sub)"> 分</span></div><div class="muted">记住 '+right+' / '+RC.list.length+'</div><div style="margin-top:14px"><button class="btn" id="backSub">返回科目</button></div></div></main>';
+    $("#app").innerHTML = h; $("#back").onclick=()=>subject(RC.sj); $("#backSub").onclick=()=>subject(RC.sj);
+  }
+
+  /* ---------- 快捷键 ---------- */
   document.addEventListener("keydown", e=>{
-    if (EX.on || $("#viewExam").style.display === "block") return;
-    const qs = pool(); if (!qs.length) return;
-    const q = qs[S.idx];
-    if (e.key === "Enter") { const n = $("#next"), s = $("#show"); if (n) n.click(); else if (s) s.click(); return; }
-    const i = L.indexOf(e.key.toUpperCase());
-    if (i >= 0 && q.type === "single" && !Object.prototype.hasOwnProperty.call(S.done, q.id) && i < q.options.length) {
-      S.answers[q.id] = [i]; submitPractice(q);
+    if (!location.hash || location.hash === "#/" ) return;
+    const card = document.querySelector(".card"); if (!card) return;
+    if (e.target.tagName === "TEXTAREA") { if (e.key === "Escape") e.target.blur(); return; }
+    const k = (e.key || "").toUpperCase();
+    if ("ABCDEFG".includes(k) && k.length === 1) {
+      const opt = document.querySelector('.opt[data-i="' + "ABCDEFG".indexOf(k) + '"]'); if (opt) { opt.click(); e.preventDefault(); return; }
     }
-    if (e.key === "ArrowLeft") { S.idx--; renderPractice(); }
-    if (e.key === "ArrowRight") { S.idx++; renderPractice(); }
+    if (e.key === "Enter") { const n = $("#next") || $("#submit"); if (n && !n.disabled) { n.click(); e.preventDefault(); } }
+    if (e.key === " ") { const s = $("#reveal") || $("#show"); if (s) { s.click(); e.preventDefault(); } }
   });
 
-  const fb = document.getElementById("fb");
-  if (fb) fb.style.display = "none";
-  renderChapters(); renderPractice();
+  render();
 })();
 </script>
 </body>
