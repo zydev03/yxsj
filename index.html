@@ -12216,6 +12216,7 @@ window.BANK = {
   }
  ]
 };
+
 </script>
 <script>
 (function(){
@@ -12246,6 +12247,26 @@ window.BANK = {
     save("kf2_state_bak", ST);
   })();
   const saveST = () => { save("kf2_state", ST); save("kf2_state_bak", ST); };
+  function redoItem(sid, id){
+    const a = ST[sid] && ST[sid][id] ? ST[sid][id] : {};
+    const keep = {};
+    if (a.w) keep.w = true;
+    if (a.fav) keep.fav = true;
+    ST[sid] = ST[sid] || {};
+    ST[sid][id] = keep;
+    saveST();
+  }
+  function redoList(sj, list){
+    list.forEach(function(it){
+      const a = (ST[sj.id] && ST[sj.id][it.id]) || {};
+      const keep = {};
+      if (a.w) keep.w = true;
+      if (a.fav) keep.fav = true;
+      ST[sj.id] = ST[sj.id] || {};
+      ST[sj.id][it.id] = keep;
+    });
+    saveST();
+  }
   const st = (sid,id) => ((ST[sid]=ST[sid]||{})[id]=ST[sid][id]||{});
   const setSt = (sid,id,v) => { ST[sid]=ST[sid]||{}; ST[sid][id]=Object.assign({},ST[sid][id]||{},v); saveST(); };
   const saveSet = () => save("kf3_set", SET);
@@ -12328,9 +12349,9 @@ window.BANK = {
     rows += '<div class="sec" data-go="收藏"><div class="ico" style="background:#b7791f">★</div><div><div class="tt">收藏 <span class="muted" style="font-weight:400">'+s.fav+' 题</span></div><div class="ss">手动收藏</div></div><span class="spacer"></span><span class="arr">›</span></div>';
     const hasMcq = (sj.mcq||[]).length > 0;
     rows += '<div class="sec" data-go="'+(hasMcq?"exam":"recite")+'"><div class="ico" style="background:#111827">考</div><div><div class="tt">科目模考</div><div class="ss">'+(hasMcq?"限时单选题模考":"随机抽 20 张，自评")+'</div></div><span class="spacer"></span><span class="arr">›</span></div>';
-    $("#app").innerHTML = '<header><div class="hw"><button class="back" id="back">←</button><div class="hname">'+esc(sj.name)+'<small>'+(e?('考试 '+e.d+' · '):'')+'共 '+all.length+' 题</small></div><span class="spacer"></span><button class="iconbtn" id="reset">清空记录</button></div></header><main><div class="secs">'+rows+'</div></main>';
+    $("#app").innerHTML = '<header><div class="hw"><button class="back" id="back">←</button><div class="hname">'+esc(sj.name)+'<small>'+(e?('考试 '+e.d+' · '):'')+'共 '+all.length+' 题</small></div><span class="spacer"></span><button class="iconbtn" id="reset" title="清空本科目答题记录，重新刷一遍（错题、收藏保留）">重刷本科目</button></div></header><main><div class="secs">'+rows+'</div></main>';
     $("#back").onclick = () => go("#/");
-    $("#reset").onclick = () => { if (confirm("确定清空该科目的做题记录、错题和收藏？")) { ST[sj.id]={}; saveST(); subject(sj); } };
+    $("#reset").onclick = () => { if (confirm("把本科目的答题记录清空，重新刷一遍？（错题和收藏保留）")) { const keep = {}; Object.keys(ST[sj.id]||{}).forEach(function(id){ const a=ST[sj.id][id]; const k={}; if(a.w) k.w=true; if(a.fav) k.fav=true; if(Object.keys(k).length) keep[id]=k; }); ST[sj.id]=keep; saveST(); subject(sj); } };
     document.querySelectorAll(".sec").forEach(el => el.onclick = () => {
       const g = el.dataset.go;
       if (g === "exam") return go("#/"+sj.id+"/exam");
@@ -12363,7 +12384,7 @@ window.BANK = {
     const key = "n_"+sj.id+"_"+name;
     const nav = (NAV[key] = NAV[key] || {idx:0});
     const head = '<header><div class="hw"><button class="back" id="back">←</button><div class="hname">'+esc(sj.name)+'<small>'+esc(name)+' · '+list.length+' 题</small></div><span class="spacer"></span>'+
-      '<label class="switch" title="答对后自动下一题"><input type="checkbox" id="autoNext"'+(SET.auto?" checked":"")+'>自动下一题</label></div></header>';
+      '<button class="iconbtn" id="redoAll" style="font-size:11px;margin-right:6px" title="清空本列表的答题记录，重新刷一遍（错题、收藏保留）">重刷</button><label class="switch" title="答对后自动下一题"><input type="checkbox" id="autoNext"'+(SET.auto?" checked":"")+'>自动下一题</label></div></header>';
     if (!list.length) { $("#app").innerHTML = head + '<main><div class="card empty"><div style="font-size:30px">🎉</div>这里暂时没有题目<br><span style="font-size:12px">'+(name==="错题本"?"去练其他项目，错了会自动进来":name==="收藏"?"点题目右下角 ☆ 收藏":"")+'</span><div style="margin-top:14px"><button class="btn" id="toSub">返回科目</button></div></div></main>'; $("#back").onclick=()=>subject(sj); $("#toSub").onclick=()=>subject(sj); return; }
     if (nav.idx >= list.length) nav.idx = 0;
     if (nav.idx < 0) nav.idx = 0;
@@ -12373,6 +12394,7 @@ window.BANK = {
     $("#back").onclick = () => subject(sj);
     document.querySelectorAll(".pgchip").forEach(el => el.onclick = () => { if(window.__pgNav) window.__pgNav.g = el.dataset.g; NAV["n_"+sj.id+"_"+name] = {idx:0}; save("kf3_nav",NAV); practice(sj, name); });
     $("#autoNext").onchange = e => { SET.auto = e.target.checked; saveSet(); };
+    const ra = $("#redoAll"); if (ra) ra.onclick = () => { if (confirm("把「"+name+"」的答题记录清空，重新刷一遍？（错题、收藏保留）")) { redoList(sj, list); NAV["n_"+sj.id+"_"+name] = {idx:0}; save("kf3_nav",NAV); practice(sj, name); } };
     if (it._t === "mcq") bindMcq(sj,it,list,nav,name); else bindCard(sj,it,list,nav,name);
     swipe(sj, list, nav, name);
   }
@@ -12404,7 +12426,7 @@ window.BANK = {
       h += '<div class="'+cls+'" data-i="'+i+'"><span class="k">'+L[i]+'</span><span>'+esc(o)+'</span></div>';
     });
     h += '</div><div class="exp'+(answered?' on':'')+'">'+(answered?ansHtml(q,sel):"")+'</div>';
-    h += '<div class="foot"><button class="btn g sm" id="fav">'+(a.fav?'★ 已收藏':'☆ 收藏')+'</button><span class="spacer"></span>'+(answered?'<button class="btn" id="next">下一题</button>':'<button class="btn" id="submit">提交</button>')+'</div></div>';
+    h += '<div class="foot"><button class="btn g sm" id="fav">'+(a.fav?'★ 已收藏':'☆ 收藏')+'</button><span class="spacer"></span>'+(answered?'<button class="btn g sm" id="redo">重做</button><button class="btn" id="next">下一题</button>':'<button class="btn" id="submit">提交</button>')+'</div></div>';
     return h;
   }
   function ansHtml(q,sel){
@@ -12431,6 +12453,7 @@ window.BANK = {
     $("#fav").onclick = () => { setSt(sj.id,q.id,{fav:!a.fav}); practice(sj,name); };
     const sub=$("#submit"); if(sub) sub.onclick=()=>{ const sel=st(sj.id,q.id).ans||[]; if(!sel.length)return; const ok=[...q.answer].sort().join(",")===[...sel].sort().join(","); setSt(sj.id,q.id,{done:ok,w:!ok}); srsSet(sj.id,q.id,ok); practice(sj,name); };
     const nx=$("#next"); if(nx) nx.onclick=()=>{ nav.idx=(nav.idx+1)%list.length; save("kf3_nav",NAV); practice(sj,name); };
+    const rd=$("#redo"); if(rd) rd.onclick=()=>{ redoItem(sj.id,q.id); practice(sj,name); };
     const p=$("#prev"); if(p) p.onclick=()=>{ nav.idx=(nav.idx-1+list.length)%list.length; save("kf3_nav",NAV); practice(sj,name); };
   }
 
@@ -12480,7 +12503,7 @@ window.BANK = {
       tip.units.forEach((u,i)=>{ const show=mask.includes(i); h+='<div class="item" data-i="'+i+'" style="border-left:4px solid '+u.color+'"><div class="n">第 '+(i+1)+' 点 '+(show?'✓':'（挖空）')+'</div><div class="t">'+(show?esc(u.text):esc(cloze(u.text)))+'</div></div>'; });
       h+='</div><div class="grade"><button class="g1" data-g="1">会了</button><button class="g2" data-g="2">模糊</button><button class="g3" data-g="3">不会</button></div>';
     }
-    h+='</div><div class="foot"><button class="btn g sm" id="prev">上一题</button><span class="spacer"></span><span class="muted">'+(a.grade?({1:"上次：会了",2:"上次：模糊",3:"上次：不会"})[a.grade]:"")+'</span><span class="spacer"></span><button class="btn g sm" id="next">下一题</button></div></div>';
+    h+='</div><div class="foot"><button class="btn g sm" id="prev">上一题</button><button class="btn g sm" id="redoCard">重背</button><span class="spacer"></span><span class="muted">'+(a.grade?({1:"上次：会了",2:"上次：模糊",3:"上次：不会"})[a.grade]:"")+'</span><span class="spacer"></span><button class="btn g sm" id="next">下一题</button></div></div>';
     return h;
   }
   function bindCard(sj,c,list,nav,name){
@@ -12492,6 +12515,7 @@ window.BANK = {
     $("#fav").onclick=()=>{ setSt(sj.id,c.id,{fav:!a.fav}); practice(sj,name); };
     document.querySelectorAll("#items .item").forEach(el=>el.onclick=()=>{ const i=+el.dataset.i; const m=(st(sj.id,c.id).mask||[]).slice(); const k=m.indexOf(i); k>=0?m.splice(k,1):m.push(i); setSt(sj.id,c.id,{mask:m}); practice(sj,name); });
     document.querySelectorAll(".grade button").forEach(el=>el.onclick=()=>{ const g=+el.dataset.g; setSt(sj.id,c.id,{rev:false,mask:[],grade:g,done:(g===1),w:(g!==1)}); srsSet(sj.id,c.id,g===1); nav.idx=(nav.idx+1)%list.length; save("kf3_nav",NAV); practice(sj,name); });
+    const rdc=$("#redoCard"); if(rdc) rdc.onclick=()=>{ redoItem(sj.id,c.id); practice(sj,name); };
     $("#prev").onclick=()=>{ nav.idx=(nav.idx-1+list.length)%list.length; save("kf3_nav",NAV); practice(sj,name); };
     $("#next").onclick=()=>{ nav.idx=(nav.idx+1)%list.length; save("kf3_nav",NAV); practice(sj,name); };
   }
@@ -12629,7 +12653,7 @@ window.BANK = {
       const ok = sel[0]===g.correct;
       h += '<div class="exp on"><div class="al '+(ok?'ok':'bad')+'">'+(ok?'✓ 正确':'✗ 错误')+'</div><div class="muted" style="margin-top:6px">完整答案：</div><div>'+esc(card.back)+'</div></div>';
     }
-    h += '<div class="foot"><button class="btn g sm" id="fav">'+(a.fav?'★ 已收藏':'☆ 收藏')+'</button><span class="spacer"></span>'+(answered?'<button class="btn" id="next">下一题</button>':'<button class="btn" id="submit">提交</button>')+'</div></div></main>';
+    h += '<div class="foot"><button class="btn g sm" id="fav">'+(a.fav?'★ 已收藏':'☆ 收藏')+'</button><span class="spacer"></span>'+(answered?'<button class="btn g sm" id="redoQ">重做</button><button class="btn" id="next">下一题</button>':'<button class="btn" id="submit">提交</button>')+'</div></div></main>';
     $("#app").innerHTML = h;
     $("#back").onclick = () => subject(sj);
     document.querySelectorAll(".gchip").forEach(el => el.onclick = () => { gnav.g = el.dataset.g; nav.order = null; nav.idx = 0; save("kf3_nav",NAV); chooseQuiz(sj); });
@@ -12643,6 +12667,7 @@ window.BANK = {
       chooseQuiz(sj);
     });
     $("#fav").onclick = () => { setSt(sj.id, card.id, {fav:!a.fav}); chooseQuiz(sj); };
+    const rq = $("#redoQ"); if (rq) rq.onclick = () => { redoItem(sj.id, card.id); chooseQuiz(sj); };
     const nx = $("#next");
     if (nx) nx.onclick = () => { setSt(sj.id, card.id, {gdone:undefined, gsel:[]}); nav.idx = (nav.idx+1)%nav.order.length; save("kf3_nav",NAV); chooseQuiz(sj); };
   }
