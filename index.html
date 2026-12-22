@@ -12548,6 +12548,7 @@ window.BANK = {
     if (p[1] === "exam") return exam(sj);
     if (p[1] === "recite") return recite(sj);
     if (p[1] === "选择化背题") return chooseQuiz(sj);
+    if (p[1] === "cards") return cardIndex(sj);
     return practice(sj, p[1], p[2]||null);
   }
 
@@ -12599,6 +12600,7 @@ window.BANK = {
         const pct = cs.total ? Math.round(cs.done/cs.total*100) : 0;
         rows += '<div class="sec" data-ch="'+esc(ch)+'"><div class="ico" style="background:'+col+'">'+esc(ch.replace(/^第[0-9一二三四五六七八九十]+章\s*/,"").slice(0,1)||"章")+'</div><div style="flex:1;min-width:0"><div class="tt">'+esc(ch)+'</div><div class="bar" style="margin:6px 0 0"><i style="width:'+pct+'%"></i></div><div class="ss">'+(cs.mcqN?('选择题 '+cs.mcqN+' '):'')+(cs.cardsN?('卡片 '+cs.cardsN):'')+' · 已做 '+cs.done+'/'+cs.total+(cs.rate!==null?' · '+(cs.mcqN?'正确率 ':'掌握 ')+cs.rate+'%':'')+' · 曾错 '+cs.ew+'</div></div><span class="arr">›</span></div>';
       });
+      if (sj.id === "pt") rows += '<div class="sec" data-go="cards"><div class="ico" style="background:#0e7490">目</div><div><div class="tt">背诵目录 <span class="muted" style="font-weight:400">'+(sj.cards||[]).length+' 张</span></div><div class="ss">按章节/类型查找，可搜索</div></div><span class="spacer"></span><span class="arr">›</span></div>';
     } else {
       ["单选题","多选题","判断题","名词解释","解答题","考点笔记"].forEach(name => {
         const list = groups[name]; if (!list || !list.length) return;
@@ -12637,6 +12639,52 @@ window.BANK = {
     document.querySelectorAll(".rec").forEach(el => el.onclick = () => go("#/"+sj.id+"/ch/"+encodeURIComponent(el.dataset.ch)));
   }
 
+  function cardIndex(sj){
+    const ci = window.__ci = window.__ci || {q:"", k:"全部"};
+    const cards = sj.cards || [];
+    const kindOf = function(c){ return c.kind==="解答"?"解答题":(c.kind==="考点"?"考点速记":"名词解释"); };
+    const kinds = ["全部","名词解释","解答题","考点速记"];
+    const q = ci.q.trim();
+    const filtered = cards.filter(function(c){ return (ci.k==="全部" || kindOf(c)===ci.k) && (!q || (c.front||"").indexOf(q)>=0 || (c.back||"").indexOf(q)>=0); });
+    const chs = chaptersOf(sj) || ["未分组"];
+    let groups = "";
+    chs.forEach(function(ch){
+      const list = filtered.filter(function(c){ return c.g===ch; });
+      if (!list.length) return;
+      groups += '<div style="margin-top:14px"><div class="muted" style="font-size:12px;font-weight:800;margin:4px 2px">'+esc(ch)+'（'+list.length+'）</div><div class="secs">';
+      list.forEach(function(c){
+        const a = st(sj.id, c.id);
+        let badges = "";
+        if (a.done===true) badges += '<span class="pill mint" style="margin-left:6px">已背</span>';
+        if (a.ew) badges += '<span class="pill red" style="margin-left:4px">曾错</span>';
+        if (a.fav) badges += '<span class="pill gold" style="margin-left:4px">★</span>';
+        groups += '<div class="sec" data-card="'+c.id+'" style="padding:10px 14px"><div style="flex:1;min-width:0"><span class="pill '+(c.kind==="解答"?"violet":(c.kind==="考点"?"gold":"mint"))+'">'+kindOf(c)+'</span> <b style="font-size:14px">'+esc(c.front)+'</b>'+badges+'</div><span class="arr">›</span></div>';
+      });
+      groups += '</div></div>';
+    });
+    if (!groups) groups = '<div class="card empty">没有找到匹配的卡片</div>';
+    $("#app").innerHTML = '<header><div class="hw"><button class="back" id="back">←</button><div class="hname">背诵目录<small>'+esc(sj.name)+' · 共 '+cards.length+' 张</small></div></div></header>' +
+      '<main><div class="toolbar"><input id="ciq" value="'+esc(ci.q)+'" placeholder="搜索题目 / 答案关键词" style="flex:1;min-width:180px;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;font-size:14px;background:var(--card);color:var(--ink)"></div>' +
+      '<div class="toolbar">'+kinds.map(function(k){ return '<span class="cik" data-k="'+k+'" style="border:1px solid '+(ci.k===k?'var(--pri)':'var(--line)')+';border-radius:999px;padding:4px 11px;font-size:12px;cursor:pointer'+(ci.k===k?';background:var(--pri);color:#fff;font-weight:700':'')+'">'+k+'</span>'; }).join("")+'</div>' +
+      '<div>'+groups+'</div><p class="muted" style="text-align:center;font-size:11px;margin-top:18px">本站仅限个人复习使用 · 禁止售卖、转发、公开传播</p></main>';
+    $("#back").onclick = () => subject(sj);
+    const qi = $("#ciq");
+    qi.oninput = function(){ ci.q = qi.value; window.__ciFocus = true; cardIndex(sj); };
+    if (window.__ciFocus) { window.__ciFocus = false; const q2 = $("#ciq"); q2.focus(); q2.setSelectionRange(q2.value.length, q2.value.length); }
+    document.querySelectorAll(".cik").forEach(function(el){ el.onclick = function(){ ci.k = el.dataset.k; cardIndex(sj); }; });
+    document.querySelectorAll("[data-card]").forEach(function(el){
+      el.onclick = function(){
+        const id = el.dataset.card; const c = cards.filter(function(x){ return x.id===id; })[0]; if (!c) return;
+        const nm = c.kind==="解答"?"解答题":(c.kind==="考点"?"考点笔记":"名词解释");
+        const list = cards.filter(function(x){ return x.g===c.g && (x.kind==="解答"?"解答题":(x.kind==="考点"?"考点笔记":"名词解释"))===nm; });
+        const idx = list.findIndex(function(x){ return x.id===id; });
+        NAV["n_"+sj.id+"_"+nm+"_"+(c.g||"")] = {idx: Math.max(0, idx)};
+        save("kf3_nav", NAV);
+        go("#/"+sj.id+"/"+encodeURIComponent(nm)+(c.g?("/"+encodeURIComponent(c.g)):""));
+      };
+    });
+  }
+
   /* ---------- 章节页 ---------- */
   function chapterHome(sj, ch, sub){
     if (!ch) return subject(sj);
@@ -12649,6 +12697,7 @@ window.BANK = {
       if (sub === "cards") return practice(sj, "卡片", ch);
       if (sub === "points") return practice(sj, "分点卡", ch);
       if (sub === "cq") return chooseQuiz(sj, ch);
+      if (sub.indexOf("cards_") === 0) { const km = {"名解":"名词解释","解答":"解答题","考点":"考点笔记"}; return practice(sj, km[sub.slice(6)] || "名词解释", ch); }
       return subject(sj);
     }
     const it = chapterItems(sj, ch), cs = chapterStats(sj, ch);
@@ -12659,7 +12708,18 @@ window.BANK = {
     if (it.mcq.filter(q=>q.type==="single").length) rows += '<div class="sec" data-act="single"><div class="ico" style="background:#5b7cfa">选</div><div><div class="tt">单选题 <span class="muted" style="font-weight:400">'+it.mcq.filter(q=>q.type==="single").length+' 题</span></div><div class="ss">点选项即判分</div></div><span class="spacer"></span><span class="arr">›</span></div>';
     if (it.mcq.filter(q=>q.type==="multi").length) rows += '<div class="sec" data-act="multi"><div class="ico" style="background:#7c5cf0">多</div><div><div class="tt">多选题 <span class="muted" style="font-weight:400">'+it.mcq.filter(q=>q.type==="multi").length+' 题</span></div><div class="ss">选完点提交</div></div><span class="spacer"></span><span class="arr">›</span></div>';
     if (it.cards.length) {
-      rows += '<div class="sec" data-act="cards"><div class="ico" style="background:#18a058">背</div><div><div class="tt">背题卡 <span class="muted" style="font-weight:400">'+it.cards.length+' 张</span></div><div class="ss">名解 / 解答 / 考点，先默写再显示答案</div></div><span class="spacer"></span><span class="arr">›</span></div>';
+      if (sj.id === "pt") {
+        const ck = {};
+        it.cards.forEach(function(c){ const k = c.kind==="解答"?"解答题":(c.kind==="考点"?"考点速记":"名词解释"); ck[k] = (ck[k]||0)+1; });
+        const kmeta = {"名词解释":["名","#18a058","名解"],"解答题":["解","#e06c9f","解答"],"考点速记":["记","#0e7490","考点"]};
+        Object.keys(ck).forEach(function(k){
+          const m = kmeta[k] || ["卡","#6b7280","卡"];
+          rows += '<div class="sec" data-act="cards_'+m[2]+'"><div class="ico" style="background:'+m[1]+'">'+m[0]+'</div><div><div class="tt">'+k+' <span class="muted" style="font-weight:400">'+ck[k]+' 张</span></div><div class="ss">只背这一类型</div></div><span class="spacer"></span><span class="arr">›</span></div>';
+        });
+        rows += '<div class="sec" data-act="cards"><div class="ico" style="background:#18a058">混</div><div><div class="tt">混合背 <span class="muted" style="font-weight:400">'+it.cards.length+' 张</span></div><div class="ss">名解 + 解答 + 考点 一起背</div></div><span class="spacer"></span><span class="arr">›</span></div>';
+      } else {
+              rows += '<div class="sec" data-act="cards"><div class="ico" style="background:#18a058">背</div><div><div class="tt">背题卡 <span class="muted" style="font-weight:400">'+it.cards.length+' 张</span></div><div class="ss">名解 / 解答 / 考点，先默写再显示答案</div></div><span class="spacer"></span><span class="arr">›</span></div>';
+      }
       rows += '<div class="sec" data-act="cq"><div class="ico" style="background:#0e9384">选</div><div><div class="tt">选择化背题 <span class="muted" style="font-weight:400">'+it.cards.length+' 题</span></div><div class="ss">把卡片变成四选一，刷着记</div></div><span class="spacer"></span><span class="arr">›</span></div>';
       rows += '<div class="sec" data-act="points"><div class="ico" style="background:#0e7490">分</div><div><div class="tt">分点背 <span class="muted" style="font-weight:400">'+points+' 点</span></div><div class="ss">把长答案拆成一条一条背</div></div><span class="spacer"></span><span class="arr">›</span></div>';
     }
