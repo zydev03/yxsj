@@ -12822,9 +12822,33 @@ window.BANK = {
     document.body.classList.toggle("fz-s", SET.fz==="s");
   }
 
+  const INVITE_CODES = ["KF-263EB", "KF-BCE3S", "KF-F8QPK", "KF-63WM5", "KF-BVES5", "KF-NBLZC", "KF-UHMEM", "KF-7DXBR", "KF-LY4D7", "KF-EPXDN", "KF-KTGGL", "KF-QQ88A", "KF-6D4AA", "KF-8AQJS", "KF-72TU4"];
+  function gateOk(){ try { return localStorage.getItem("kf_gate") === "1"; } catch(e){ return false; } }
+  function showGate(){
+    $("#app").innerHTML = '<div class="gate"><div class="gatebox" style="text-align:center"><div style="font-size:24px;font-weight:900;color:var(--pri)">康<span style="color:#0f6e73">复</span>刷题</div><p style="font-size:13px;color:var(--sub);margin:8px 0 14px">请输入邀请码（仅限个人复习使用）</p>'+
+      '<input id="gateCode" autocomplete="off" placeholder="输入邀请码" style="width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:16px;text-align:center;letter-spacing:1px;background:var(--card);color:var(--ink)">'+
+      '<div id="gateErr" style="color:var(--bad);font-size:12px;min-height:20px;margin-top:6px"></div>'+
+      '<button class="btn" id="gateGo" style="width:100%">进入</button>'+
+      '<p class="muted" style="font-size:11px;line-height:1.7;margin-top:14px">仅供个人复习 · 禁止售卖、转发、公开传播</p></div></div>';
+    const inp = $("#gateCode"), err = $("#gateErr");
+    function tryGo(){
+      const v = String(inp.value || "").trim().toUpperCase().replace(/\s+/g, "");
+      if (INVITE_CODES.indexOf(v) >= 0) {
+        try { localStorage.setItem("kf_gate", "1"); } catch(e){}
+        render();
+      } else {
+        err.textContent = "邀请码不对，请确认后重试（如需要请联系制作者）";
+        inp.focus();
+      }
+    }
+    $("#gateGo").onclick = tryGo;
+    inp.onkeydown = function(e){ if (e.key === "Enter") tryGo(); };
+    setTimeout(function(){ try { inp.focus(); } catch(e){} }, 50);
+  }
   window.addEventListener("hashchange", render);
   const go = h => location.hash = h;
   function render(){
+    if (!gateOk()) { showGate(); return; }
     const raw = (location.hash||"#/").replace("#/","");
     const p = raw.split("/").map(x => { try { return decodeURIComponent(x); } catch(e){ return x; } });
     if (!p[0]) return home();
@@ -13454,7 +13478,7 @@ window.BANK = {
   });
 
   applyPrefs();
-  render();
+  if (gateOk()) render(); else showGate();
 })();
 </script>
 </body>
